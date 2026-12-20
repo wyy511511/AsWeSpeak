@@ -6,6 +6,8 @@ import { publicModels } from './config.mjs'
 import { DiagramError, requestDiagram } from './diagram.mjs'
 import { createSessionStore } from './store.mjs'
 import { createProofPublisher } from './proof.mjs'
+import { createSessionHub } from './hub.mjs'
+import { translateAudienceView } from './translate.mjs'
 
 const production = process.env.NODE_ENV === 'production'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -13,6 +15,18 @@ const port = Number(process.env.PORT || 5173)
 const host = process.env.HOST || '127.0.0.1'
 const store = createSessionStore(path.join(root, 'data', 'sessions'))
 const publisher = createProofPublisher({ repoRoot: path.resolve(root, '..') })
+const hub = createSessionHub()
+
+async function sessionSnapshot(sessionId) {
+  const events = await store.read(sessionId)
+  const latest = events.at(-1)
+  return {
+    sequence: latest?.sequence || 0,
+    state: latest?.result.state || {},
+    patch: latest?.result.patch || {},
+    texts: events.map((event) => ({ id: `${sessionId}-${event.sequence}`, text: event.input.text, timestamp: event.timestamp, latencyMs: event.result.latencyMs })),
+  }
+}
 const vite = production ? null : await (await import('vite')).createServer({
   root,
   server: { middlewareMode: true, port, hmr: { port: port + 1, clientPort: port + 1 } },
@@ -45,6 +59,26 @@ async function handleApi(request, response, url) {
     json(response, 200, { status: 'ok', configured: Boolean(process.env.FIREWORKS_API_KEY), models: publicModels, proof: { local: true, github: publisher.enabled } })
     return true
   }
+  const eventsMatch = url.pathname.match(/^\/api\/sessions\/([^/]+)\/events$/)
+  if (eventsMatch && request.method === 'GET') {
+    try {
+      const sessionId = eventsMatch[1]
+      hub.subscribe(sessionId, request, response, await sessionSnapshot(sessionId))
+    } catch {
+      json(response, 400, { error: 'Invalid session ID.', code: 'INVALID_SESSION' })
+    }
+    return true
+  }
+  if (url.pathname === '/api/audience/view' && request.method === 'POST') {
+    try {
+      const input = await readJson(request)
+      json(response, 200, await translateAudienceView(store, input))
+    } catch (error) {
+      console.error('Audience translation failed:', error.message)
+      json(response, 400, { error: 'Could not translate this view. Showing the original language.', code: 'TRANSLATION_ERROR' })
+    }
+    return true
+  }
   if (url.pathname !== '/api/diagram') return false
   if (request.method !== 'POST') {
     response.setHeader('Allow', 'POST')
@@ -59,6 +93,7 @@ async function handleApi(request, response, url) {
     const result = await requestDiagram(input)
     const { event } = await store.append(input, result)
     publisher.publish(event)
+    hub.publish(input.sessionId, event)
     json(response, 200, { ...result, proof: { sequence: event.sequence, github: publisher.enabled ? 'queued' : 'disabled' } })
   } catch (error) {
     if (error?.name === 'AbortError') return true

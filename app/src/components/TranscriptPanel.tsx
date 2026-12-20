@@ -7,9 +7,10 @@ interface TranscriptPanelProps {
   interim?: string
   onSubmit: (text: string) => void
   disabled?: boolean
+  readOnly?: boolean
 }
 
-export function TranscriptPanel({ entries, interim = '', onSubmit, disabled = false }: TranscriptPanelProps) {
+export function TranscriptPanel({ entries, interim = '', onSubmit, disabled = false, readOnly = false }: TranscriptPanelProps) {
   const [draft, setDraft] = useState('')
   const scrollRef = useRef<HTMLDivElement>(null)
 
@@ -62,7 +63,7 @@ export function TranscriptPanel({ entries, interim = '', onSubmit, disabled = fa
           </div>
         )}
       </div>
-      <form className="composer" onSubmit={submit}>
+      {!readOnly && <form className="composer" onSubmit={submit}>
         <label htmlFor="text-input">Or type a thought</label>
         <div className="composer-field">
           <textarea
@@ -84,7 +85,7 @@ export function TranscriptPanel({ entries, interim = '', onSubmit, disabled = fa
           </button>
         </div>
         <span className="composer-hint">Enter to send · Shift + Enter for a new line</span>
-      </form>
+      </form>}
     </aside>
   )
 }

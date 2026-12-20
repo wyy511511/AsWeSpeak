@@ -64,3 +64,11 @@ Every accepted update is appended to `app/data/sessions/<session-id>.jsonl`. Eac
 Set `GIT_PROOF_PUSH=true` in `.env` or the existing `Speak10/.env` to serialize a `git commit` and `git push origin HEAD` after each saved update. Only the corresponding session JSONL file is staged. Pushes run asynchronously and never block the canvas response. **Session transcripts may contain sensitive speech; enable this only when you intend to publish them.**
 
 For multi-user accounts, concurrent server processes, search, or hosted deployment, replace this module with PostgreSQL or SQLite. The JSONL store intentionally supports one local Node process.
+
+## Live audience links
+
+Click **Share live** in the presenter workspace to copy `/share/<session-id>`. The audience page replays the saved session and then receives new updates over Server-Sent Events. Each listener can independently select English, Simplified Chinese, Spanish, French, German, Japanese, Korean, Portuguese, or Hindi. The server translates transcript text and display labels without modifying the presenter's source graph.
+
+For other devices on the same network, run with `HOST=0.0.0.0` and use the computer's LAN URL. For a public audience, deploy the app behind HTTPS or use a tunnel to port 5173; a `127.0.0.1` link only works on the presenter's computer.
+
+The canvas now supports three model-directed views: semantic graphs, Natural Earth country maps with flows, and financial KPI/chart/table views. The model selects these through `canvas.type` while the server retains the same patch validation rules.

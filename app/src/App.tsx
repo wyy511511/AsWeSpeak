@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AlertCircle, ArrowRight, LoaderCircle, Mic, RotateCcw, Sparkles, Square, X } from 'lucide-react'
+import { AlertCircle, ArrowRight, Check, LoaderCircle, Mic, RotateCcw, Share2, Sparkles, Square, X } from 'lucide-react'
 import { Brand } from './components/Brand'
 import { DiagramCanvas } from './components/DiagramCanvas'
 import { TranscriptPanel } from './components/TranscriptPanel'
@@ -18,6 +18,7 @@ export default function App() {
   const [apiError, setApiError] = useState('')
   const [backend, setBackend] = useState<'checking' | 'ready' | 'missing' | 'offline'>('checking')
   const [githubProof, setGithubProof] = useState(false)
+  const [shareCopied, setShareCopied] = useState(false)
   const graphRef = useRef<GraphState>(demoState)
   const sessionRef = useRef(crypto.randomUUID())
   const previousTextRef = useRef(demoTranscript.at(-1)?.text ?? '')
@@ -103,6 +104,17 @@ export default function App() {
     })
   }
 
+  async function copyShareLink() {
+    const link = `${window.location.origin}/share/${sessionRef.current}`
+    try {
+      await navigator.clipboard.writeText(link)
+      setShareCopied(true)
+      setTimeout(() => setShareCopied(false), 2200)
+    } catch {
+      setApiError(`Copy this live link: ${link}`)
+    }
+  }
+
   const speech = useSpeechToText(submitThought)
   const speechTitle = speech.isListening ? 'Listening… speak naturally' : speech.status === 'requesting' ? 'Waiting for microphone access' : 'Start speaking'
 
@@ -112,6 +124,7 @@ export default function App() {
         <Brand />
         <div className={`topbar-center backend-${backend}`}><span className="workspace-dot" />{backend === 'ready' ? 'Fireworks connected' : backend === 'missing' ? 'Add FIREWORKS_API_KEY to go live' : backend === 'offline' ? 'Backend offline' : 'Checking model connection'}</div>
         <div className="topbar-actions">
+          <button className="button button-secondary share-session" onClick={copyShareLink}>{shareCopied ? <Check size={15} /> : <Share2 size={15} />}{shareCopied ? 'Link copied' : 'Share live'}</button>
           <label className="model-select">
             <Sparkles size={15} />
             <select value={model} onChange={(event) => setModel(event.target.value as ModelId)} aria-label="Language model">

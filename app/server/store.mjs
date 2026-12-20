@@ -40,5 +40,13 @@ export function createSessionStore(directory) {
     finally { if (queues.get(input.sessionId) === operation) queues.delete(input.sessionId) }
   }
 
-  return { append }
+  async function read(sessionId, throughSequence = Infinity) {
+    if (!validSessionId(sessionId)) throw new Error('Invalid session ID')
+    let content = ''
+    try { content = await readFile(path.join(directory, `${sessionId}.jsonl`), 'utf8') }
+    catch (error) { if (error.code === 'ENOENT') return []; throw error }
+    return content.trim().split('\n').filter(Boolean).map(JSON.parse).filter((event) => event.sequence <= throughSequence)
+  }
+
+  return { append, read }
 }
