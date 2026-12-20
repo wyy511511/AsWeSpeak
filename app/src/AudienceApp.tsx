@@ -28,14 +28,17 @@ export default function AudienceApp({ sessionId }: { sessionId: string }) {
     let translationTimer: ReturnType<typeof setTimeout>
     let translationController: AbortController | null = null
     let translationVersion = 0
+    let receivedEvent = false
+    let pollTimer: ReturnType<typeof setInterval> | null = null
     const events = new EventSource(`/api/sessions/${encodeURIComponent(sessionId)}/events`)
+    sourceRef.current = { sequence: 0, state: {}, patch: {}, texts: [] }
 
     function sourceEntries(snapshot: Snapshot) {
       return snapshot.texts.map((item) => ({ id: item.id, text: item.text, createdAt: new Date(item.timestamp), status: 'done' as const, latencyMs: item.latencyMs }))
     }
 
     function renderSnapshot(snapshot: Snapshot) {
-      if (!active || snapshot.sequence < sourceRef.current.sequence) return
+      if (!active || snapshot.sequence <= sourceRef.current.sequence) return
       sourceRef.current = snapshot
       setGraph(snapshot.state)
       setChangedKeys(new Set(Object.keys(snapshot.patch)))
@@ -71,10 +74,34 @@ export default function AudienceApp({ sessionId }: { sessionId: string }) {
       }, 120)
     }
 
+    async function pollSnapshot() {
+      try {
+        const response = await fetch(`/api/sessions/${encodeURIComponent(sessionId)}`, { headers: { Accept: 'application/json' } })
+        if (!response.ok) throw new Error('Snapshot unavailable')
+        const snapshot = await response.json()
+        renderSnapshot(snapshot)
+        if (active) setStatus('Live with the presenter')
+        setError('')
+      } catch { if (active) setStatus('Reconnecting to live session') }
+    }
+    const fallbackTimer = setTimeout(() => {
+      if (receivedEvent) return
+      void pollSnapshot()
+      pollTimer = setInterval(pollSnapshot, 2000)
+    }, 1500)
+
+    function receivedStreamEvent() {
+      receivedEvent = true
+      clearTimeout(fallbackTimer)
+      if (pollTimer) clearInterval(pollTimer)
+      pollTimer = null
+    }
+
     events.onopen = () => setStatus('Live with the presenter')
     events.onerror = () => { if (active) setStatus('Reconnecting to live session') }
-    events.addEventListener('snapshot', (event) => renderSnapshot(JSON.parse((event as MessageEvent).data)))
+    events.addEventListener('snapshot', (event) => { receivedStreamEvent(); renderSnapshot(JSON.parse((event as MessageEvent).data)) })
     events.addEventListener('update', (event) => {
+      receivedStreamEvent()
       const update = JSON.parse((event as MessageEvent).data)
       const current = sourceRef.current
       renderSnapshot({
@@ -87,6 +114,8 @@ export default function AudienceApp({ sessionId }: { sessionId: string }) {
     return () => {
       active = false
       events.close()
+      clearTimeout(fallbackTimer)
+      if (pollTimer) clearInterval(pollTimer)
       clearTimeout(translationTimer)
       translationController?.abort()
     }

@@ -60,6 +60,12 @@ async function handleApi(request, response, url) {
     return true
   }
   const eventsMatch = url.pathname.match(/^\/api\/sessions\/([^/]+)\/events$/)
+  const snapshotMatch = url.pathname.match(/^\/api\/sessions\/([^/]+)$/)
+  if (snapshotMatch && request.method === 'GET') {
+    try { json(response, 200, await sessionSnapshot(snapshotMatch[1])) }
+    catch { json(response, 400, { error: 'Invalid session ID.', code: 'INVALID_SESSION' }) }
+    return true
+  }
   if (eventsMatch && request.method === 'GET') {
     try {
       const sessionId = eventsMatch[1]
@@ -116,7 +122,9 @@ async function serveProduction(request, response, url) {
   const dist = path.join(root, 'dist')
   if (!candidate.startsWith(`${dist}${path.sep}`)) { response.writeHead(403); response.end('Forbidden'); return }
   try {
-    const file = (await stat(candidate)).isFile() ? candidate : path.join(dist, 'index.html')
+    let file = path.join(dist, 'index.html')
+    try { if ((await stat(candidate)).isFile()) file = candidate }
+    catch { if (path.extname(pathname)) { response.writeHead(404); response.end('Asset not found'); return } }
     const body = await readFile(file)
     response.writeHead(200, { 'Content-Type': `${mime[path.extname(file)] || 'application/octet-stream'}; charset=utf-8`, 'X-Content-Type-Options': 'nosniff' })
     response.end(body)
@@ -150,5 +158,7 @@ for (const signal of ['SIGINT', 'SIGTERM']) {
     await publisher.flush()
     await vite?.close()
     server.close(() => process.exit(0))
+    server.closeAllConnections()
+    setTimeout(() => process.exit(0), 5000).unref()
   })
 }
