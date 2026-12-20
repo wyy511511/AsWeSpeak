@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+pred-*.json
+scores-*.json
+
+# Local discussion, source copies and standalone downloads
+/project-context/projcontext.txt
+/project-context/originals/
+/Speak10.html
+/Speak10_Answers.pdf

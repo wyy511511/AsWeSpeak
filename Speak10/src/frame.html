@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>As We Speak • 10 visual tests</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3ef;color:#142e34;font-family:Inter,Arial,"PingFang SC","Microsoft YaHei",sans-serif;--dark:#142e34;--lime:#d4f78a;--sub:#53696a;--line:#d7e0de}button,select{font:inherit;color:inherit;cursor:pointer}button{border:1px solid #cad5d2;border-radius:9px;padding:9px 14px;background:transparent}button:hover{background:#deeadf}button:disabled{opacity:.45;cursor:auto}a{color:#15645c;text-underline-offset:4px}header{width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:10px}h1{margin:0;letter-spacing:-1.3px;display:flex;align-items:center;gap:10px;font-size:25px}h1 svg{width:34px}.micro{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}header .micro{color:#546c6d}main{max-width:1510px;margin:auto;padding:0 3% 26px}#layout{display:grid;grid-template-columns:218px 1fr;gap:22px}aside{padding-top:13px}aside>div{display:flex;justify-content:space-between;gap:6px;align-items:center;padding:0 10px 12px;color:var(--sub)}.test{width:100%;text-align:left;display:flex;gap:13px;align-items:center;border:none;padding:12px;margin:0 0 3px}.test.selected{background:var(--dark);color:#fff}.test .idx{font:500 13px ui-monospace,monospace;color:#68847f}.test.selected .idx{color:var(--lime)}.test strong{font-size:16px;letter-spacing:-.35px;display:block}.test small{display:block;font-size:12px;opacity:.78;margin-top:3px}article{min-width:0}.card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:white}.top{padding:24px 27px 6px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.top span{color:#126c62}h2{font-size:clamp(24px,2.4vw,35px);margin:7px 0;letter-spacing:-1px}#q{color:var(--sub);font-size:15px;line-height:1.65;margin:0}#save{font-size:13px;white-space:nowrap}.board{overflow:auto;scrollbar-width:thin}.board svg{display:block;width:100%;height:auto;min-width:710px}.cap{background:#142e34;padding:20px 28px;color:#fff;min-height:123px}#steps{display:flex;gap:6px;flex-wrap:wrap}.beat{flex:1;height:9px;min-width:15px;padding:0;background:#41595d;border:0;border-radius:2px}.beat.past{background:#88a679}.beat.current{background:var(--lime)}.beat:hover{background:white}.capline,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.capline{margin:14px 0 9px;color:var(--lime)}#kind{letter-spacing:.6px}#script{font-size:clamp(17px,1.6vw,23px);line-height:1.36;letter-spacing:-.35px;min-height:2.7em}.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:14px 0}.controls button{font-size:14px}.controls select,header select{border:0;background:transparent;padding:7px 3px;font-size:14px}#play{background:var(--lime);border-color:#bad680;font-weight:700;min-width:82px}.grow{flex:1}.details{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px 25px;margin:8px 0;line-height:1.65;font-size:15px}#note{font-weight:600;margin:0 0 8px}#lesson{color:var(--sub);margin:0 0 10px}summary{font-size:14px;cursor:pointer;color:#126c62;font-weight:600;padding:6px 0}details+details{border-top:1px solid var(--line);margin-top:4px}table{border-collapse:collapse;font-size:14px;width:100%}td{padding:10px;border-top:1px solid #dce7e3;vertical-align:top}tr.here{background:#f0f8e5}td button{padding:5px 6px;font-size:13px}td:nth-child(2){width:46%}.src{font-size:14px;color:var(--sub)}.src a{display:block;margin:5px 0}.bundle{display:flex;align-items:center;gap:10px}.code{display:grid;grid-template-columns:1fr 1fr;gap:12px}pre{background:#f0f5f3;border-radius:10px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;font-size:13px}#mobile{display:none}.muted{color:var(--sub);font-size:13px}.warn{border-radius:10px;background:#e0ebe7;font-size:12px;padding:12px;margin:15px 0;line-height:1.65}#kind{font-size:12px}.hint{display:none}
+@media(max-width:1050px){#layout{grid-template-columns:1fr}aside{display:none}#mobile{display:block;width:100%;border-radius:8px;padding:11px 10px;background:#fff;border:1px solid #ccd9d2;margin-bottom:12px;min-width:0}}
+@media(max-width:725px){.top{padding:17px;display:block;position:relative}h2{font-size:24px;letter-spacing:-.5px;line-height:1.1;padding-top:6px}header h1{font-size:21px}#q{font-size:14px}.top span,header .micro{font-size:10px;letter-spacing:1px}#save{position:absolute;right:12px;top:11px;padding:6px;font-size:11px}.controls button{padding:9px;font-size:13px}.cap{padding:16px 17px}.controls{gap:5px}#script{font-size:18px;min-height:3.8em}.details{padding:15px;font-size:14px}.hint{display:block;font-size:11px;text-align:center;color:var(--sub);padding:3px 0 8px}.code{grid-template-columns:1fr}.board svg{min-width:0}.board.zoom svg{min-width:900px}.board{cursor:zoom-in}.board.zoom{cursor:zoom-out}td{font-size:12px;padding:6px 4px}#kind{font-size:11px}.micro{letter-spacing:1px}.grow{display:none}}
+</style></head><body><main>
+<header><h1><svg viewBox="0 0 42 38" aria-hidden="true"><path d="M3 16v6M12 9v20M21 3v32M30 9V29M39 16v6" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg>As We Speak</h1><div class="micro">Benchmark / 10 cases</div></header>
+<select id="mobile" aria-label="Select a scenario"></select>
+<div id="layout"><aside><div class="micro">Scenarios <span>01 — 10</span></div><nav id="nav"></nav><p class="warn">Reference playback<br>Each frame shows the expected state. Playback simulates speech without calling a model.</p></aside>
+<article><div class="card"><div class="top"><div><span class="micro" id="type"></span><h2 id="title"></h2><p id="q"></p></div><button id="save">Save SVG ↓</button></div>
+<div class="board" id="art"></div><div class="hint">Click the diagram to zoom in or out</div>
+<div class="cap"><div id="steps"></div><div class="capline"><span id="status" class="micro"></span><span id="kind"></span></div><div id="script" aria-live="polite"></div></div></div>
+<div class="controls"><button id="play">Play from start</button><button id="back">← Previous</button><button id="next">Next →</button><select aria-label="Playback speed" id="speed"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><div class="grow"></div><button id="peak">Key frame</button><button id="end">Final frame</button></div>
+<div class="details"><p id="note"></p><p id="lesson"></p>
+<details id="scriptList"><summary>Transcript and expected changes</summary><table id="rows"></table></details>
+<details><summary>Patch and cumulative state</summary><div class="code"><div>Patch<pre id="patch"></pre></div><div>State<pre id="state"></pre></div></div></details>
+<details id="source" open><summary>Sources and adaptations</summary><div id="sources" class="src"></div></details>
+</div><div class="muted">Offline reference · Simulated transcripts · ← / → Step through turns · Space to play or pause</div>
+</article></div></main>
+<script>
+const cases=/*PAYLOAD*/
+const $=id=>document.getElementById(id), highlights=[6,7,6,5,5,6,5,5,5,8]
+let ci=0,n=0,timer,playing=false,partial=false
+const c=()=>cases[ci],steps=()=>c().steps
+function button(parent,cls,label,cb){let b=document.createElement('button');b.className=cls;b.textContent=label;b.onclick=cb;parent.append(b);return b}
+cases.forEach((x,i)=>{
+ const b=button($('nav'),'test','',()=>pick(i))
+ b.innerHTML='<span class="idx">'+x.id+'</span><span><strong>'+x.org+'</strong><small>'+x.category+'</small></span>'
+ $('mobile').add(new Option(x.id+'   '+x.org+'  ·  '+x.category,i))
+})
+$('mobile').onchange=()=>pick(Number($('mobile').value))
+function stop(){clearTimeout(timer);playing=false}
+function jump(i){stop();paused=false;n=Math.max(0,Math.min(i,steps().length-1));partial=false;show()}
+function pick(i){
+ stop();paused=false;ci=i;$('mobile').value=i
+ Array.from($('nav').children).forEach((b,j)=>b.classList.toggle('selected',i===j))
+ $('title').textContent=c().title;$('q').textContent=c().question;$('type').textContent=c().id+'   /   '+c().org+'    •    '+c().category
+ $('art').scrollLeft=0;$('steps').replaceChildren();$('rows').replaceChildren();$('sources').textContent=c().scope
+ for(let s of c().sources){const link=document.createElement('a');link.href=s.url;link.target='_blank';link.rel='noopener';link.textContent=s.title+' ↗';$('sources').append(link)}
+ steps().forEach((e,j)=>{
+  let b=button($('steps'),'beat','',()=>jump(j));b.setAttribute('aria-label','Turn '+(j+1)+'');b.title=e.text
+  let row=$('rows').insertRow();button(row.insertCell(),'','0'+(j+1),()=>{jump(j);$('title').scrollIntoView({block:'start'})})
+  row.insertCell().textContent=e.text;row.insertCell().textContent=e.note
+ })
+ jump(highlights[ci]-1)
+}
+function show(){
+ let e=steps()[n],prior=steps()[n-1],f=partial?prior:e
+ $('art').innerHTML=f?f.svg:'<svg viewBox="0 0 1120 470"><text x="560" y="244" font-size="24" fill="#53696a" text-anchor="middle">Listening for a complete thought…</text></svg>'
+ $('status').textContent='Reference    /    0'+(n+1)+'  of  0'+steps().length
+ $('kind').textContent=partial?'Partial · Hold':({build:'Add',hold:'Hold',revise:'Revise'})[e.kind]
+ $('script').textContent=partial?e.partial+'…':e.text
+ $('note').textContent=partial?'Wait for the final transcript before updating the diagram.':'Expected change · '+e.note
+ $('lesson').textContent=c().lesson
+ $('patch').textContent=JSON.stringify(partial?{}:e.patch,null,2);$('state').textContent=JSON.stringify(f?.state||{},null,2)
+ $('back').disabled=n===0;$('next').disabled=n===steps().length-1&&!partial
+ $('play').textContent=playing?'Pause':partial?'Resume':'Play from start'
+ Array.from($('steps').children).forEach((b,j)=>b.className='beat '+(j===n?'current':j<n?'past':''))
+ Array.from($('rows').rows).forEach((r,j)=>r.classList.toggle('here',n===j))
+}
+function loop(){
+ show()
+ timer=setTimeout(()=>{
+  if(partial)partial=false
+  else if(n===steps().length-1){stop();show();return}
+  else{n++;partial=true}
+  loop()
+ },steps()[n].durationMs*(partial?.42:.58)/Number($('speed').value))
+}
+let paused=false
+$('play').onclick=()=>{if(playing){stop();paused=true;show();$('play').textContent='Resume';return}
+ if(!paused){partial=true;n=0}
+ playing=true;paused=false;loop()}
+document.addEventListener('click',e=>{if(e.target.id!=='play'&&!playing&&e.target.closest('button'))paused=false})
+$('back').onclick=()=>jump(n-1);$('next').onclick=()=>jump(n+(partial?0:1));$('peak').onclick=()=>jump(highlights[ci]-1);$('end').onclick=()=>jump(steps().length-1)
+$('save').onclick=()=>{
+ let a=document.createElement('a');a.download=c().id+'-frame-'+(partial?n:n+1)+'.svg'
+ a.href=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString($('art').firstChild)],{type:'image/svg+xml'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+document.addEventListener('keydown',ev=>{
+ if(/INPUT|SELECT|TEXTAREA|BUTTON|SUMMARY/.test(ev.target.tagName))return
+ if(['ArrowLeft','ArrowRight',' '].includes(ev.key)){ev.preventDefault();$(ev.key===' '?'play':ev.key==='ArrowLeft'?'back':'next').click()}
+})
+$('art').onclick=()=>$('art').classList.toggle('zoom')
+pick(0)
+</script></body></html>

@@ -1,0 +1,4 @@
+.env*
+pred-*.json
+scores-*.json
+__pycache__/

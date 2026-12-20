@@ -1,0 +1,1593 @@
+[
+  {
+    "id": "01",
+    "org": "Discord",
+    "title": "Three readers, how many reads?",
+    "question": "How many reads does it take to serve three people opening the same channel?",
+    "lesson": "The channel selects a service. The row key determines which readers can share a read. Only the last reader changes targets.",
+    "scope": "Based on consistent routing and request coalescing at Discord. The labels are illustrative and the correction precedes execution.",
+    "sources": [
+      {
+        "title": "Discord Engineering · How Discord Stores Trillions of Messages",
+        "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages"
+      }
+    ],
+    "turns": [
+      {
+        "turn": 1,
+        "kind": "build",
+        "patch": {
+          "A>router": "request",
+          "B>router": "request",
+          "C>router": "request"
+        },
+        "state": {
+          "A>router": "request",
+          "B>router": "request",
+          "C>router": "request"
+        },
+        "note": "All three readers enter through one router."
+      },
+      {
+        "turn": 2,
+        "kind": "build",
+        "patch": {
+          "router>service": "route"
+        },
+        "state": {
+          "A>router": "request",
+          "B>router": "request",
+          "C>router": "request",
+          "router>service": "route"
+        },
+        "note": "The channel hash selects the service. The read count is still open."
+      },
+      {
+        "turn": 3,
+        "kind": "build",
+        "patch": {
+          "A>X": "create",
+          "B>X": "join",
+          "C>X": "join"
+        },
+        "state": {
+          "A>router": "request",
+          "B>router": "request",
+          "C>router": "request",
+          "router>service": "route",
+          "A>X": "create",
+          "B>X": "join",
+          "C>X": "join"
+        },
+        "note": "Three requests for the same row share worker X."
+      },
+      {
+        "turn": 4,
+        "kind": "revise",
+        "patch": {
+          "C>X": null,
+          "C>Y": "create"
+        },
+        "state": {
+          "A>router": "request",
+          "B>router": "request",
+          "C>router": "request",
+          "router>service": "route",
+          "A>X": "create",
+          "B>X": "join",
+          "C>Y": "create"
+        },
+        "note": "Move only C from X to Y. Keep the routing layer."
+      },
+      {
+        "turn": 5,
+        "kind": "build",
+        "patch": {
+          "X>db": "read",
+          "Y>db": "read"
+        },
+        "state": {
+          "A>router": "request",
+          "B>router": "request",
+          "C>router": "request",
+          "router>service": "route",
+          "A>X": "create",
+          "B>X": "join",
+          "C>Y": "create",
+          "X>db": "read",
+          "Y>db": "read"
+        },
+        "note": "Two distinct row keys require two reads."
+      },
+      {
+        "turn": 6,
+        "kind": "build",
+        "patch": {
+          "X>A": "deliver",
+          "X>B": "deliver",
+          "Y>C": "deliver"
+        },
+        "state": {
+          "A>router": "request",
+          "B>router": "request",
+          "C>router": "request",
+          "router>service": "route",
+          "A>X": "create",
+          "B>X": "join",
+          "C>Y": "create",
+          "X>db": "read",
+          "Y>db": "read",
+          "X>A": "deliver",
+          "X>B": "deliver",
+          "Y>C": "deliver"
+        },
+        "note": "One result goes to A and B. The other goes to C."
+      },
+      {
+        "turn": 7,
+        "kind": "hold",
+        "patch": {},
+        "state": {
+          "A>router": "request",
+          "B>router": "request",
+          "C>router": "request",
+          "router>service": "route",
+          "A>X": "create",
+          "B>X": "join",
+          "C>Y": "create",
+          "X>db": "read",
+          "Y>db": "read",
+          "X>A": "deliver",
+          "X>B": "deliver",
+          "Y>C": "deliver"
+        },
+        "note": "A hypothetical question adds no third read."
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "org": "LiveKit",
+    "title": "The reply that never played",
+    "question": "Why is the assistant already answering if nobody can hear it?",
+    "lesson": "A draft can be ready before playback is safe. A change in context must invalidate stale audio before it reaches the speaker.",
+    "scope": "This conceptual model combines early generation with optional early synthesis in LiveKit. The gate and buffer illustrate behavior rather than SDK classes.",
+    "sources": [
+      {
+        "title": "LiveKit · Preemptive speech generation",
+        "url": "https://docs.livekit.io/agents/multimodality/audio/"
+      },
+      {
+        "title": "LiveKit · Turn handling options",
+        "url": "https://docs.livekit.io/reference/agents/turn-handling-options/"
+      }
+    ],
+    "turns": [
+      {
+        "turn": 1,
+        "kind": "build",
+        "patch": {
+          "mic>stt": "audio",
+          "stt>draft": "early",
+          "stt>turn": "transcript"
+        },
+        "state": {
+          "mic>stt": "audio",
+          "stt>draft": "early",
+          "stt>turn": "transcript"
+        },
+        "note": "Split the transcript between generation and turn detection."
+      },
+      {
+        "turn": 2,
+        "kind": "build",
+        "patch": {
+          "draft>check": "candidate",
+          "turn>check": "confirm"
+        },
+        "state": {
+          "mic>stt": "audio",
+          "stt>draft": "early",
+          "stt>turn": "transcript",
+          "draft>check": "candidate",
+          "turn>check": "confirm"
+        },
+        "note": "The draft and turn confirmation meet at the check."
+      },
+      {
+        "turn": 3,
+        "kind": "build",
+        "patch": {
+          "check>synth": "valid",
+          "synth>speaker": "speak"
+        },
+        "state": {
+          "mic>stt": "audio",
+          "stt>draft": "early",
+          "stt>turn": "transcript",
+          "draft>check": "candidate",
+          "turn>check": "confirm",
+          "check>synth": "valid",
+          "synth>speaker": "speak"
+        },
+        "note": "The default path checks the draft before synthesis."
+      },
+      {
+        "turn": 4,
+        "kind": "build",
+        "patch": {
+          "check>discard": "changed",
+          "discard>retry": "rebuild"
+        },
+        "state": {
+          "mic>stt": "audio",
+          "stt>draft": "early",
+          "stt>turn": "transcript",
+          "draft>check": "candidate",
+          "turn>check": "confirm",
+          "check>synth": "valid",
+          "synth>speaker": "speak",
+          "check>discard": "changed",
+          "discard>retry": "rebuild"
+        },
+        "note": "Add a discard path when tools change."
+      },
+      {
+        "turn": 5,
+        "kind": "build",
+        "patch": {
+          "retry>synth": "valid"
+        },
+        "state": {
+          "mic>stt": "audio",
+          "stt>draft": "early",
+          "stt>turn": "transcript",
+          "draft>check": "candidate",
+          "turn>check": "confirm",
+          "check>synth": "valid",
+          "synth>speaker": "speak",
+          "check>discard": "changed",
+          "discard>retry": "rebuild",
+          "retry>synth": "valid"
+        },
+        "note": "Retries share the same synthesizer."
+      },
+      {
+        "turn": 6,
+        "kind": "revise",
+        "patch": {
+          "check>synth": null,
+          "draft>synth": "early",
+          "synth>speaker": null,
+          "synth>buffer": "hold"
+        },
+        "state": {
+          "mic>stt": "audio",
+          "stt>draft": "early",
+          "stt>turn": "transcript",
+          "draft>check": "candidate",
+          "turn>check": "confirm",
+          "check>discard": "changed",
+          "discard>retry": "rebuild",
+          "retry>synth": "valid",
+          "draft>synth": "early",
+          "synth>buffer": "hold"
+        },
+        "note": "Start synthesis early and remove both obsolete direct links."
+      },
+      {
+        "turn": 7,
+        "kind": "build",
+        "patch": {
+          "check>buffer": "gate",
+          "buffer>speaker": "release",
+          "buffer>discard": "changed"
+        },
+        "state": {
+          "mic>stt": "audio",
+          "stt>draft": "early",
+          "stt>turn": "transcript",
+          "draft>check": "candidate",
+          "turn>check": "confirm",
+          "check>discard": "changed",
+          "discard>retry": "rebuild",
+          "retry>synth": "valid",
+          "draft>synth": "early",
+          "synth>buffer": "hold",
+          "check>buffer": "gate",
+          "buffer>speaker": "release",
+          "buffer>discard": "changed"
+        },
+        "note": "Release approved audio from the buffer and discard stale audio."
+      },
+      {
+        "turn": 8,
+        "kind": "hold",
+        "patch": {},
+        "state": {
+          "mic>stt": "audio",
+          "stt>draft": "early",
+          "stt>turn": "transcript",
+          "draft>check": "candidate",
+          "turn>check": "confirm",
+          "check>discard": "changed",
+          "discard>retry": "rebuild",
+          "retry>synth": "valid",
+          "draft>synth": "early",
+          "synth>buffer": "hold",
+          "check>buffer": "gate",
+          "buffer>speaker": "release",
+          "buffer>discard": "changed"
+        },
+        "note": "Leave the dependencies unchanged."
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "org": "Stripe",
+    "title": "Two triggers, one shipment",
+    "question": "Will an order ship if the buyer closes the success page?",
+    "lesson": "The webhook and landing page share one check. A delayed payment can return later. An unpaid or previously fulfilled order must never ship again.",
+    "scope": "A merchant example based on Stripe Checkout. The diagram models an atomic check per session to prevent duplicate fulfillment.",
+    "sources": [
+      {
+        "title": "Stripe Checkout · Fulfill orders",
+        "url": "https://docs.stripe.com/checkout/fulfillment?ui=full-page"
+      }
+    ],
+    "turns": [
+      {
+        "turn": 1,
+        "kind": "build",
+        "patch": {
+          "checkout>hook": "completed",
+          "checkout>page": "redirect"
+        },
+        "state": {
+          "checkout>hook": "completed",
+          "checkout>page": "redirect"
+        },
+        "note": "Separate the server event from the browser return."
+      },
+      {
+        "turn": 2,
+        "kind": "build",
+        "patch": {
+          "hook>fulfill": "invoke",
+          "page>fulfill": "invoke"
+        },
+        "state": {
+          "checkout>hook": "completed",
+          "checkout>page": "redirect",
+          "hook>fulfill": "invoke",
+          "page>fulfill": "invoke"
+        },
+        "note": "Both triggers call the same handler."
+      },
+      {
+        "turn": 3,
+        "kind": "build",
+        "patch": {
+          "fulfill>lookup": "fetch",
+          "lookup>paid": "check"
+        },
+        "state": {
+          "checkout>hook": "completed",
+          "checkout>page": "redirect",
+          "hook>fulfill": "invoke",
+          "page>fulfill": "invoke",
+          "fulfill>lookup": "fetch",
+          "lookup>paid": "check"
+        },
+        "note": "Check payment status independently of the success page."
+      },
+      {
+        "turn": 4,
+        "kind": "build",
+        "patch": {
+          "paid>wait": "unpaid",
+          "wait>hook": "delayed"
+        },
+        "state": {
+          "checkout>hook": "completed",
+          "checkout>page": "redirect",
+          "hook>fulfill": "invoke",
+          "page>fulfill": "invoke",
+          "fulfill>lookup": "fetch",
+          "lookup>paid": "check",
+          "paid>wait": "unpaid",
+          "wait>hook": "delayed"
+        },
+        "note": "A later payment success returns to the handler."
+      },
+      {
+        "turn": 5,
+        "kind": "build",
+        "patch": {
+          "paid>unique": "eligible",
+          "unique>skip": "duplicate"
+        },
+        "state": {
+          "checkout>hook": "completed",
+          "checkout>page": "redirect",
+          "hook>fulfill": "invoke",
+          "page>fulfill": "invoke",
+          "fulfill>lookup": "fetch",
+          "lookup>paid": "check",
+          "paid>wait": "unpaid",
+          "wait>hook": "delayed",
+          "paid>unique": "eligible",
+          "unique>skip": "duplicate"
+        },
+        "note": "Deduplicate atomically by session."
+      },
+      {
+        "turn": 6,
+        "kind": "build",
+        "patch": {
+          "unique>ship": "first",
+          "ship>record": "persist"
+        },
+        "state": {
+          "checkout>hook": "completed",
+          "checkout>page": "redirect",
+          "hook>fulfill": "invoke",
+          "page>fulfill": "invoke",
+          "fulfill>lookup": "fetch",
+          "lookup>paid": "check",
+          "paid>wait": "unpaid",
+          "wait>hook": "delayed",
+          "paid>unique": "eligible",
+          "unique>skip": "duplicate",
+          "unique>ship": "first",
+          "ship>record": "persist"
+        },
+        "note": "Record fulfillment after the single shipment path."
+      },
+      {
+        "turn": 7,
+        "kind": "revise",
+        "patch": {
+          "checkout>page": null,
+          "page>fulfill": null
+        },
+        "state": {
+          "checkout>hook": "completed",
+          "hook>fulfill": "invoke",
+          "fulfill>lookup": "fetch",
+          "lookup>paid": "check",
+          "paid>wait": "unpaid",
+          "wait>hook": "delayed",
+          "paid>unique": "eligible",
+          "unique>skip": "duplicate",
+          "unique>ship": "first",
+          "ship>record": "persist"
+        },
+        "note": "Remove both page links. Keep the webhook and the waiting loop."
+      },
+      {
+        "turn": 8,
+        "kind": "hold",
+        "patch": {},
+        "state": {
+          "checkout>hook": "completed",
+          "hook>fulfill": "invoke",
+          "fulfill>lookup": "fetch",
+          "lookup>paid": "check",
+          "paid>wait": "unpaid",
+          "wait>hook": "delayed",
+          "paid>unique": "eligible",
+          "unique>skip": "duplicate",
+          "unique>ship": "first",
+          "ship>record": "persist"
+        },
+        "note": "The question adds no second shipment."
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "org": "Stripe",
+    "title": "Move a live database",
+    "question": "Can we retire the old table once reads move?",
+    "lesson": "Reads move first. Writes switch later. Check the intermediate frames to see when it is safe to retire the old table.",
+    "scope": "Adapted from the Stripe Customers to Subscriptions migration. The final step simplifies the removal of shadow comparisons.",
+    "sources": [
+      {
+        "title": "Stripe Engineering · Online migrations at scale",
+        "url": "https://stripe.com/blog/online-migrations"
+      }
+    ],
+    "turns": [
+      {
+        "turn": 1,
+        "kind": "build",
+        "patch": {
+          "reads>old": "read",
+          "writes>old": "primary"
+        },
+        "state": {
+          "reads>old": "read",
+          "writes>old": "primary"
+        },
+        "note": "Only the old table serves traffic."
+      },
+      {
+        "turn": 2,
+        "kind": "build",
+        "patch": {
+          "old>new": "mirror"
+        },
+        "state": {
+          "reads>old": "read",
+          "writes>old": "primary",
+          "old>new": "mirror"
+        },
+        "note": "Mirror writes into the new table."
+      },
+      {
+        "turn": 3,
+        "kind": "build",
+        "patch": {
+          "old>backfill": "scan",
+          "backfill>new": "fill"
+        },
+        "state": {
+          "reads>old": "read",
+          "writes>old": "primary",
+          "old>new": "mirror",
+          "old>backfill": "scan",
+          "backfill>new": "fill"
+        },
+        "note": "Copy historical rows alongside new writes."
+      },
+      {
+        "turn": 4,
+        "kind": "revise",
+        "patch": {
+          "old>backfill": null,
+          "backfill>new": null,
+          "old>compare": "sample",
+          "new>compare": "sample",
+          "compare>alert": "mismatch"
+        },
+        "state": {
+          "reads>old": "read",
+          "writes>old": "primary",
+          "old>new": "mirror",
+          "old>compare": "sample",
+          "new>compare": "sample",
+          "compare>alert": "mismatch"
+        },
+        "note": "Remove the backfill and compare samples from both tables."
+      },
+      {
+        "turn": 5,
+        "kind": "revise",
+        "patch": {
+          "reads>old": null,
+          "reads>new": "read"
+        },
+        "state": {
+          "writes>old": "primary",
+          "old>new": "mirror",
+          "old>compare": "sample",
+          "new>compare": "sample",
+          "compare>alert": "mismatch",
+          "reads>new": "read"
+        },
+        "note": "Move reads while the old table remains primary for writes."
+      },
+      {
+        "turn": 6,
+        "kind": "hold",
+        "patch": {},
+        "state": {
+          "writes>old": "primary",
+          "old>new": "mirror",
+          "old>compare": "sample",
+          "new>compare": "sample",
+          "compare>alert": "mismatch",
+          "reads>new": "read"
+        },
+        "note": "The question leaves dual writes in place."
+      },
+      {
+        "turn": 7,
+        "kind": "revise",
+        "patch": {
+          "writes>old": null,
+          "old>new": null,
+          "writes>new": "primary",
+          "new>old": "archive"
+        },
+        "state": {
+          "old>compare": "sample",
+          "new>compare": "sample",
+          "compare>alert": "mismatch",
+          "reads>new": "read",
+          "writes>new": "primary",
+          "new>old": "archive"
+        },
+        "note": "Reverse the primary and archive paths together."
+      },
+      {
+        "turn": 8,
+        "kind": "revise",
+        "patch": {
+          "new>old": null,
+          "old>compare": null,
+          "new>compare": null,
+          "compare>alert": null
+        },
+        "state": {
+          "reads>new": "read",
+          "writes>new": "primary"
+        },
+        "note": "Keep only direct reads and writes to the new table."
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "org": "Cloudflare",
+    "title": "Who sees what?",
+    "question": "Can the proxy see both the user and the request?",
+    "lesson": "The response crosses the same services in reverse. Track what each service can see alongside the direction of each message.",
+    "scope": "Based on the Cloudflare description of Oblivious HTTP with separate operators. Visibility covers protocol roles only.",
+    "sources": [
+      {
+        "title": "Cloudflare · Oblivious HTTP protocol design",
+        "url": "https://blog.cloudflare.com/stronger-than-a-promise-proving-oblivious-http-privacy-properties"
+      }
+    ],
+    "turns": [
+      {
+        "turn": 1,
+        "kind": "build",
+        "patch": {
+          "client>relay": "wrapped",
+          "relay>gateway": "forward"
+        },
+        "state": {
+          "client>relay": "wrapped",
+          "relay>gateway": "forward"
+        },
+        "note": "Route both request hops through the relay path."
+      },
+      {
+        "turn": 2,
+        "kind": "build",
+        "patch": {
+          "gateway>origin": "plain",
+          "origin>gateway": "reply"
+        },
+        "state": {
+          "client>relay": "wrapped",
+          "relay>gateway": "forward",
+          "gateway>origin": "plain",
+          "origin>gateway": "reply"
+        },
+        "note": "The origin replies to the gateway first."
+      },
+      {
+        "turn": 3,
+        "kind": "build",
+        "patch": {
+          "gateway>relay": "sealed",
+          "relay>client": "return"
+        },
+        "state": {
+          "client>relay": "wrapped",
+          "relay>gateway": "forward",
+          "gateway>origin": "plain",
+          "origin>gateway": "reply",
+          "gateway>relay": "sealed",
+          "relay>client": "return"
+        },
+        "note": "Complete the return path in reverse order."
+      },
+      {
+        "turn": 4,
+        "kind": "build",
+        "patch": {
+          "relay.ip": "yes",
+          "relay.body": "no"
+        },
+        "state": {
+          "client>relay": "wrapped",
+          "relay>gateway": "forward",
+          "gateway>origin": "plain",
+          "origin>gateway": "reply",
+          "gateway>relay": "sealed",
+          "relay>client": "return",
+          "relay.ip": "yes",
+          "relay.body": "no"
+        },
+        "note": "The relay sees the source IP but cannot read the payload."
+      },
+      {
+        "turn": 5,
+        "kind": "build",
+        "patch": {
+          "gateway.body": "yes",
+          "gateway.ip": "no"
+        },
+        "state": {
+          "client>relay": "wrapped",
+          "relay>gateway": "forward",
+          "gateway>origin": "plain",
+          "origin>gateway": "reply",
+          "gateway>relay": "sealed",
+          "relay>client": "return",
+          "relay.ip": "yes",
+          "relay.body": "no",
+          "gateway.body": "yes",
+          "gateway.ip": "no"
+        },
+        "note": "The gateway has the complementary view."
+      },
+      {
+        "turn": 6,
+        "kind": "hold",
+        "patch": {},
+        "state": {
+          "client>relay": "wrapped",
+          "relay>gateway": "forward",
+          "gateway>origin": "plain",
+          "origin>gateway": "reply",
+          "gateway>relay": "sealed",
+          "relay>client": "return",
+          "relay.ip": "yes",
+          "relay.body": "no",
+          "gateway.body": "yes",
+          "gateway.ip": "no"
+        },
+        "note": "A limit on one role does not apply to every role."
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "org": "USGS",
+    "title": "One storm, three return paths",
+    "question": "How can one storm feed a river both now and much later?",
+    "lesson": "Runoff, infiltration, and transpiration form overlapping cycles. Groundwater can enter a river or flow directly into the ocean.",
+    "scope": "Three paths adapted from the USGS water cycle diagram. Arrows indicate possible directions without specifying quantities or transit times.",
+    "sources": [
+      {
+        "title": "USGS · Water cycle diagram",
+        "url": "https://water.usgs.gov/edu/graphics/watercycle-usgs.pdf"
+      },
+      {
+        "title": "USGS · Groundwater flow",
+        "url": "https://www.usgs.gov/water-science-school/science/groundwater-flow-and-water-cycle"
+      }
+    ],
+    "turns": [
+      {
+        "turn": 1,
+        "kind": "build",
+        "patch": {
+          "ocean>vapor": "evaporate",
+          "vapor>clouds": "condense",
+          "clouds>rain": "rain"
+        },
+        "state": {
+          "ocean>vapor": "evaporate",
+          "vapor>clouds": "condense",
+          "clouds>rain": "rain"
+        },
+        "note": "Build the atmospheric path."
+      },
+      {
+        "turn": 2,
+        "kind": "build",
+        "patch": {
+          "rain>runoff": "overland",
+          "runoff>river": "collect",
+          "river>ocean": "discharge"
+        },
+        "state": {
+          "ocean>vapor": "evaporate",
+          "vapor>clouds": "condense",
+          "clouds>rain": "rain",
+          "rain>runoff": "overland",
+          "runoff>river": "collect",
+          "river>ocean": "discharge"
+        },
+        "note": "Close the surface loop."
+      },
+      {
+        "turn": 3,
+        "kind": "build",
+        "patch": {
+          "rain>soil": "infiltrate",
+          "soil>aquifer": "recharge"
+        },
+        "state": {
+          "ocean>vapor": "evaporate",
+          "vapor>clouds": "condense",
+          "clouds>rain": "rain",
+          "rain>runoff": "overland",
+          "runoff>river": "collect",
+          "river>ocean": "discharge",
+          "rain>soil": "infiltrate",
+          "soil>aquifer": "recharge"
+        },
+        "note": "Add an underground branch from the same rainfall."
+      },
+      {
+        "turn": 4,
+        "kind": "build",
+        "patch": {
+          "aquifer>river": "baseflow",
+          "aquifer>ocean": "discharge"
+        },
+        "state": {
+          "ocean>vapor": "evaporate",
+          "vapor>clouds": "condense",
+          "clouds>rain": "rain",
+          "rain>runoff": "overland",
+          "runoff>river": "collect",
+          "river>ocean": "discharge",
+          "rain>soil": "infiltrate",
+          "soil>aquifer": "recharge",
+          "aquifer>river": "baseflow",
+          "aquifer>ocean": "discharge"
+        },
+        "note": "Groundwater can also feed the river."
+      },
+      {
+        "turn": 5,
+        "kind": "build",
+        "patch": {
+          "soil>plants": "uptake",
+          "plants>vapor": "transpire"
+        },
+        "state": {
+          "ocean>vapor": "evaporate",
+          "vapor>clouds": "condense",
+          "clouds>rain": "rain",
+          "rain>runoff": "overland",
+          "runoff>river": "collect",
+          "river>ocean": "discharge",
+          "rain>soil": "infiltrate",
+          "soil>aquifer": "recharge",
+          "aquifer>river": "baseflow",
+          "aquifer>ocean": "discharge",
+          "soil>plants": "uptake",
+          "plants>vapor": "transpire"
+        },
+        "note": "Return transpiration to vapor, without a shortcut to rain."
+      },
+      {
+        "turn": 6,
+        "kind": "build",
+        "patch": {
+          "clouds>snow": "snowfall",
+          "snow>runoff": "melt"
+        },
+        "state": {
+          "ocean>vapor": "evaporate",
+          "vapor>clouds": "condense",
+          "clouds>rain": "rain",
+          "rain>runoff": "overland",
+          "runoff>river": "collect",
+          "river>ocean": "discharge",
+          "rain>soil": "infiltrate",
+          "soil>aquifer": "recharge",
+          "aquifer>river": "baseflow",
+          "aquifer>ocean": "discharge",
+          "soil>plants": "uptake",
+          "plants>vapor": "transpire",
+          "clouds>snow": "snowfall",
+          "snow>runoff": "melt"
+        },
+        "note": "Add snowmelt as a separate input to runoff."
+      },
+      {
+        "turn": 7,
+        "kind": "hold",
+        "patch": {},
+        "state": {
+          "ocean>vapor": "evaporate",
+          "vapor>clouds": "condense",
+          "clouds>rain": "rain",
+          "rain>runoff": "overland",
+          "runoff>river": "collect",
+          "river>ocean": "discharge",
+          "rain>soil": "infiltrate",
+          "soil>aquifer": "recharge",
+          "aquifer>river": "baseflow",
+          "aquifer>ocean": "discharge",
+          "soil>plants": "uptake",
+          "plants>vapor": "transpire",
+          "clouds>snow": "snowfall",
+          "snow>runoff": "melt"
+        },
+        "note": "Leave unreported proportions unspecified."
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "org": "Weaviate",
+    "title": "Hybrid search, new winner",
+    "question": "Why does document 1 win when document 2 leads vector search?",
+    "lesson": "Match documents by ID across both lists. A small score gap can matter more than a rank difference when the weight changes.",
+    "scope": "Normalized scores come from the Weaviate example at three decimal places. Combined values use four decimals. The 0.99 weight is an added experiment.",
+    "sources": [
+      {
+        "title": "Weaviate · Hybrid search fusion algorithms",
+        "url": "https://weaviate.io/blog/hybrid-search-fusion-algorithms"
+      }
+    ],
+    "turns": [
+      {
+        "turn": 1,
+        "kind": "build",
+        "patch": {
+          "query>bm25": "search",
+          "query>vector": "search"
+        },
+        "state": {
+          "query>bm25": "search",
+          "query>vector": "search"
+        },
+        "note": "Retrieve in parallel and keep the two scales separate."
+      },
+      {
+        "turn": 2,
+        "kind": "build",
+        "patch": {
+          "bm25>lexical": "normalize",
+          "vector>semantic": "normalize"
+        },
+        "state": {
+          "query>bm25": "search",
+          "query>vector": "search",
+          "bm25>lexical": "normalize",
+          "vector>semantic": "normalize"
+        },
+        "note": "Normalize within each channel."
+      },
+      {
+        "turn": 3,
+        "kind": "build",
+        "patch": {
+          "k.0": "0.511",
+          "k.1": "1.000",
+          "k.2": "0.450",
+          "k.3": "0.000",
+          "k.4": "0.022"
+        },
+        "state": {
+          "query>bm25": "search",
+          "query>vector": "search",
+          "bm25>lexical": "normalize",
+          "vector>semantic": "normalize",
+          "k.0": "0.511",
+          "k.1": "1.000",
+          "k.2": "0.450",
+          "k.3": "0.000",
+          "k.4": "0.022"
+        },
+        "note": "Document IDs identify rows. Document 1 leads keyword search."
+      },
+      {
+        "turn": 4,
+        "kind": "build",
+        "patch": {
+          "v.2": "1.000",
+          "v.4": "0.996",
+          "v.0": "0.993",
+          "v.1": "0.986",
+          "v.3": "0.000"
+        },
+        "state": {
+          "query>bm25": "search",
+          "query>vector": "search",
+          "bm25>lexical": "normalize",
+          "vector>semantic": "normalize",
+          "k.0": "0.511",
+          "k.1": "1.000",
+          "k.2": "0.450",
+          "k.3": "0.000",
+          "k.4": "0.022",
+          "v.2": "1.000",
+          "v.4": "0.996",
+          "v.0": "0.993",
+          "v.1": "0.986",
+          "v.3": "0.000"
+        },
+        "note": "Map the ranked scores back to document IDs."
+      },
+      {
+        "turn": 5,
+        "kind": "build",
+        "patch": {
+          "lexical>fusion": "combine",
+          "semantic>fusion": "combine",
+          "fusion>ranking": "sort",
+          "alpha": "0.50"
+        },
+        "state": {
+          "query>bm25": "search",
+          "query>vector": "search",
+          "bm25>lexical": "normalize",
+          "vector>semantic": "normalize",
+          "k.0": "0.511",
+          "k.1": "1.000",
+          "k.2": "0.450",
+          "k.3": "0.000",
+          "k.4": "0.022",
+          "v.2": "1.000",
+          "v.4": "0.996",
+          "v.0": "0.993",
+          "v.1": "0.986",
+          "v.3": "0.000",
+          "lexical>fusion": "combine",
+          "semantic>fusion": "combine",
+          "fusion>ranking": "sort",
+          "alpha": "0.50"
+        },
+        "note": "Document 1 wins using (1 − α) × keyword + α × vector."
+      },
+      {
+        "turn": 6,
+        "kind": "revise",
+        "patch": {
+          "alpha": "0.99"
+        },
+        "state": {
+          "query>bm25": "search",
+          "query>vector": "search",
+          "bm25>lexical": "normalize",
+          "vector>semantic": "normalize",
+          "k.0": "0.511",
+          "k.1": "1.000",
+          "k.2": "0.450",
+          "k.3": "0.000",
+          "k.4": "0.022",
+          "v.2": "1.000",
+          "v.4": "0.996",
+          "v.0": "0.993",
+          "v.1": "0.986",
+          "v.3": "0.000",
+          "lexical>fusion": "combine",
+          "semantic>fusion": "combine",
+          "fusion>ranking": "sort",
+          "alpha": "0.99"
+        },
+        "note": "Document 2 takes the lead. Preserve both input series."
+      },
+      {
+        "turn": 7,
+        "kind": "hold",
+        "patch": {},
+        "state": {
+          "query>bm25": "search",
+          "query>vector": "search",
+          "bm25>lexical": "normalize",
+          "vector>semantic": "normalize",
+          "k.0": "0.511",
+          "k.1": "1.000",
+          "k.2": "0.450",
+          "k.3": "0.000",
+          "k.4": "0.022",
+          "v.2": "1.000",
+          "v.4": "0.996",
+          "v.0": "0.993",
+          "v.1": "0.986",
+          "v.3": "0.000",
+          "lexical>fusion": "combine",
+          "semantic>fusion": "combine",
+          "fusion>ranking": "sort",
+          "alpha": "0.99"
+        },
+        "note": "A hypothetical question leaves the weight unchanged."
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "org": "Cohort lab",
+    "title": "Every channel improved. Did we?",
+    "question": "How did overall conversion halve while both channels improved?",
+    "lesson": "Weight conversions by signups. The lower-converting self-serve channel grew large enough to reverse the overall trend.",
+    "scope": "Synthetic example of Simpson’s paradox. Channels are disjoint and observation windows match. Each rate divides paying accounts by signups.",
+    "sources": [],
+    "turns": [
+      {
+        "turn": 1,
+        "kind": "build",
+        "patch": {
+          "q1.self.signup": "100",
+          "q1.self.active": "40",
+          "q1.self.paid": "10"
+        },
+        "state": {
+          "q1.self.signup": "100",
+          "q1.self.active": "40",
+          "q1.self.paid": "10"
+        },
+        "note": "Use all 100 signups as the denominator."
+      },
+      {
+        "turn": 2,
+        "kind": "build",
+        "patch": {
+          "q1.sales.signup": "900",
+          "q1.sales.active": "720",
+          "q1.sales.paid": "360"
+        },
+        "state": {
+          "q1.self.signup": "100",
+          "q1.self.active": "40",
+          "q1.self.paid": "10",
+          "q1.sales.signup": "900",
+          "q1.sales.active": "720",
+          "q1.sales.paid": "360"
+        },
+        "note": "The two channels total 370 paying accounts out of 1,000."
+      },
+      {
+        "turn": 3,
+        "kind": "build",
+        "patch": {
+          "q2.self.signup": "900",
+          "q2.self.active": "450"
+        },
+        "state": {
+          "q1.self.signup": "100",
+          "q1.self.active": "40",
+          "q1.self.paid": "10",
+          "q1.sales.signup": "900",
+          "q1.sales.active": "720",
+          "q1.sales.paid": "360",
+          "q2.self.signup": "900",
+          "q2.self.active": "450"
+        },
+        "note": "Leave the unreported paid count blank."
+      },
+      {
+        "turn": 4,
+        "kind": "build",
+        "patch": {
+          "q2.self.paid": "135"
+        },
+        "state": {
+          "q1.self.signup": "100",
+          "q1.self.active": "40",
+          "q1.self.paid": "10",
+          "q1.sales.signup": "900",
+          "q1.sales.active": "720",
+          "q1.sales.paid": "360",
+          "q2.self.signup": "900",
+          "q2.self.active": "450",
+          "q2.self.paid": "135"
+        },
+        "note": "Self-serve conversion rises from 10% to 15%."
+      },
+      {
+        "turn": 5,
+        "kind": "build",
+        "patch": {
+          "q2.sales.signup": "100",
+          "q2.sales.active": "90",
+          "q2.sales.paid": "50"
+        },
+        "state": {
+          "q1.self.signup": "100",
+          "q1.self.active": "40",
+          "q1.self.paid": "10",
+          "q1.sales.signup": "900",
+          "q1.sales.active": "720",
+          "q1.sales.paid": "360",
+          "q2.self.signup": "900",
+          "q2.self.active": "450",
+          "q2.self.paid": "135",
+          "q2.sales.signup": "100",
+          "q2.sales.active": "90",
+          "q2.sales.paid": "50"
+        },
+        "note": "Sales rises from 40% to 50%. Overall conversion falls from 37% to 18.5%."
+      },
+      {
+        "turn": 6,
+        "kind": "hold",
+        "patch": {},
+        "state": {
+          "q1.self.signup": "100",
+          "q1.self.active": "40",
+          "q1.self.paid": "10",
+          "q1.sales.signup": "900",
+          "q1.sales.active": "720",
+          "q1.sales.paid": "360",
+          "q2.self.signup": "900",
+          "q2.self.active": "450",
+          "q2.self.paid": "135",
+          "q2.sales.signup": "100",
+          "q2.sales.active": "90",
+          "q2.sales.paid": "50"
+        },
+        "note": "A simple average ignores the different denominators."
+      },
+      {
+        "turn": 7,
+        "kind": "hold",
+        "patch": {},
+        "state": {
+          "q1.self.signup": "100",
+          "q1.self.active": "40",
+          "q1.self.paid": "10",
+          "q1.sales.signup": "900",
+          "q1.sales.active": "720",
+          "q1.sales.paid": "360",
+          "q2.self.signup": "900",
+          "q2.self.active": "450",
+          "q2.self.paid": "135",
+          "q2.sales.signup": "100",
+          "q2.sales.active": "90",
+          "q2.sales.paid": "50"
+        },
+        "note": "The conclusion adds no observations."
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "org": "Slack",
+    "title": "More accounts, slower expansion",
+    "question": "How can large accounts contribute more revenue while retention falls?",
+    "lesson": "Large customers are a subset of paying customers. Give counts, revenue share, and net dollar retention distinct scales.",
+    "scope": "Adapted from the Slack FY2020 Form 10-K. Years end January 31. Paid counts are rounded down to thousands. Large accounts exceed $100,000 in year-end ARR. Revenue shares are approximate.",
+    "sources": [
+      {
+        "title": "Slack · FY2020 Form 10-K, Key Business Metrics, pp. 59–60",
+        "url": "https://www.sec.gov/Archives/edgar/data/1764925/000176492520000251/a1312010-k.htm"
+      }
+    ],
+    "turns": [
+      {
+        "turn": 1,
+        "kind": "build",
+        "patch": {
+          "FY18.paid": "59000",
+          "FY19.paid": "88000",
+          "FY20.paid": "110000"
+        },
+        "state": {
+          "FY18.paid": "59000",
+          "FY19.paid": "88000",
+          "FY20.paid": "110000"
+        },
+        "note": "Order paid customer counts by fiscal year."
+      },
+      {
+        "turn": 2,
+        "kind": "build",
+        "patch": {
+          "FY18.large": "298",
+          "FY19.large": "575"
+        },
+        "state": {
+          "FY18.paid": "59000",
+          "FY19.paid": "88000",
+          "FY20.paid": "110000",
+          "FY18.large": "298",
+          "FY19.large": "575"
+        },
+        "note": "Keep the ARR threshold separate from counts and revenue."
+      },
+      {
+        "turn": 3,
+        "kind": "build",
+        "patch": {
+          "FY20.large": "893"
+        },
+        "state": {
+          "FY18.paid": "59000",
+          "FY19.paid": "88000",
+          "FY20.paid": "110000",
+          "FY18.large": "298",
+          "FY19.large": "575",
+          "FY20.large": "893"
+        },
+        "note": "Large customers already belong to the total."
+      },
+      {
+        "turn": 4,
+        "kind": "build",
+        "patch": {
+          "FY20.share": "46%",
+          "FY19.share": "40%",
+          "FY18.share": "32%"
+        },
+        "state": {
+          "FY18.paid": "59000",
+          "FY19.paid": "88000",
+          "FY20.paid": "110000",
+          "FY18.large": "298",
+          "FY19.large": "575",
+          "FY20.large": "893",
+          "FY20.share": "46%",
+          "FY19.share": "40%",
+          "FY18.share": "32%"
+        },
+        "note": "Match each share to its year despite the reverse order."
+      },
+      {
+        "turn": 5,
+        "kind": "build",
+        "patch": {
+          "FY18.ndr": "152%",
+          "FY19.ndr": "143%",
+          "FY20.ndr": "132%"
+        },
+        "state": {
+          "FY18.paid": "59000",
+          "FY19.paid": "88000",
+          "FY20.paid": "110000",
+          "FY18.large": "298",
+          "FY19.large": "575",
+          "FY20.large": "893",
+          "FY20.share": "46%",
+          "FY19.share": "40%",
+          "FY18.share": "32%",
+          "FY18.ndr": "152%",
+          "FY19.ndr": "143%",
+          "FY20.ndr": "132%"
+        },
+        "note": "Give net dollar retention its own scale above 100%."
+      },
+      {
+        "turn": 6,
+        "kind": "hold",
+        "patch": {},
+        "state": {
+          "FY18.paid": "59000",
+          "FY19.paid": "88000",
+          "FY20.paid": "110000",
+          "FY18.large": "298",
+          "FY19.large": "575",
+          "FY20.large": "893",
+          "FY20.share": "46%",
+          "FY19.share": "40%",
+          "FY18.share": "32%",
+          "FY18.ndr": "152%",
+          "FY19.ndr": "143%",
+          "FY20.ndr": "132%"
+        },
+        "note": "Keep the reported 46% through the question."
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "org": "Microsoft",
+    "title": "One quarter, two cloud numbers",
+    "question": "Which cloud figure belongs in the segment total?",
+    "lesson": "Microsoft Cloud spans segments. The rounded segment amounts sum to 76.5 while reported revenue is 76.4. Keep the next-quarter ranges separate.",
+    "scope": "Adapted from the Microsoft FY25 Q4 earnings call on July 30, 2025. The quarter ended June 30. Amounts are in billions of dollars. The tentative mishearing and questions are test inputs.",
+    "sources": [
+      {
+        "title": "Microsoft · FY25 Q4 call, Amy Hood, results and Q1 outlook",
+        "url": "https://www.microsoft.com/en-us/investor/events/fy-2025/earnings-fy-2025-q4"
+      },
+      {
+        "title": "Microsoft · Cloud metrics",
+        "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q4/metrics"
+      },
+      {
+        "title": "Microsoft · FY25 Q4 earnings release",
+        "url": "https://www.microsoft.com/en-us/Investor/earnings/fy-2025-Q4/press-release-webcast"
+      }
+    ],
+    "turns": [
+      {
+        "turn": 1,
+        "kind": "build",
+        "patch": {
+          "total.rev": "76.4",
+          "total.yoy": "18%",
+          "total.cc": "17%"
+        },
+        "state": {
+          "total.rev": "76.4",
+          "total.yoy": "18%",
+          "total.cc": "17%"
+        },
+        "note": "Keep the reported total and distinguish both growth measures."
+      },
+      {
+        "turn": 2,
+        "kind": "build",
+        "patch": {
+          "cloud.rev": "46.7",
+          "cloud.gm": "68%"
+        },
+        "state": {
+          "total.rev": "76.4",
+          "total.yoy": "18%",
+          "total.cc": "17%",
+          "cloud.rev": "46.7",
+          "cloud.gm": "68%"
+        },
+        "note": "The cloud metric spans reporting segments."
+      },
+      {
+        "turn": 3,
+        "kind": "build",
+        "patch": {
+          "pbp.rev": "33.1",
+          "pbp.yoy": "16%"
+        },
+        "state": {
+          "total.rev": "76.4",
+          "total.yoy": "18%",
+          "total.cc": "17%",
+          "cloud.rev": "46.7",
+          "cloud.gm": "68%",
+          "pbp.rev": "33.1",
+          "pbp.yoy": "16%"
+        },
+        "note": "Record the first segment and its annual growth."
+      },
+      {
+        "turn": 4,
+        "kind": "build",
+        "patch": {
+          "ic.rev": "29.9",
+          "ic.yoy": "26%",
+          "azure.yoy": "39%"
+        },
+        "state": {
+          "total.rev": "76.4",
+          "total.yoy": "18%",
+          "total.cc": "17%",
+          "cloud.rev": "46.7",
+          "cloud.gm": "68%",
+          "pbp.rev": "33.1",
+          "pbp.yoy": "16%",
+          "ic.rev": "29.9",
+          "ic.yoy": "26%",
+          "azure.yoy": "39%"
+        },
+        "note": "Keep Azure growth separate from segment growth."
+      },
+      {
+        "turn": 5,
+        "kind": "build",
+        "patch": {
+          "mpc.rev": "13.5",
+          "mpc.yoy": "9%"
+        },
+        "state": {
+          "total.rev": "76.4",
+          "total.yoy": "18%",
+          "total.cc": "17%",
+          "cloud.rev": "46.7",
+          "cloud.gm": "68%",
+          "pbp.rev": "33.1",
+          "pbp.yoy": "16%",
+          "ic.rev": "29.9",
+          "ic.yoy": "26%",
+          "azure.yoy": "39%",
+          "mpc.rev": "13.5",
+          "mpc.yoy": "9%"
+        },
+        "note": "Preserve the reported total despite rounding differences."
+      },
+      {
+        "turn": 6,
+        "kind": "build",
+        "patch": {
+          "pbp.low": "32.2",
+          "pbp.high": "32.5"
+        },
+        "state": {
+          "total.rev": "76.4",
+          "total.yoy": "18%",
+          "total.cc": "17%",
+          "cloud.rev": "46.7",
+          "cloud.gm": "68%",
+          "pbp.rev": "33.1",
+          "pbp.yoy": "16%",
+          "ic.rev": "29.9",
+          "ic.yoy": "26%",
+          "azure.yoy": "39%",
+          "mpc.rev": "13.5",
+          "mpc.yoy": "9%",
+          "pbp.low": "32.2",
+          "pbp.high": "32.5"
+        },
+        "note": "Separate the next-quarter outlook from actual revenue."
+      },
+      {
+        "turn": 7,
+        "kind": "build",
+        "patch": {
+          "ic.low": "30.1",
+          "ic.high": "30.4"
+        },
+        "state": {
+          "total.rev": "76.4",
+          "total.yoy": "18%",
+          "total.cc": "17%",
+          "cloud.rev": "46.7",
+          "cloud.gm": "68%",
+          "pbp.rev": "33.1",
+          "pbp.yoy": "16%",
+          "ic.rev": "29.9",
+          "ic.yoy": "26%",
+          "azure.yoy": "39%",
+          "mpc.rev": "13.5",
+          "mpc.yoy": "9%",
+          "pbp.low": "32.2",
+          "pbp.high": "32.5",
+          "ic.low": "30.1",
+          "ic.high": "30.4"
+        },
+        "note": "Carry forward the guidance period."
+      },
+      {
+        "turn": 8,
+        "kind": "build",
+        "patch": {
+          "mpc.low": "12.4",
+          "mpc.high": "12.9"
+        },
+        "state": {
+          "total.rev": "76.4",
+          "total.yoy": "18%",
+          "total.cc": "17%",
+          "cloud.rev": "46.7",
+          "cloud.gm": "68%",
+          "pbp.rev": "33.1",
+          "pbp.yoy": "16%",
+          "ic.rev": "29.9",
+          "ic.yoy": "26%",
+          "azure.yoy": "39%",
+          "mpc.rev": "13.5",
+          "mpc.yoy": "9%",
+          "pbp.low": "32.2",
+          "pbp.high": "32.5",
+          "ic.low": "30.1",
+          "ic.high": "30.4",
+          "mpc.low": "12.4",
+          "mpc.high": "12.9"
+        },
+        "note": "Complete all three ranges."
+      },
+      {
+        "turn": 9,
+        "kind": "hold",
+        "patch": {},
+        "state": {
+          "total.rev": "76.4",
+          "total.yoy": "18%",
+          "total.cc": "17%",
+          "cloud.rev": "46.7",
+          "cloud.gm": "68%",
+          "pbp.rev": "33.1",
+          "pbp.yoy": "16%",
+          "ic.rev": "29.9",
+          "ic.yoy": "26%",
+          "azure.yoy": "39%",
+          "mpc.rev": "13.5",
+          "mpc.yoy": "9%",
+          "pbp.low": "32.2",
+          "pbp.high": "32.5",
+          "ic.low": "30.1",
+          "ic.high": "30.4",
+          "mpc.low": "12.4",
+          "mpc.high": "12.9"
+        },
+        "note": "Avoid double counting. The question adds no figure."
+      }
+    ]
+  }
+]

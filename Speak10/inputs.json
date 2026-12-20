@@ -1,0 +1,584 @@
+[
+  {
+    "id": "01",
+    "category": "System design",
+    "entities": [
+      "A",
+      "B",
+      "C",
+      "router",
+      "service",
+      "X",
+      "Y",
+      "db"
+    ],
+    "fields": "X/Y are workers for different rows. A/B/C are readers. Use request, route, create, join, read, deliver. Deliveries go directly from worker to reader as logical subscriptions.",
+    "turns": [
+      {
+        "turn": 1,
+        "durationMs": 4300,
+        "partial": "A, B and C all request the same cha",
+        "text": "A, B and C all request the same channel through the router."
+      },
+      {
+        "turn": 2,
+        "durationMs": 4300,
+        "partial": "The router uses the channel ID to pi",
+        "text": "The router uses the channel ID to pick a single data service."
+      },
+      {
+        "turn": 3,
+        "durationMs": 5700,
+        "partial": "A creates worker X on that service. B an",
+        "text": "A creates worker X on that service. B and C join X for the same row."
+      },
+      {
+        "turn": 4,
+        "durationMs": 6000,
+        "partial": "Wait. C actually wants a different row in that chan",
+        "text": "Wait. C actually wants a different row in that channel. Give C a new worker Y instead."
+      },
+      {
+        "turn": 5,
+        "durationMs": 3600,
+        "partial": "Each worker reads its own row f",
+        "text": "Each worker reads its own row from the database once."
+      },
+      {
+        "turn": 6,
+        "durationMs": 4600,
+        "partial": "X delivers its result to A and B.",
+        "text": "X delivers its result to A and B. Y delivers only to C."
+      },
+      {
+        "turn": 7,
+        "durationMs": 4600,
+        "partial": "If all three had asked for different rows",
+        "text": "If all three had asked for different rows, would we need three reads?"
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "category": "DevRel",
+    "entities": [
+      "mic",
+      "stt",
+      "draft",
+      "turn",
+      "check",
+      "discard",
+      "retry",
+      "synth",
+      "buffer",
+      "speaker"
+    ],
+    "fields": "Use audio, transcript, early, confirm, candidate, changed, rebuild, valid, speak, release, hold, gate. check is the context check. synth is TTS. buffer contains speculative audio.",
+    "turns": [
+      {
+        "turn": 1,
+        "durationMs": 6000,
+        "partial": "The mic streams audio to STT. Its transcript starts an ear",
+        "text": "The mic streams audio to STT. Its transcript starts an early draft and also feeds turn detection."
+      },
+      {
+        "turn": 2,
+        "durationMs": 6000,
+        "partial": "The draft is a candidate for a context check. Turn dete",
+        "text": "The draft is a candidate for a context check. Turn detection confirms when to run that check."
+      },
+      {
+        "turn": 3,
+        "durationMs": 5000,
+        "partial": "A valid draft goes from the check to speech synth",
+        "text": "A valid draft goes from the check to speech synthesis. Synthesis feeds the speaker."
+      },
+      {
+        "turn": 4,
+        "durationMs": 5300,
+        "partial": "If tools changed, the check discards the draft a",
+        "text": "If tools changed, the check discards the draft and we rebuild it through a retry."
+      },
+      {
+        "turn": 5,
+        "durationMs": 3200,
+        "partial": "That retry goes to synthesi",
+        "text": "That retry goes to synthesis once it is valid."
+      },
+      {
+        "turn": 6,
+        "durationMs": 7500,
+        "partial": "Switch on early TTS. Replace the check-to-synthesis link with draft-to-synt",
+        "text": "Switch on early TTS. Replace the check-to-synthesis link with draft-to-synthesis, then replace direct playback with a buffer."
+      },
+      {
+        "turn": 7,
+        "durationMs": 7800,
+        "partial": "A valid check now gates the buffer. It releases approved audio to the speaker.",
+        "text": "A valid check now gates the buffer. It releases approved audio to the speaker. Any changed context discards the buffered audio too."
+      },
+      {
+        "turn": 8,
+        "durationMs": 2500,
+        "partial": "Would faster synthesis alone",
+        "text": "Would faster synthesis alone fix turn detection?"
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "category": "Technical sales",
+    "entities": [
+      "checkout",
+      "hook",
+      "page",
+      "fulfill",
+      "lookup",
+      "paid",
+      "wait",
+      "unique",
+      "skip",
+      "ship",
+      "record"
+    ],
+    "fields": "Use completed, redirect, delayed, invoke, fetch, check, unpaid, eligible, duplicate, first, persist. paid means status decision, unique means atomic deduplication. Use checkout>hook for completed and wait>hook for delayed success.",
+    "turns": [
+      {
+        "turn": 1,
+        "durationMs": 5700,
+        "partial": "Checkout completion triggers a webhook. A redirect can al",
+        "text": "Checkout completion triggers a webhook. A redirect can also take the buyer to the landing page."
+      },
+      {
+        "turn": 2,
+        "durationMs": 3900,
+        "partial": "Both the webhook and the page invoke th",
+        "text": "Both the webhook and the page invoke the same fulfillment handler."
+      },
+      {
+        "turn": 3,
+        "durationMs": 5700,
+        "partial": "The handler fetches the session and line items. That lo",
+        "text": "The handler fetches the session and line items. That lookup leads to a payment status check."
+      },
+      {
+        "turn": 4,
+        "durationMs": 3900,
+        "partial": "Unpaid sessions wait. Delayed payment success l",
+        "text": "Unpaid sessions wait. Delayed payment success later triggers the webhook again."
+      },
+      {
+        "turn": 5,
+        "durationMs": 3900,
+        "partial": "Eligible sessions go through an atomic session",
+        "text": "Eligible sessions go through an atomic session guard. Duplicates skip shipment."
+      },
+      {
+        "turn": 6,
+        "durationMs": 2800,
+        "partial": "The first eligible attempt ships, t",
+        "text": "The first eligible attempt ships, then records fulfillment."
+      },
+      {
+        "turn": 7,
+        "durationMs": 5300,
+        "partial": "The customer closed the tab in this run. Remove t",
+        "text": "The customer closed the tab in this run. Remove the redirect and its page callback."
+      },
+      {
+        "turn": 8,
+        "durationMs": 2500,
+        "partial": "Could a second webhook s",
+        "text": "Could a second webhook ship another box?"
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "category": "System design",
+    "entities": [
+      "reads",
+      "writes",
+      "old",
+      "new",
+      "backfill",
+      "compare",
+      "alert"
+    ],
+    "fields": "Use read, primary, mirror, scan, fill, sample, mismatch, archive. old means Customers and new means Subscriptions. Model the active links only.",
+    "turns": [
+      {
+        "turn": 1,
+        "durationMs": 4600,
+        "partial": "Reads hit Customers, the old table. Writes",
+        "text": "Reads hit Customers, the old table. Writes also go there as the primary."
+      },
+      {
+        "turn": 2,
+        "durationMs": 3600,
+        "partial": "Mirror new writes from Customers to Sub",
+        "text": "Mirror new writes from Customers to Subscriptions, our new table."
+      },
+      {
+        "turn": 3,
+        "durationMs": 5700,
+        "partial": "For historical rows, scan the old table into a back",
+        "text": "For historical rows, scan the old table into a backfill job that fills the new table."
+      },
+      {
+        "turn": 4,
+        "durationMs": 5700,
+        "partial": "The backfill is done. Remove its links. Compare samples fr",
+        "text": "The backfill is done. Remove its links. Compare samples from both stores and alert on mismatches."
+      },
+      {
+        "turn": 5,
+        "durationMs": 4300,
+        "partial": "Move just the reads to Subscriptions. Ke",
+        "text": "Move just the reads to Subscriptions. Keep both writes as they are."
+      },
+      {
+        "turn": 6,
+        "durationMs": 2200,
+        "partial": "Can we retire Custo",
+        "text": "Can we retire Customers already?"
+      },
+      {
+        "turn": 7,
+        "durationMs": 4300,
+        "partial": "Now reverse the writes. Subscriptions becomes prima",
+        "text": "Now reverse the writes. Subscriptions becomes primary and archives back to Customers."
+      },
+      {
+        "turn": 8,
+        "durationMs": 3600,
+        "partial": "Finally stop archiving and remove the c",
+        "text": "Finally stop archiving and remove the comparison and alert paths."
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "category": "Technical sales",
+    "entities": [
+      "client",
+      "relay",
+      "gateway",
+      "origin"
+    ],
+    "fields": "Edges use wrapped, forward, plain, reply, sealed, return. For visibility use relay.ip relay.body gateway.ip gateway.body with yes/no. ip means client source IP. body means readable application payload.",
+    "turns": [
+      {
+        "turn": 1,
+        "durationMs": 5300,
+        "partial": "The client sends a wrapped request to the relay,",
+        "text": "The client sends a wrapped request to the relay, which forwards it to the gateway."
+      },
+      {
+        "turn": 2,
+        "durationMs": 5300,
+        "partial": "The gateway passes the readable request to the origin",
+        "text": "The gateway passes the readable request to the origin. The origin replies to the gateway."
+      },
+      {
+        "turn": 3,
+        "durationMs": 5300,
+        "partial": "The gateway seals the response for the relay. Th",
+        "text": "The gateway seals the response for the relay. The relay returns it to the client."
+      },
+      {
+        "turn": 4,
+        "durationMs": 4600,
+        "partial": "The relay sees the client IP address but can",
+        "text": "The relay sees the client IP address but cannot read the application body."
+      },
+      {
+        "turn": 5,
+        "durationMs": 5700,
+        "partial": "The gateway can read the body. For the client IP",
+        "text": "The gateway can read the body. For the client IP, it sees only the relay address."
+      },
+      {
+        "turn": 6,
+        "durationMs": 3200,
+        "partial": "So does that mean nobody ca",
+        "text": "So does that mean nobody can see the payload?"
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "category": "Teaching",
+    "entities": [
+      "ocean",
+      "vapor",
+      "clouds",
+      "rain",
+      "runoff",
+      "river",
+      "soil",
+      "aquifer",
+      "plants",
+      "snow"
+    ],
+    "fields": "Use evaporate, condense, rain, overland, collect, discharge, infiltrate, recharge, baseflow, uptake, transpire, snowfall, melt.",
+    "turns": [
+      {
+        "turn": 1,
+        "durationMs": 4300,
+        "partial": "Ocean water evaporates into vapor. Vapor condens",
+        "text": "Ocean water evaporates into vapor. Vapor condenses into clouds, then rain falls."
+      },
+      {
+        "turn": 2,
+        "durationMs": 4600,
+        "partial": "Some rain becomes runoff. The river collects i",
+        "text": "Some rain becomes runoff. The river collects it and discharges into the ocean."
+      },
+      {
+        "turn": 3,
+        "durationMs": 3200,
+        "partial": "Another share infiltrates the soil a",
+        "text": "Another share infiltrates the soil and recharges the aquifer."
+      },
+      {
+        "turn": 4,
+        "durationMs": 4600,
+        "partial": "The aquifer feeds river baseflow. It can also",
+        "text": "The aquifer feeds river baseflow. It can also discharge directly to the ocean."
+      },
+      {
+        "turn": 5,
+        "durationMs": 4600,
+        "partial": "Plants take up water from the soil and t",
+        "text": "Plants take up water from the soil and transpire it back into vapor."
+      },
+      {
+        "turn": 6,
+        "durationMs": 3600,
+        "partial": "In cold weather clouds can deposit sn",
+        "text": "In cold weather clouds can deposit snow. Snowmelt joins runoff."
+      },
+      {
+        "turn": 7,
+        "durationMs": 2500,
+        "partial": "Did exactly half the rai",
+        "text": "Did exactly half the rain go underground?"
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "category": "Search ranking",
+    "entities": [
+      "query",
+      "bm25",
+      "vector",
+      "lexical",
+      "semantic",
+      "fusion",
+      "ranking"
+    ],
+    "fields": "Edges use search, normalize, combine, sort. Scores use k.0 to k.4 and v.0 to v.4 keyed by document ID, decimal strings with three places. alpha is the vector weight with two decimal places. Do not emit derived rank or total.",
+    "turns": [
+      {
+        "turn": 1,
+        "durationMs": 3900,
+        "partial": "Send the same query to BM25 and ve",
+        "text": "Send the same query to BM25 and vector search in parallel."
+      },
+      {
+        "turn": 2,
+        "durationMs": 3900,
+        "partial": "Use lexical normalization for BM25 and semantic",
+        "text": "Use lexical normalization for BM25 and semantic normalization for vector search."
+      },
+      {
+        "turn": 3,
+        "durationMs": 5700,
+        "partial": "For document IDs 0 through 4, the keyword scores are 0",
+        "text": "For document IDs 0 through 4, the keyword scores are 0.511, 1.000, 0.450, 0.000 and 0.022."
+      },
+      {
+        "turn": 4,
+        "durationMs": 8500,
+        "partial": "Here are vector scores in rank order. Document 2 scores 1.000, 4 scores 0.996",
+        "text": "Here are vector scores in rank order. Document 2 scores 1.000, 4 scores 0.996, 0 scores 0.993, 1 scores 0.986 and 3 scores 0.000."
+      },
+      {
+        "turn": 5,
+        "durationMs": 6000,
+        "partial": "Combine both normalized scores in fusion with alpha at 0.5",
+        "text": "Combine both normalized scores in fusion with alpha at 0.50, then sort the results into a ranking."
+      },
+      {
+        "turn": 6,
+        "durationMs": 4300,
+        "partial": "Change only the vector weight to 0.99. Kee",
+        "text": "Change only the vector weight to 0.99. Keep both original score lists."
+      },
+      {
+        "turn": 7,
+        "durationMs": 2500,
+        "partial": "What if we used keywor",
+        "text": "What if we used keyword search alone?"
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "category": "Founder pitch",
+    "entities": [],
+    "fields": "Keys q1.self.signup / q1.self.active / q1.self.paid. Replace q1 with q2 and self with sales as appropriate. Use integer strings. No rates or totals in the patch.",
+    "turns": [
+      {
+        "turn": 1,
+        "durationMs": 5300,
+        "partial": "In Q1 our self-serve channel had 100 signups, 40 a",
+        "text": "In Q1 our self-serve channel had 100 signups, 40 activations and 10 paying accounts."
+      },
+      {
+        "turn": 2,
+        "durationMs": 5000,
+        "partial": "Sales-led brought 900 signups that same quarte",
+        "text": "Sales-led brought 900 signups that same quarter, with 720 active and 360 paid."
+      },
+      {
+        "turn": 3,
+        "durationMs": 3900,
+        "partial": "In Q2, self-serve scaled to 900 sign",
+        "text": "In Q2, self-serve scaled to 900 signups and 450 activations."
+      },
+      {
+        "turn": 4,
+        "durationMs": 2500,
+        "partial": "Of that self-serve gr",
+        "text": "Of that self-serve group, 135 paid."
+      },
+      {
+        "turn": 5,
+        "durationMs": 4300,
+        "partial": "Q2 sales-led closed with 100 signups",
+        "text": "Q2 sales-led closed with 100 signups, 90 active and 50 paid."
+      },
+      {
+        "turn": 6,
+        "durationMs": 3900,
+        "partial": "Can I just average those two conversi",
+        "text": "Can I just average those two conversion rates and report 32.5%?"
+      },
+      {
+        "turn": 7,
+        "durationMs": 5000,
+        "partial": "The overall drop came from the shift in mix, eve",
+        "text": "The overall drop came from the shift in mix, even though both channels improved."
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "category": "Founder pitch",
+    "entities": [],
+    "fields": "Use FY18.paid FY18.large FY18.share FY18.ndr and analogous FY19 FY20 keys. Counts without thousands separators. Percent strings include %. No derived ratios.",
+    "turns": [
+      {
+        "turn": 1,
+        "durationMs": 5700,
+        "partial": "For FY18, FY19 and FY20, paid customers were 59,000",
+        "text": "For FY18, FY19 and FY20, paid customers were 59,000, 88,000 and 110,000 respectively."
+      },
+      {
+        "turn": 2,
+        "durationMs": 5700,
+        "partial": "The subset above $100,000 in ARR went from",
+        "text": "The subset above $100,000 in ARR went from 298 in FY18 to 575 in FY19."
+      },
+      {
+        "turn": 3,
+        "durationMs": 2800,
+        "partial": "By FY20 that same subset",
+        "text": "By FY20 that same subset was 893 customers."
+      },
+      {
+        "turn": 4,
+        "durationMs": 6400,
+        "partial": "In reverse order, their revenue shares were roughly 46% f",
+        "text": "In reverse order, their revenue shares were roughly 46% for FY20, 40% for FY19 and 32% for FY18."
+      },
+      {
+        "turn": 5,
+        "durationMs": 5000,
+        "partial": "Net dollar retention was 152% in FY18, 143",
+        "text": "Net dollar retention was 152% in FY18, 143% in FY19, then 132% in FY20."
+      },
+      {
+        "turn": 6,
+        "durationMs": 3600,
+        "partial": "Was 132% our share of revenue from",
+        "text": "Was 132% our share of revenue from those large customers?"
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "category": "Earnings call",
+    "entities": [],
+    "fields": "Keys total.rev total.yoy total.cc cloud.rev cloud.gm pbp.rev pbp.yoy ic.rev ic.yoy mpc.rev mpc.yoy azure.yoy pbp.low pbp.high ic.low ic.high mpc.low mpc.high. rev = FY25 Q4 actual, low/high = FY26 Q1 guidance. Use USD billions as decimal strings, one place. Rates end in %. cc = constant-currency growth. cloud = Microsoft Cloud. ic = Intelligent Cloud. No calculated totals.",
+    "turns": [
+      {
+        "turn": 1,
+        "durationMs": 7100,
+        "partial": "For fiscal Q4 2025 Microsoft reported $76.4 billion of revenue. Growth w",
+        "text": "For fiscal Q4 2025 Microsoft reported $76.4 billion of revenue. Growth was 18% as reported and 17% at constant currency."
+      },
+      {
+        "turn": 2,
+        "durationMs": 5300,
+        "partial": "Microsoft Cloud, a cross-segment measure, brought in",
+        "text": "Microsoft Cloud, a cross-segment measure, brought in $46.7 billion at a 68% gross margin."
+      },
+      {
+        "turn": 3,
+        "durationMs": 4300,
+        "partial": "Productivity and Business Processes delivered $33",
+        "text": "Productivity and Business Processes delivered $33.1 billion, up 16% year over year."
+      },
+      {
+        "turn": 4,
+        "durationMs": 5000,
+        "partial": "Intelligent Cloud generated $299 billion",
+        "text": "Intelligent Cloud generated $29.9 billion, up 26%. Azure and other cloud services grew 39%."
+      },
+      {
+        "turn": 5,
+        "durationMs": 2800,
+        "partial": "More Personal Computing grew",
+        "text": "More Personal Computing grew 9% to $13.5 billion."
+      },
+      {
+        "turn": 6,
+        "durationMs": 5700,
+        "partial": "For fiscal Q1 2026 the Productivity and Business Processes re",
+        "text": "For fiscal Q1 2026 the Productivity and Business Processes revenue outlook was $32.2 to $32.5 billion."
+      },
+      {
+        "turn": 7,
+        "durationMs": 3900,
+        "partial": "The same outlook put Intelligent Cloud bet",
+        "text": "The same outlook put Intelligent Cloud between $30.1 and $30.4 billion."
+      },
+      {
+        "turn": 8,
+        "durationMs": 3600,
+        "partial": "More Personal Computing was guided to $",
+        "text": "More Personal Computing was guided to $12.4 through $12.9 billion."
+      },
+      {
+        "turn": 9,
+        "durationMs": 3600,
+        "partial": "Should we add Microsoft Cloud to thos",
+        "text": "Should we add Microsoft Cloud to those three business segments?"
+      }
+    ]
+  }
+]

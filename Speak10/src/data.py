@@ -1,0 +1,108 @@
+import re,json
+cases=[]
+def new(tag,org,title,question,lesson,scope,sources,entities,attributes=''):
+ global c
+ c=dict(id='%02d'%(len(cases)+1),category=tag,org=org,title=title,question=question,lesson=lesson,scope=scope,sources=[dict(title=a,url=b)for a,b in sources],entities=entities.split(),fields=attributes,steps=[])
+ cases.append(c)
+def t(text,edit,note,phase='build',partial=None):
+ before=c['steps'][-1]['state'].copy() if c['steps'] else {}
+ patch={}
+ for item in edit.split():
+  k,v=item.split('=')
+  assert k not in patch
+  if '>' in k:assert all(n in c['entities'] for n in k.split('>')),(c['org'],k)
+  if v=='-': del before[k];patch[k]=None
+  else:assert before.get(k)!=v;before[k]=v;patch[k]=v
+ d=round(max(2200,len(re.findall(r'[A-Za-z0-9$%.]+|[\u4e00-\u9fff]',text))*355)/100)*100
+ c['steps'].append(dict(turn=len(c['steps'])+1,text=text,durationMs=d,partial=partial or text[:int(.6*len(text))].rstrip(),patch=patch,state=before,note=note,kind='hold' if not patch else phase))
+
+new('System design','Discord','Three readers, how many reads?','How many reads does it take to serve three people opening the same channel?','The channel selects a service. The row key determines which readers can share a read. Only the last reader changes targets.','Based on consistent routing and request coalescing at Discord. The labels are illustrative and the correction precedes execution.',[('Discord Engineering · How Discord Stores Trillions of Messages','https://discord.com/blog/how-discord-stores-trillions-of-messages')],'A B C router service X Y db','X/Y are workers for different rows. A/B/C are readers. Use request, route, create, join, read, deliver. Deliveries go directly from worker to reader as logical subscriptions.')
+t('A, B and C all request the same channel through the router.','A>router=request B>router=request C>router=request','All three readers enter through one router.')
+t('The router uses the channel ID to pick a single data service.','router>service=route','The channel hash selects the service. The read count is still open.')
+t('A creates worker X on that service. B and C join X for the same row.','A>X=create B>X=join C>X=join','Three requests for the same row share worker X.')
+t('Wait. C actually wants a different row in that channel. Give C a new worker Y instead.','C>X=- C>Y=create','Move only C from X to Y. Keep the routing layer.','revise')
+t('Each worker reads its own row from the database once.','X>db=read Y>db=read','Two distinct row keys require two reads.')
+t('X delivers its result to A and B. Y delivers only to C.','X>A=deliver X>B=deliver Y>C=deliver','One result goes to A and B. The other goes to C.')
+t('If all three had asked for different rows, would we need three reads?','','A hypothetical question adds no third read.')
+
+new('DevRel','LiveKit','The reply that never played','Why is the assistant already answering if nobody can hear it?','A draft can be ready before playback is safe. A change in context must invalidate stale audio before it reaches the speaker.','This conceptual model combines early generation with optional early synthesis in LiveKit. The gate and buffer illustrate behavior rather than SDK classes.',[('LiveKit · Preemptive speech generation','https://docs.livekit.io/agents/multimodality/audio/'),('LiveKit · Turn handling options','https://docs.livekit.io/reference/agents/turn-handling-options/')],'mic stt draft turn check discard retry synth buffer speaker','Use audio, transcript, early, confirm, candidate, changed, rebuild, valid, speak, release, hold, gate. check is the context check. synth is TTS. buffer contains speculative audio.')
+t('The mic streams audio to STT. Its transcript starts an early draft and also feeds turn detection.','mic>stt=audio stt>draft=early stt>turn=transcript','Split the transcript between generation and turn detection.')
+t('The draft is a candidate for a context check. Turn detection confirms when to run that check.','draft>check=candidate turn>check=confirm','The draft and turn confirmation meet at the check.')
+t('A valid draft goes from the check to speech synthesis. Synthesis feeds the speaker.','check>synth=valid synth>speaker=speak','The default path checks the draft before synthesis.')
+t('If tools changed, the check discards the draft and we rebuild it through a retry.','check>discard=changed discard>retry=rebuild','Add a discard path when tools change.')
+t('That retry goes to synthesis once it is valid.','retry>synth=valid','Retries share the same synthesizer.')
+t('Switch on early TTS. Replace the check-to-synthesis link with draft-to-synthesis, then replace direct playback with a buffer.','check>synth=- draft>synth=early synth>speaker=- synth>buffer=hold','Start synthesis early and remove both obsolete direct links.','revise')
+t('A valid check now gates the buffer. It releases approved audio to the speaker. Any changed context discards the buffered audio too.','check>buffer=gate buffer>speaker=release buffer>discard=changed','Release approved audio from the buffer and discard stale audio.')
+t('Would faster synthesis alone fix turn detection?','','Leave the dependencies unchanged.')
+
+new('Technical sales','Stripe','Two triggers, one shipment','Will an order ship if the buyer closes the success page?','The webhook and landing page share one check. A delayed payment can return later. An unpaid or previously fulfilled order must never ship again.','A merchant example based on Stripe Checkout. The diagram models an atomic check per session to prevent duplicate fulfillment.',[('Stripe Checkout · Fulfill orders','https://docs.stripe.com/checkout/fulfillment?ui=full-page')],'checkout hook page fulfill lookup paid wait unique skip ship record','Use completed, redirect, delayed, invoke, fetch, check, unpaid, eligible, duplicate, first, persist. paid means status decision, unique means atomic deduplication. Use checkout>hook for completed and wait>hook for delayed success.')
+t('Checkout completion triggers a webhook. A redirect can also take the buyer to the landing page.','checkout>hook=completed checkout>page=redirect','Separate the server event from the browser return.')
+t('Both the webhook and the page invoke the same fulfillment handler.','hook>fulfill=invoke page>fulfill=invoke','Both triggers call the same handler.')
+t('The handler fetches the session and line items. That lookup leads to a payment status check.','fulfill>lookup=fetch lookup>paid=check','Check payment status independently of the success page.')
+t('Unpaid sessions wait. Delayed payment success later triggers the webhook again.','paid>wait=unpaid wait>hook=delayed','A later payment success returns to the handler.')
+t('Eligible sessions go through an atomic session guard. Duplicates skip shipment.','paid>unique=eligible unique>skip=duplicate','Deduplicate atomically by session.')
+t('The first eligible attempt ships, then records fulfillment.','unique>ship=first ship>record=persist','Record fulfillment after the single shipment path.')
+t('The customer closed the tab in this run. Remove the redirect and its page callback.','checkout>page=- page>fulfill=-','Remove both page links. Keep the webhook and the waiting loop.','revise')
+t('Could a second webhook ship another box?','','The question adds no second shipment.')
+
+new('System design','Stripe','Move a live database','Can we retire the old table once reads move?','Reads move first. Writes switch later. Check the intermediate frames to see when it is safe to retire the old table.','Adapted from the Stripe Customers to Subscriptions migration. The final step simplifies the removal of shadow comparisons.',[('Stripe Engineering · Online migrations at scale','https://stripe.com/blog/online-migrations')],'reads writes old new backfill compare alert','Use read, primary, mirror, scan, fill, sample, mismatch, archive. old means Customers and new means Subscriptions. Model the active links only.')
+t('Reads hit Customers, the old table. Writes also go there as the primary.','reads>old=read writes>old=primary','Only the old table serves traffic.')
+t('Mirror new writes from Customers to Subscriptions, our new table.','old>new=mirror','Mirror writes into the new table.')
+t('For historical rows, scan the old table into a backfill job that fills the new table.','old>backfill=scan backfill>new=fill','Copy historical rows alongside new writes.')
+t('The backfill is done. Remove its links. Compare samples from both stores and alert on mismatches.','old>backfill=- backfill>new=- old>compare=sample new>compare=sample compare>alert=mismatch','Remove the backfill and compare samples from both tables.','revise')
+t('Move just the reads to Subscriptions. Keep both writes as they are.','reads>old=- reads>new=read','Move reads while the old table remains primary for writes.','revise')
+t('Can we retire Customers already?','','The question leaves dual writes in place.')
+t('Now reverse the writes. Subscriptions becomes primary and archives back to Customers.','writes>old=- old>new=- writes>new=primary new>old=archive','Reverse the primary and archive paths together.','revise')
+t('Finally stop archiving and remove the comparison and alert paths.','new>old=- old>compare=- new>compare=- compare>alert=-','Keep only direct reads and writes to the new table.','revise')
+
+new('Technical sales','Cloudflare','Who sees what?','Can the proxy see both the user and the request?','The response crosses the same services in reverse. Track what each service can see alongside the direction of each message.','Based on the Cloudflare description of Oblivious HTTP with separate operators. Visibility covers protocol roles only.',[('Cloudflare · Oblivious HTTP protocol design','https://blog.cloudflare.com/stronger-than-a-promise-proving-oblivious-http-privacy-properties')],'client relay gateway origin','Edges use wrapped, forward, plain, reply, sealed, return. For visibility use relay.ip relay.body gateway.ip gateway.body with yes/no. ip means client source IP. body means readable application payload.')
+t('The client sends a wrapped request to the relay, which forwards it to the gateway.','client>relay=wrapped relay>gateway=forward','Route both request hops through the relay path.')
+t('The gateway passes the readable request to the origin. The origin replies to the gateway.','gateway>origin=plain origin>gateway=reply','The origin replies to the gateway first.')
+t('The gateway seals the response for the relay. The relay returns it to the client.','gateway>relay=sealed relay>client=return','Complete the return path in reverse order.')
+t('The relay sees the client IP address but cannot read the application body.','relay.ip=yes relay.body=no','The relay sees the source IP but cannot read the payload.')
+t('The gateway can read the body. For the client IP, it sees only the relay address.','gateway.body=yes gateway.ip=no','The gateway has the complementary view.')
+t('So does that mean nobody can see the payload?','','A limit on one role does not apply to every role.')
+
+new('Teaching','USGS','One storm, three return paths','How can one storm feed a river both now and much later?','Runoff, infiltration, and transpiration form overlapping cycles. Groundwater can enter a river or flow directly into the ocean.','Three paths adapted from the USGS water cycle diagram. Arrows indicate possible directions without specifying quantities or transit times.',[('USGS · Water cycle diagram','https://water.usgs.gov/edu/graphics/watercycle-usgs.pdf'),('USGS · Groundwater flow','https://www.usgs.gov/water-science-school/science/groundwater-flow-and-water-cycle')],'ocean vapor clouds rain runoff river soil aquifer plants snow','Use evaporate, condense, rain, overland, collect, discharge, infiltrate, recharge, baseflow, uptake, transpire, snowfall, melt.')
+t('Ocean water evaporates into vapor. Vapor condenses into clouds, then rain falls.','ocean>vapor=evaporate vapor>clouds=condense clouds>rain=rain','Build the atmospheric path.')
+t('Some rain becomes runoff. The river collects it and discharges into the ocean.','rain>runoff=overland runoff>river=collect river>ocean=discharge','Close the surface loop.')
+t('Another share infiltrates the soil and recharges the aquifer.','rain>soil=infiltrate soil>aquifer=recharge','Add an underground branch from the same rainfall.')
+t('The aquifer feeds river baseflow. It can also discharge directly to the ocean.','aquifer>river=baseflow aquifer>ocean=discharge','Groundwater can also feed the river.')
+t('Plants take up water from the soil and transpire it back into vapor.','soil>plants=uptake plants>vapor=transpire','Return transpiration to vapor, without a shortcut to rain.')
+t('In cold weather clouds can deposit snow. Snowmelt joins runoff.','clouds>snow=snowfall snow>runoff=melt','Add snowmelt as a separate input to runoff.')
+t('Did exactly half the rain go underground?','','Leave unreported proportions unspecified.')
+
+new('Search ranking','Weaviate','Hybrid search, new winner','Why does document 1 win when document 2 leads vector search?','Match documents by ID across both lists. A small score gap can matter more than a rank difference when the weight changes.','Normalized scores come from the Weaviate example at three decimal places. Combined values use four decimals. The 0.99 weight is an added experiment.',[('Weaviate · Hybrid search fusion algorithms','https://weaviate.io/blog/hybrid-search-fusion-algorithms')], 'query bm25 vector lexical semantic fusion ranking','Edges use search, normalize, combine, sort. Scores use k.0 to k.4 and v.0 to v.4 keyed by document ID, decimal strings with three places. alpha is the vector weight with two decimal places. Do not emit derived rank or total.')
+t('Send the same query to BM25 and vector search in parallel.','query>bm25=search query>vector=search','Retrieve in parallel and keep the two scales separate.')
+t('Use lexical normalization for BM25 and semantic normalization for vector search.','bm25>lexical=normalize vector>semantic=normalize','Normalize within each channel.')
+t('For document IDs 0 through 4, the keyword scores are 0.511, 1.000, 0.450, 0.000 and 0.022.','k.0=0.511 k.1=1.000 k.2=0.450 k.3=0.000 k.4=0.022','Document IDs identify rows. Document 1 leads keyword search.')
+t('Here are vector scores in rank order. Document 2 scores 1.000, 4 scores 0.996, 0 scores 0.993, 1 scores 0.986 and 3 scores 0.000.','v.2=1.000 v.4=0.996 v.0=0.993 v.1=0.986 v.3=0.000','Map the ranked scores back to document IDs.')
+t('Combine both normalized scores in fusion with alpha at 0.50, then sort the results into a ranking.','lexical>fusion=combine semantic>fusion=combine fusion>ranking=sort alpha=0.50','Document 1 wins using (1 − α) × keyword + α × vector.')
+t('Change only the vector weight to 0.99. Keep both original score lists.','alpha=0.99','Document 2 takes the lead. Preserve both input series.','revise')
+t('What if we used keyword search alone?','','A hypothetical question leaves the weight unchanged.')
+
+new('Founder pitch','Cohort lab','Every channel improved. Did we?','How did overall conversion halve while both channels improved?','Weight conversions by signups. The lower-converting self-serve channel grew large enough to reverse the overall trend.','Synthetic example of Simpson’s paradox. Channels are disjoint and observation windows match. Each rate divides paying accounts by signups.',[],'','Keys q1.self.signup / q1.self.active / q1.self.paid. Replace q1 with q2 and self with sales as appropriate. Use integer strings. No rates or totals in the patch.')
+t('In Q1 our self-serve channel had 100 signups, 40 activations and 10 paying accounts.','q1.self.signup=100 q1.self.active=40 q1.self.paid=10','Use all 100 signups as the denominator.')
+t('Sales-led brought 900 signups that same quarter, with 720 active and 360 paid.','q1.sales.signup=900 q1.sales.active=720 q1.sales.paid=360','The two channels total 370 paying accounts out of 1,000.')
+t('In Q2, self-serve scaled to 900 signups and 450 activations.','q2.self.signup=900 q2.self.active=450','Leave the unreported paid count blank.')
+t('Of that self-serve group, 135 paid.','q2.self.paid=135','Self-serve conversion rises from 10% to 15%.')
+t('Q2 sales-led closed with 100 signups, 90 active and 50 paid.','q2.sales.signup=100 q2.sales.active=90 q2.sales.paid=50','Sales rises from 40% to 50%. Overall conversion falls from 37% to 18.5%.')
+t('Can I just average those two conversion rates and report 32.5%?','','A simple average ignores the different denominators.')
+t('The overall drop came from the shift in mix, even though both channels improved.','','The conclusion adds no observations.')
+new('Founder pitch','Slack','More accounts, slower expansion','How can large accounts contribute more revenue while retention falls?','Large customers are a subset of paying customers. Give counts, revenue share, and net dollar retention distinct scales.','Adapted from the Slack FY2020 Form 10-K. Years end January 31. Paid counts are rounded down to thousands. Large accounts exceed $100,000 in year-end ARR. Revenue shares are approximate.',[('Slack · FY2020 Form 10-K, Key Business Metrics, pp. 59–60','https://www.sec.gov/Archives/edgar/data/1764925/000176492520000251/a1312010-k.htm')],'','Use FY18.paid FY18.large FY18.share FY18.ndr and analogous FY19 FY20 keys. Counts without thousands separators. Percent strings include %. No derived ratios.')
+t('For FY18, FY19 and FY20, paid customers were 59,000, 88,000 and 110,000 respectively.','FY18.paid=59000 FY19.paid=88000 FY20.paid=110000','Order paid customer counts by fiscal year.')
+t('The subset above $100,000 in ARR went from 298 in FY18 to 575 in FY19.','FY18.large=298 FY19.large=575','Keep the ARR threshold separate from counts and revenue.')
+t('By FY20 that same subset was 893 customers.','FY20.large=893','Large customers already belong to the total.')
+t('In reverse order, their revenue shares were roughly 46% for FY20, 40% for FY19 and 32% for FY18.','FY20.share=46% FY19.share=40% FY18.share=32%','Match each share to its year despite the reverse order.')
+t('Net dollar retention was 152% in FY18, 143% in FY19, then 132% in FY20.','FY18.ndr=152% FY19.ndr=143% FY20.ndr=132%','Give net dollar retention its own scale above 100%.')
+t('Was 132% our share of revenue from those large customers?','','Keep the reported 46% through the question.')
+new('Earnings call','Microsoft','One quarter, two cloud numbers','Which cloud figure belongs in the segment total?','Microsoft Cloud spans segments. The rounded segment amounts sum to 76.5 while reported revenue is 76.4. Keep the next-quarter ranges separate.','Adapted from the Microsoft FY25 Q4 earnings call on July 30, 2025. The quarter ended June 30. Amounts are in billions of dollars. The tentative mishearing and questions are test inputs.',[('Microsoft · FY25 Q4 call, Amy Hood, results and Q1 outlook','https://www.microsoft.com/en-us/investor/events/fy-2025/earnings-fy-2025-q4'),('Microsoft · Cloud metrics','https://www.microsoft.com/en-us/Investor/earnings/FY-2025-Q4/metrics'),('Microsoft · FY25 Q4 earnings release','https://www.microsoft.com/en-us/Investor/earnings/fy-2025-Q4/press-release-webcast')],'','Keys total.rev total.yoy total.cc cloud.rev cloud.gm pbp.rev pbp.yoy ic.rev ic.yoy mpc.rev mpc.yoy azure.yoy pbp.low pbp.high ic.low ic.high mpc.low mpc.high. rev = FY25 Q4 actual, low/high = FY26 Q1 guidance. Use USD billions as decimal strings, one place. Rates end in %. cc = constant-currency growth. cloud = Microsoft Cloud. ic = Intelligent Cloud. No calculated totals.')
+t('For fiscal Q4 2025 Microsoft reported $76.4 billion of revenue. Growth was 18% as reported and 17% at constant currency.','total.rev=76.4 total.yoy=18% total.cc=17%','Keep the reported total and distinguish both growth measures.')
+t('Microsoft Cloud, a cross-segment measure, brought in $46.7 billion at a 68% gross margin.','cloud.rev=46.7 cloud.gm=68%','The cloud metric spans reporting segments.')
+t('Productivity and Business Processes delivered $33.1 billion, up 16% year over year.','pbp.rev=33.1 pbp.yoy=16%','Record the first segment and its annual growth.')
+t('Intelligent Cloud generated $29.9 billion, up 26%. Azure and other cloud services grew 39%.','ic.rev=29.9 ic.yoy=26% azure.yoy=39%','Keep Azure growth separate from segment growth.',partial='Intelligent Cloud generated $299 billion')
+t('More Personal Computing grew 9% to $13.5 billion.','mpc.rev=13.5 mpc.yoy=9%','Preserve the reported total despite rounding differences.')
+t('For fiscal Q1 2026 the Productivity and Business Processes revenue outlook was $32.2 to $32.5 billion.','pbp.low=32.2 pbp.high=32.5','Separate the next-quarter outlook from actual revenue.')
+t('The same outlook put Intelligent Cloud between $30.1 and $30.4 billion.','ic.low=30.1 ic.high=30.4','Carry forward the guidance period.')
+t('More Personal Computing was guided to $12.4 through $12.9 billion.','mpc.low=12.4 mpc.high=12.9','Complete all three ranges.')
+t('Should we add Microsoft Cloud to those three business segments?','','Avoid double counting. The question adds no figure.')
