@@ -14,6 +14,8 @@ cp .env.example .env
 npm run dev
 ```
 
+For convenience, the server also loads an existing repository-root `.env` or `Speak10/.env`. Values in `app/.env` take precedence, followed by the root file.
+
 Open **http://127.0.0.1:5173**. Click **Start speaking**, allow microphone access, and explain a system or process. Interim speech stays in the transcript; only final phrases are sent to the selected model. You can also type into the transcript composer.
 
 The model menu includes:

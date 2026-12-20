@@ -1,3 +1,12 @@
+import dotenv from 'dotenv'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+for (const file of ['app/.env', '.env', 'Speak10/.env']) {
+  dotenv.config({ path: path.join(appRoot, '..', file) })
+}
+
 export const models = {
   'kimi-k3p1-pro-ultra': {
     label: 'Kimi K3.1 Pro Ultra',
