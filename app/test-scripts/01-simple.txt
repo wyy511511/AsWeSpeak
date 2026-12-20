@@ -1,0 +1,6 @@
+The customer opens the mobile app.
+The mobile app sends orders to the order service.
+The order service saves each order in the database.
+The order service also sends a confirmation to the customer.
+Actually, replace the mobile app with a web app.
+

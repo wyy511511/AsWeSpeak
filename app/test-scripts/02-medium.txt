@@ -1,0 +1,9 @@
+The customer submits a payment to the checkout service.
+The checkout service sends the payment to the payment gateway.
+The payment gateway stores completed payments in the transactions database.
+The checkout service also sends an order to the fulfillment service.
+If the payment fails, the payment gateway sends the customer to a retry page.
+If the payment succeeds, the fulfillment service prepares the shipment.
+Actually, remove the direct connection from checkout to fulfillment.
+Now the payment gateway triggers fulfillment only after a successful payment.
+

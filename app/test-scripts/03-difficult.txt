@@ -1,0 +1,13 @@
+We currently send both reads and writes to the Customers database.
+Customers mirrors every new write to the Subscriptions database.
+A backfill job scans historical rows from Customers and fills Subscriptions.
+A comparison service samples both databases and sends mismatches to an alert.
+Could we remove Customers at this point?
+No, keep Customers as the primary database for writes.
+Move only the read traffic to Subscriptions.
+Now remove the completed backfill job and both of its connections.
+Actually, reverse the write path.
+Subscriptions becomes the primary database and archives writes back to Customers.
+If the archive fails, a retry worker sends the write to Subscriptions again.
+Finally, stop the archive, remove the comparison service, and remove the alert.
+
