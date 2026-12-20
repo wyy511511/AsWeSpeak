@@ -10,10 +10,18 @@ nav{justify-content:flex-start;margin-bottom:16px;flex-wrap:wrap}button,select{b
 #clock,.mono,td,pre,output{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}#clock{font-size:22px;font-weight:600}#status{border-radius:6px;background:#e2f7ed;padding:4px 9px;font-size:12px;color:#00745d}#status.bad{background:#fff0e8;color:#a4441a}.stats{padding:12px 18px;border-top:1px solid #e5ecf1;gap:15px;flex-wrap:wrap}.stats b{display:block;font-size:19px;font-variant-numeric:tabular-nums}pre{margin:0;padding:16px 18px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;line-height:1.6;background:#102b41;color:#bff5e1}#raw{height:152px}#expected{height:151px;color:#354961;background:#f4f8fb}#meta{padding:14px 18px;font-size:12px;color:#476177;overflow-wrap:anywhere}
 .controls{margin:16px 0;padding:16px 20px}input{width:100%;accent-color:#008672;margin:0}#track{position:relative;height:19px;margin:6px 9px 0;background:#edf2f5;border-radius:4px}#track i{height:100%;position:absolute;background:#90aabd;border-radius:3px;min-width:2px}#track i.final{background:#078270}#track i.miss{background:#c56632}#track i.error{background:#ae3455}#ticks{display:flex;justify-content:space-between;margin:0 8px;color:#5d7486;font-size:11px}.row{flex-wrap:wrap}.hint{font-size:13px;color:#506b7f}#play{min-width:100px}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:10px 14px;border-top:1px solid #e6edf2;text-align:right;font-size:12px}td:first-child,th:first-child,td:nth-child(3),th:nth-child(3){text-align:left}td:nth-child(3){white-space:normal;min-width:220px;font:14px/1.35 -apple-system,Arial,sans-serif}tr{cursor:pointer}tr.current{background:#ddf5ee}.warn{color:#a4441a}.scroll{overflow:auto}details{padding:15px 18px;margin-top:16px}summary{cursor:pointer;font-weight:600}details pre{border-radius:10px;margin-top:12px}a{color:#007865}#billing{padding:16px 0;color:#49657b;font-size:13px}
 @media(max-width:900px){.grid{grid-template-columns:1fr}main{padding:0 12px 30px}header,.bar{flex-wrap:wrap}.stats b{font-size:16px}#speech{font-size:16px}nav button{width:100%;text-align:left}#clock{font-size:18px}}
+#cases{display:flex;gap:6px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:3px 0 7px;margin-bottom:6px}
+#cases button{flex:1 0 auto;white-space:nowrap;font-size:13px;padding:9px 10px;width:auto}
+#caseInfo{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:4px 0 15px;flex-wrap:wrap}
+#caseInfo h2{margin:0;font-size:19px;font-weight:600;letter-spacing:-.4px}
+#runStats{border-top:1px solid #e6edf2;padding:12px 18px;background:#f7fafc}
+#runStats b{font-size:17px}#runStats small{font-size:10px}
+@media(max-width:900px){#caseInfo h2{font-size:17px}#caseInfo{gap:2px}#cases button{padding:8px}#runStats{justify-content:flex-start}#runStats div{min-width:91px}}
 </style>
 <main>
-<header><h1>As We Speak <span class="caption"> / Recorded inference</span></h1><div class="hint">Fireworks AI &nbsp; / &nbsp; DeepSeek V4.1 Flash 1214 &nbsp; / &nbsp; Standard</div></header>
-<nav id="cases"></nav>
+<header><h1>As We Speak <span class="caption"> / Recorded inference</span></h1><div class="hint" id="modelLabel"></div></header>
+<nav id="cases" aria-label="Choose a recording"></nav>
+<div id="caseInfo"><h2 id="caseName"></h2><span class="hint" id="caseScore"></span></div>
 <div class="grid">
 <section>
 <div class="bar"><span class="tag">Model canvas</span><output id="clock"></output></div>
@@ -36,7 +44,8 @@ nav{justify-content:flex-start;margin-bottom:16px;flex-wrap:wrap}button,select{b
 <div id="track"></div><input type="range" id="seek" min="0" step="1" value="0" aria-label="Position in milliseconds"><div id="ticks" class="mono"></div>
 <div class="row" style="margin-top:12px"><span class="hint">Response windows &nbsp; <b style="color:#69809b">●</b> Partial &nbsp; <b style="color:#078270">●</b> Exact edit &nbsp; <b style="color:#c56632">●</b> Mismatch &nbsp; <b style="color:#ae3455">●</b> Error</span><span class="hint" id="info"></span></div>
 </section>
-<section><div class="bar"><b>Request ledger</b><span class="hint">Select a row to inspect its recorded frame · ms</span></div>
+<section><div class="bar"><b>All cases</b><small id="scope"></small></div><div class="stats" id="runStats"></div></section>
+<section style="margin-top:16px"><div class="bar"><b>Request ledger</b><span class="hint">Select a row to inspect its recorded frame · ms</span></div>
 <div class="scroll"><table><thead><tr><th>Turn</th><th>Due</th><th>Transcript</th><th>Queue</th><th>TTFT</th><th>RT</th><th>Frame at</th><th>Lag</th><th>Patch</th><th>State</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <details><summary>Request, response deltas and render timestamps</summary><pre id="detail"></pre></details>
 <details><summary>Run conditions and timing definitions</summary><p>Simulated transcripts, actual Fireworks responses. The model receives a partial at 42% of each sentence and a final at 100%. Only valid final patches change the graph. A valid patch can still be wrong. The diagram follows the recorded browser frame acknowledgments.</p><p>TTFT measures time to first content. RT ends at stream close. Frame lag runs from the planned arrival to the second animation frame acknowledgment in headless Chrome. This includes queue time. Playback refreshes at your display rate. Each timing comes from the recorded run.</p><pre id="config"></pre></details>
@@ -56,7 +65,8 @@ function render(){
  $('utc').textContent=new Date(Date.parse(c.startUTC)+t).toISOString().slice(11,23)+' UTC'
  const incoming=c.events.findLastIndex(x=>x.arrivedMs<=t),f=c.events.findLastIndex(x=>x.frameMs<=t)
  // When a request queues behind a long response, keep showing the active response.
- const i=incoming>0&&t<=Math.ceil(c.events[incoming-1].frameMs)?incoming-1:incoming
+ const pending=c.events.findIndex(e=>Math.ceil(e.frameMs)>=t)
+ const i=pending<0?incoming:Math.min(incoming,pending)
  const speaker=c.events[incoming]
  $('turn').textContent=speaker?'Turn '+speaker.turn+' / '+speaker.phase+(incoming>i?(t<speaker.fetchMs?' · queued':' · sent'):''):'Transcript'
  $('speech').textContent=speaker?speaker.segment+(speaker.phase==='partial'?'…':''):'Waiting for the speaker…'
@@ -79,8 +89,8 @@ function render(){
  $('status').className=e&&done&&(!e.edit||e.error)?'bad':''
  $('expected').textContent=done?JSON.stringify(e.expected,null,2):'—'
  $('match').textContent=done?(e.edit?'Exact match':'Mismatch'):''
- $('metrics').innerHTML=metric('TTFT · ms',e&&t>=e.firstContentMs?ms(e.ttftMs):'—')+metric('RT · ms',e&&t>=e.fetchMs?ms(Math.min(t-e.fetchMs,e.rtMs)):'—')+metric('Frame lag · ms',painted?ms(e.frameLagMs):'—')
- $('meta').textContent=done?e.usage.prompt_tokens+' input · '+e.cost.cached+' cached · '+e.usage.completion_tokens+' output · $'+e.cost.usd.toFixed(8)+' est.':''
+ $('metrics').innerHTML=metric('TTFT · ms',e&&t>=e.firstContentMs?ms(e.ttftMs):'—')+metric('SSE events',e&&t>=e.fetchMs?(e.sse?.filter(x=>x.at<=t).length??0)+' / '+(e.sseEvents??'—'):'—')+metric('RT · ms',e&&t>=e.fetchMs?ms(Math.min(t-e.fetchMs,e.rtMs)):'—')+metric('Frame lag · ms',painted?ms(e.frameLagMs):'—')
+ $('meta').textContent=done&&e.usage?e.usage.prompt_tokens+' input · '+(e.cost?.cached??0)+' cached · '+e.usage.completion_tokens+' output · $'+(e.cost?.usd??0).toFixed(8)+' est.':''
 }
 function pause(){cancelAnimationFrame(raf);playing=false;$('play').textContent='Play'}
 function jump(x){pause();t=Math.max(0,Math.min(x,c.end));render()}
@@ -93,6 +103,8 @@ function play(){if(playing)return pause();if(t>=c.end)t=0;playing=true;last=perf
 function selectCase(n){
  c=trace.cases[n];idx=-2;drawn=-2
  Array.from($('cases').children).forEach((b,i)=>b.classList.toggle('active',n===i))
+ $('caseName').textContent=c.id+'   /   '+c.title
+ $('caseScore').textContent=c.scores.states+' exact states  ·  '+c.scores.partialHolds+' partial holds  ·  '+c.summary.requests+' calls'
  $('seek').max=c.end
  $('track').innerHTML=c.events.map(e=>'<i class="'+(e.error?'error':!e.edit?'miss':e.phase)+'" style="left:'+100*e.fetchMs/c.end+'%;width:'+100*e.rtMs/c.end+'%"></i>').join('')
  $('ticks').innerHTML=Array.from({length:6},(_,j)=>'<span>'+(j*c.end/5000).toFixed(1)+'s</span>').join('')
@@ -108,9 +120,13 @@ function selectCase(n){
  $('info').textContent='RT p95 '+ms(c.summary.p95RT)+' ms · '+c.scores.edits+' exact edits · $'+c.summary.usd.toFixed(6)+' est.'
  jump(Math.ceil(c.events[5].frameMs))
 }
-trace.cases.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.id+'  '+x.title;b.onclick=()=>selectCase(i);$('cases').append(b)})
-$('config').textContent=JSON.stringify({startedUTC:trace.startedUTC,endedUTC:trace.endedUTC,chrome:trace.chrome,...trace.settings},null,2)
-$('billing').innerHTML='All cases · '+trace.summary.requests+' requests · $'+trace.summary.usd.toFixed(8)+' estimated at <a href="https://fireworks.ai/pricing">Fireworks list rates</a> · USD per million tokens $0.15 input / $0.003 cached / $0.60 output'
+trace.cases.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.id+'  '+({'03':'Checkout','04':'Migration'}[x.id]||x.title.split(' · ')[0]);b.title=x.title;b.onclick=()=>{selectCase(i);b.scrollIntoView({block:'nearest',inline:'nearest'})};$('cases').append(b)})
+$('modelLabel').textContent='Fireworks AI / '+trace.settings.label+' / '+trace.settings.mode
+$('scope').textContent=trace.cases.length+' cases · '+trace.summary.requests+' requests'
+$('runStats').innerHTML=metric('Exact edits',trace.scores.edits)+metric('Exact states',trace.scores.states)+metric('On time + correct',trace.frameOnTime)+metric('Partial holds',trace.scores.partialHolds)+metric('TTFT p50',ms(trace.summary.p50TTFT)+' ms')+metric('RT p50',ms(trace.summary.p50RT)+' ms')+metric('Frame p95',ms(trace.summary.p95Frame)+' ms')+metric('Estimated cost','$'+trace.summary.usd.toFixed(6))
+$('config').textContent=JSON.stringify({batches:trace.batches,startedUTC:trace.startedUTC,endedUTC:trace.endedUTC,chrome:trace.chrome,...trace.settings},null,2)
+const rates=trace.settings.usdPerMillion
+$('billing').innerHTML='All cases · '+trace.summary.requests+' requests · $'+trace.summary.usd.toFixed(8)+' estimated at <a href="https://fireworks.ai/pricing">Fireworks list rates</a> · USD per million tokens $'+rates.input+' input / $'+rates.cached+' cached / $'+rates.output+' output'
 $('play').onclick=play;$('restart').onclick=()=>{jump(0);play()}
 $('seek').oninput=()=>jump(+$('seek').value)
 $('prev').onclick=()=>jump(Math.ceil(c.events.findLast(e=>e.frameMs<t-1)?.frameMs||0))

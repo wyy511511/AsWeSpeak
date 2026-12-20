@@ -1,0 +1,17 @@
+{
+  "name": "aswespeak-speak10",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node test.mjs",
+    "capture:matrix": "node capture/stream-matrix.mjs --live",
+    "report:matrix": "node capture/stream-matrix-report.mjs results/2026-12-20-streaming-matrix",
+    "verify:matrix": "node capture/verify-matrix.mjs results/2026-12-20-streaming-matrix"
+  },
+  "devDependencies": {
+    "playwright": "1.57.0"
+  }
+}

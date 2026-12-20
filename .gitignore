@@ -10,6 +10,7 @@ pred-*.json
 scores-*.json
 
 # Local discussion, source copies and standalone downloads
+/context_goal.txt
 /project-context/projcontext.txt
 /project-context/originals/
 /Speak10.html
@@ -17,3 +18,6 @@ scores-*.json
 
 # Local inference traces and rendered frames
 /Speak10/recordings/
+
+# Local matrix process output (raw results are committed under results/)
+/Speak10/stream-matrix.log

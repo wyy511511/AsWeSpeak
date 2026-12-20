@@ -37,5 +37,5 @@ try{
  await page.setViewportSize({width:390,height:850})
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=390))
  assert.deepEqual(errors,[])
- console.log('All 48 recorded graphs, deltas, timestamps, playback, keyboard and mobile checks passed.')
+ console.log('All',trace.cases.reduce((n,c)=>n+c.events.length,0),'recorded graphs, deltas, timestamps, playback, keyboard and mobile checks passed.')
 }finally{await browser.close()}

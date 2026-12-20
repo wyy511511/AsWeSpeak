@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>As We Speak · Speak10 model matrix</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f5;color:#122d41;font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:1440px;margin:auto;padding:0 32px 50px}header,.bar,.stats,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:22px 0 18px}h1{font-size:24px;letter-spacing:-1px;margin:0}small,.tag,th,.caption{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:650;color:#53687b}nav{display:flex;justify-content:flex-start;margin-bottom:16px;flex-wrap:wrap;gap:8px}button,select{background:white;color:#29455c;border:1px solid #d3dfe5;border-radius:9px;font:inherit;font-size:14px;padding:9px 13px;cursor:pointer}button:hover,tr:hover{background:#ecf7f4}button.active,#play{background:#123149;color:white;border-color:#123149}button:focus-visible,select:focus-visible{outline:3px solid #00957e}section,details{background:white;border:1px solid #d7e0e7;border-radius:16px;overflow:hidden}.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(320px,1fr);gap:16px}.bar{padding:14px 19px}.caption{color:#007865}#canvas{background:#f4f8fb}svg{display:block}#speech{min-height:106px;padding:14px 20px 20px;font-size:18px;font-weight:500;line-height:1.35}#clock,.mono,td,pre,output{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}#clock{font-size:22px;font-weight:600}#status{border-radius:6px;background:#e2f7ed;padding:4px 9px;font-size:12px;color:#00745d}#status.bad{background:#fff0e8;color:#a4441a}.stats{padding:12px 18px;border-top:1px solid #e5ecf1;gap:15px;flex-wrap:wrap}.stats b{display:block;font-size:19px;font-variant-numeric:tabular-nums}pre{margin:0;padding:16px 18px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;line-height:1.6;background:#102b41;color:#bff5e1}#raw{height:152px}#expected{height:151px;color:#354961;background:#f4f8fb}#meta{padding:14px 18px;font-size:12px;color:#476177;overflow-wrap:anywhere}.controls{margin:16px 0;padding:16px 20px}input{width:100%;accent-color:#008672;margin:0}#track{position:relative;height:19px;margin:6px 9px 0;background:#edf2f5;border-radius:4px}#track i{height:100%;position:absolute;background:#90aabd;border-radius:3px;min-width:2px}#track i.final{background:#078270}#track i.miss{background:#c56632}#track i.error{background:#ae3455}#ticks{display:flex;justify-content:space-between;margin:0 8px;color:#5d7486;font-size:11px}.row{flex-wrap:wrap}.hint{font-size:13px;color:#506b7f}#play{min-width:100px}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:10px 14px;border-top:1px solid #e6edf2;text-align:right;font-size:12px}td:first-child,th:first-child,td:nth-child(3),th:nth-child(3){text-align:left}td:nth-child(3){white-space:normal;min-width:220px;font:14px/1.35 -apple-system,Arial,sans-serif}tr{cursor:pointer}tr.current{background:#ddf5ee}.warn{color:#a4441a}.scroll{overflow:auto}details{padding:15px 18px;margin-top:16px}summary{cursor:pointer;font-weight:600}details pre{border-radius:10px;margin-top:12px}a{color:#007865}#billing{padding:16px 0;color:#49657b;font-size:13px}.runPicker{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#run{max-width:100%;font-weight:600}#cases{display:flex;gap:6px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:3px 0 7px;margin-bottom:6px}#cases button{flex:1 0 auto;white-space:nowrap;font-size:13px;padding:9px 10px}#caseInfo{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:4px 0 15px;flex-wrap:wrap}#caseInfo h2{margin:0;font-size:19px;font-weight:600;letter-spacing:-.4px}#runStats{border-top:1px solid #e6edf2;padding:12px 18px;background:#f7fafc}#runStats b{font-size:17px}#runStats small{font-size:10px}#comparison{margin-top:16px}#comparison td:first-child,#comparison th:first-child{text-align:left}#comparison tr.selected{background:#ddf5ee}.notice{padding:12px 18px;background:#fff8e8;border-top:1px solid #eadfbd;color:#67552d;font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}main{padding:0 12px 30px}header,.bar{flex-wrap:wrap}.stats b{font-size:16px}#speech{font-size:16px}#cases button{padding:8px}#runStats{justify-content:flex-start}#runStats div{min-width:91px}#clock{font-size:18px}}
+</style>
+<main>
+<header><h1>As We Speak <span class="caption"> / Speak10 model matrix</span></h1><div class="runPicker"><small>Recorded run</small><select id="run" aria-label="Choose model run"></select></div></header>
+<nav id="cases" aria-label="Choose a scenario"></nav>
+<div id="caseInfo"><h2 id="caseName"></h2><span class="hint" id="caseScore"></span></div>
+<div class="grid">
+<section><div class="bar"><span class="tag">Model canvas</span><output id="clock"></output></div><div id="canvas"></div><div class="bar" style="padding-bottom:0"><span class="caption" id="turn"></span><span class="hint">Response-complete replay</span></div><div id="speech"></div></section>
+<section><div class="bar"><small id="responseTitle">Parsed JSON response</small><span id="status"></span></div><pre id="raw"></pre><div class="stats" id="metrics"></div><div class="bar"><small>Expected patch</small><span id="match" class="hint"></span></div><pre id="expected"></pre><div id="meta"></div></section>
+</div>
+<section class="controls"><div class="row"><div class="row"><button id="play">Play</button><button id="restart">From start</button><button id="prev">← Event</button><button id="next">Event →</button><select id="speed" aria-label="Playback speed"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option></select></div><span class="hint">Recorded timing at 1× · Arrow keys ±1 ms · Shift ±1 s</span></div><div id="track"></div><input type="range" id="seek" min="0" step="1" value="0" aria-label="Position in milliseconds"><div id="ticks" class="mono"></div><div class="row" style="margin-top:12px"><span class="hint">Request windows &nbsp; <b style="color:#69809b">●</b> Partial &nbsp; <b style="color:#078270">●</b> Exact edit &nbsp; <b style="color:#c56632">●</b> Mismatch &nbsp; <b style="color:#ae3455">●</b> Error</span><span class="hint" id="info"></span></div></section>
+<section><div class="bar"><b>Current run</b><small id="scope"></small></div><div class="stats" id="runStats"></div><div class="notice">Canvas updates use recorded response completion times. These runs used non-streaming Chat Completions, so this page does not claim TTFT, token deltas, or measured browser paint latency.</div></section>
+<section style="margin-top:16px"><div class="bar"><b>Request ledger</b><span class="hint">Select a row to inspect its completed response · ms</span></div><div class="scroll"><table><thead><tr><th>Turn</th><th>Due</th><th>Transcript</th><th>Queue</th><th>Request</th><th>Done at</th><th>Lag</th><th>Patch</th><th>State</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section id="comparison"><div class="bar"><b>Six complete runs</b><span class="hint">Click a row to switch models</span></div><div class="scroll"><table><thead><tr><th>Model / mode</th><th>Edits</th><th>States</th><th>Revisions</th><th>On time</th><th>p50 ms</th><th>p95 ms</th><th>Errors</th><th>Est. USD</th></tr></thead><tbody id="compareRows"></tbody></table></div></section>
+<details><summary>Event and request details</summary><pre id="detail"></pre></details>
+<details><summary>Run conditions and timing definitions</summary><p>Simulated transcripts and real Fireworks responses. A partial arrives at 42% of each utterance and a final at 100%. Only valid final patches change the graph. The canvas updates at response completion, not at a separately measured browser frame.</p><p>Request time is sent-to-completion. Lag is scheduled arrival-to-completion and includes queueing. OnTime counts correct nonempty updates completed before the next final was due. Costs are estimates from returned token usage and public list rates, not invoice totals.</p><pre id="config"></pre></details>
+<div id="billing"></div>
+</main>
+<script>
+/*GRAPH*/
+const runs=/*DATA*/
+const $=id=>document.getElementById(id)
+let run,c,t=0,playing=false,last,idx=-1,drawn=-2,raf,caseIndex=0
+const ms=n=>Number.isFinite(n)?n.toFixed(1):'—'
+const time=n=>new Date(Math.floor(n)).toISOString().slice(14,23)
+const metric=(title,value)=>'<div><small>'+title+'</small><b>'+value+'</b></div>'
+const money=n=>'$'+n.toFixed(6)
+function render(){
+ $('seek').value=t;$('clock').textContent=time(t)+' / '+time(c.end)
+ const incoming=c.events.findLastIndex(x=>x.arrivedMs<=t),visible=c.events.findLastIndex(x=>x.doneMs<=t)
+ const started=c.events.findLastIndex(x=>x.sentMs<=t),i=started>=0?started:incoming
+ const speaker=c.events[incoming]
+ $('turn').textContent=speaker?'Turn '+speaker.turn+' / '+speaker.phase+(started<incoming?' · queued':''):'Transcript'
+ $('speech').textContent=speaker?speaker.segment+(speaker.phase==='partial'?'…':''):'Waiting for the speaker…'
+ if(visible!==drawn){drawn=visible;const x=c.events[visible];$('canvas').innerHTML=graph(c.id,x?.state||{},x?.phase==='final'?x.patch||{}:{})}
+ const e=c.events[i]
+ if(i!==idx){idx=i;Array.from($('rows').children).forEach((r,n)=>r.classList.toggle('current',n===i));$('responseTitle').textContent=e?'Parsed response · '+e.turn+' / '+e.phase:'Parsed JSON response';$('detail').textContent=JSON.stringify(e||{},null,2)}
+ const done=e&&t>=e.doneMs
+ const raw=done&&!e.error?JSON.stringify({patch:e.patch},null,2):''
+ $('raw').textContent=raw
+ $('status').textContent=!e?'Ready':!done?(t<e.sentMs?'Queued':'Waiting'):e.error?e.error:e.phase==='partial'?'Held':Object.keys(e.patch||{}).length?'Committed':'No change'
+ $('status').className=e&&done&&(!e.edit||e.error)?'bad':''
+ $('expected').textContent=done?JSON.stringify(e.expected,null,2):'—';$('match').textContent=done?(e.edit?'Exact match':'Mismatch'):''
+ $('metrics').innerHTML=metric('Queue · ms',e&&t>=e.sentMs?ms(e.queueMs):'—')+metric('Request · ms',done?ms(e.ms):'—')+metric('Total lag · ms',done?ms(e.lagMs):'—')
+ $('meta').textContent=done&&e.usage?e.usage.prompt_tokens+' input · '+(e.usage.prompt_tokens_details?.cached_tokens||0)+' cached · '+e.usage.completion_tokens+' output · '+money(e.cost)+' est.':''
+}
+function pause(){cancelAnimationFrame(raf);playing=false;$('play').textContent='Play'}
+function jump(x){pause();t=Math.max(0,Math.min(x,c.end));render()}
+function tick(now){if(!playing)return;t=Math.min(c.end,t+(now-last)*parseFloat($('speed').value));last=now;render();if(t>=c.end)pause();else raf=requestAnimationFrame(tick)}
+function play(){if(playing)return pause();if(t>=c.end)t=0;playing=true;last=performance.now();$('play').textContent='Pause';raf=requestAnimationFrame(tick)}
+function selectCase(n,at){
+ caseIndex=n;c=run.cases[n];idx=-2;drawn=-2
+ Array.from($('cases').children).forEach((b,i)=>b.classList.toggle('active',n===i))
+ $('caseName').textContent=c.id+'   /   '+c.title;$('caseScore').textContent=c.scores.states+' exact states · '+c.scores.partialHolds+' partial holds · 146 requests per full run'
+ $('seek').max=c.end;$('track').innerHTML=c.events.map(e=>'<i class="'+(e.error?'error':!e.edit?'miss':e.phase)+'" style="left:'+100*e.sentMs/c.end+'%;width:'+100*e.ms/c.end+'%"></i>').join('')
+ $('ticks').innerHTML=Array.from({length:6},(_,j)=>'<span>'+(j*c.end/5000).toFixed(1)+'s</span>').join('');$('rows').replaceChildren()
+ c.events.forEach(e=>{const tr=$('rows').insertRow(),button=document.createElement('button');button.textContent=e.turn+' · '+e.phase;tr.insertCell().append(button);for(const v of [ms(e.dueMs),e.segment,ms(e.queueMs),ms(e.ms),ms(e.doneMs),ms(e.lagMs),e.error?'Error':e.edit?'Exact':'Miss',e.exact===null?'—':e.exact?'Exact':'Miss']){const cell=tr.insertCell();cell.textContent=v;if(['Error','Miss'].includes(v))cell.className='warn'}tr.onclick=()=>jump(Math.ceil(e.doneMs))})
+ $('info').textContent='Request p95 '+ms(c.scores.p95ms)+' ms · '+c.scores.edits+' exact edits · '+money(c.cost)+' est.'
+ jump(at??Math.ceil(c.events[Math.min(5,c.events.length-1)].doneMs))
+}
+function selectRun(n,keepCase=true){
+ run=runs[n];Array.from($('compareRows').children).forEach((r,i)=>r.classList.toggle('selected',i===n));$('run').value=String(n)
+ $('cases').replaceChildren();run.cases.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.id+'  '+x.title.split(' · ')[0];b.title=x.title;b.onclick=()=>selectCase(i);$('cases').append(b)})
+ $('scope').textContent='10 cases · 146 requests';const s=run.summary.overall
+ $('runStats').innerHTML=metric('Exact edits',s.edits)+metric('Exact states',s.states)+metric('On time + correct',s.onTime)+metric('Revisions',s.revisions)+metric('Request p50',ms(s.p50ms)+' ms')+metric('Request p95',ms(s.p95ms)+' ms')+metric('Estimated cost',money(run.summary.estimatedUsd))
+ $('config').textContent=JSON.stringify({name:run.summary.name,endpoint:run.summary.endpoint,maxTokens:run.summary.maxTokens,reasoningEffort:run.summary.reasoningEffort,replaySpeed:run.summary.replaySpeed,temperature:run.summary.temperature,usage:run.summary.usage,pricingPerMillion:run.summary.pricingPerMillion},null,2)
+ const p=run.summary.pricingPerMillion;$('billing').textContent='146 requests · '+money(run.summary.estimatedUsd)+' estimated · USD per million tokens $'+p.input+' input / $'+p.cached+' cached / $'+p.output+' output'
+ selectCase(keepCase?Math.min(caseIndex,run.cases.length-1):0)
+}
+runs.forEach((r,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=r.summary.model+' · '+r.summary.mode;$('run').append(option);const tr=$('compareRows').insertRow(),s=r.summary.overall;tr.insertCell().textContent=r.summary.model+' / '+r.summary.mode;for(const v of [s.edits,s.states,s.revisions,s.onTime,ms(s.p50ms),ms(s.p95ms),s.errors,money(r.summary.estimatedUsd)])tr.insertCell().textContent=v;tr.onclick=()=>selectRun(i)})
+$('run').onchange=()=>selectRun(+$('run').value);$('play').onclick=play;$('restart').onclick=()=>{jump(0);play()};$('seek').oninput=()=>jump(+$('seek').value)
+$('prev').onclick=()=>jump(Math.ceil(c.events.findLast(e=>e.doneMs<t-1)?.doneMs||0));$('next').onclick=()=>jump(Math.ceil(c.events.find(e=>e.doneMs>t)?.doneMs||c.end))
+document.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)&&!['SELECT','INPUT'].includes(e.target.tagName)){e.preventDefault();jump(t+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?1000:1))}}
+const params=new URLSearchParams(location.search),initialRun=Math.max(0,runs.findIndex(r=>r.summary.name===params.get('run')))
+selectRun(initialRun,false)
+if(params.has('case')){const i=run.cases.findIndex(c=>c.id===params.get('case'));if(i>=0)selectCase(i)}
+if(params.has('t'))jump(Number(params.get('t')))
+</script></html>

@@ -4,7 +4,7 @@ Speak10 evaluates how a model updates a structured diagram or chart over a seque
 
 ## Offline checks
 
-Run all commands below inside `Speak10/` with Node.js 22 or later. There are no npm dependencies.
+Run all commands below inside `Speak10/` with Node.js 22 or later. The core runner has no npm dependencies; the browser capture runner uses Playwright and local Chrome.
 
 ```sh
 node test.mjs
@@ -31,7 +31,7 @@ To test another Fireworks model, pass `--model` and a file-name `--label`. For e
 node run.mjs --mode=ultra --model=accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast --label=deepseek-1214 --reasoning-effort=none --speed=1 --live
 ```
 
-`--max-tokens` defaults to 512. GLM 5.3 Flash is thinking-only on Fireworks; use `--reasoning-effort=low --max-tokens=2048` rather than disabling reasoning. The [2026-12-20 model matrix](results/2026-12-20-model-matrix/README.md) archives six complete runs, including raw predictions, detailed scores, token usage, and estimated costs.
+`--max-tokens` defaults to 512. GLM 5.3 Flash is thinking-only on Fireworks; use `--reasoning-effort=low --max-tokens=2048` rather than disabling reasoning. The [2026-12-20 model matrix](results/2026-12-20-model-matrix/README.md) archives six historical **non-streaming API** runs. For the new six-model **real SSE + browser-frame** matrix (876 requests), open [the streaming replay](results/2026-12-20-streaming-matrix/index.html) and follow [the capture guide](capture/README.md).
 
 The runner prints a scoring command after each live run. Substitute the actual file name. Include the two-digit case ID for a single case, or omit it for a full run.
 
@@ -45,7 +45,7 @@ The scorer writes a local `scores-*.json` report with per-turn mismatches. Predi
 
 The [replay clock](replay.mjs) schedules each utterance for `durationMs / speed` milliseconds. At 1× the first sentence in case 01 produces a partial at 1,806 ms and a final at 4,300 ms. At 2× those events move to 903 ms and 2,150 ms. The viewer has separate playback controls.
 
-Each event creates a separate Chat Completions request with a complete JSON response. The clock runs independently of the single first-in, first-out consumer. No queued events are dropped. The next scenario starts after the current queue drains. Use `--serial` without `--speed` for a baseline with only final transcripts and no scheduled pauses (73 requests for a full run).
+In `run.mjs`, each event creates a separate **non-streaming** Chat Completions request with a complete JSON response. Here “stream” describes only the simulated transcript input. Use `capture/stream-matrix.mjs` for actual `stream: true` SSE capture and measured browser frames. The clock runs independently of the single first-in, first-out consumer. No queued events are dropped. The next scenario starts after the current queue drains. Use `--serial` without `--speed` for a baseline with only final transcripts and no scheduled pauses (73 requests for a full run).
 
 | Field | Meaning |
 | --- | --- |
