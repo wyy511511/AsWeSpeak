@@ -45,9 +45,12 @@ It returns the accepted `patch`, the complete validated `state`, resolved model 
 ```sh
 npm test
 npm run build
+npm run test:browser
 npm start
 ```
 
 `npm start` serves the built frontend and API from the same origin. The development command runs Vite middleware and the API on one port as well.
+
+The browser smoke test starts its own server on port 5197. It uses installed Chrome when available; otherwise run `npx playwright install chromium` first.
 
 Browser speech recognition is provided by the browser and may use its own speech service. No audio is sent to the As We Speak Node server or Fireworks; only final transcript text is sent for diagram generation.

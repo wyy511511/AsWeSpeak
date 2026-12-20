@@ -12,7 +12,7 @@ const port = Number(process.env.PORT || 5173)
 const host = process.env.HOST || '127.0.0.1'
 const vite = production ? null : await (await import('vite')).createServer({
   root,
-  server: { middlewareMode: true },
+  server: { middlewareMode: true, port, hmr: { port: port + 1, clientPort: port + 1 } },
   appType: 'spa',
 })
 

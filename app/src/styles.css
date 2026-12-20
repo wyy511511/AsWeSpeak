@@ -170,7 +170,7 @@ button:disabled { cursor: not-allowed; opacity: .45; }
   .workspace-heading { min-height: 67px; margin-bottom: 15px; }
   .eyebrow { font-size: 8px; }
   .session-title { width: 75vw; font-size: 22px; }
-  .session-meta { padding-top: 22px; }
+  .session-meta { display: none; }
   .workspace-grid { height: auto; max-height: none; display: flex; flex-direction: column; }
   .canvas-column { min-height: 510px; }
   .canvas-panel { height: 400px; flex: none; }
