@@ -83,8 +83,9 @@ try {
   })
 
   await page.goto(origin, { waitUntil: 'networkidle' })
-  assert.equal(await page.locator('.node').count(), 6)
-  assert.equal(await page.locator('.transcript-entry').count(), 3)
+  assert.equal(await page.locator('.node').count(), 0)
+  assert.equal(await page.locator('.transcript-entry').count(), 0)
+  await page.getByRole('heading', { name: 'Give your ideas a shape.' }).waitFor()
   await page.getByRole('button', { name: 'New session' }).click()
   assert.equal(await page.locator('.node').count(), 0)
   await page.getByRole('heading', { name: 'Give your ideas a shape.' }).waitFor()

@@ -85,6 +85,6 @@ npm run check:worker
 npm run deploy
 ```
 
-The Worker is named `aswespeak-live` and receives a `workers.dev` URL from your own Cloudflare account. Model IDs are configured in `wrangler.jsonc`; set `TRANSLATION_MODEL` as a Worker variable only if you want a different translation model.
+The Worker is named `as-we-speak` and receives a `workers.dev` URL from your own Cloudflare account. Its root URL opens a fresh, empty presenter session. Model IDs are configured in `wrangler.jsonc`; set `TRANSLATION_MODEL` as a Worker variable only if you want a different translation model.
 
 Durable Object history replaces the local JSONL files in this runtime. Automatic local `git commit`/`git push` is intentionally disabled in Workers because Workers cannot run Git or write the repository filesystem. Existing local proof logs remain available when running the Node server.
