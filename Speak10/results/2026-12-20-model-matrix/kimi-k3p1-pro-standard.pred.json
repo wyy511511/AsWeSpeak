@@ -1,0 +1,3957 @@
+[
+  {
+    "id": "01",
+    "mode": "standard",
+    "model": "accounts/fireworks/models/kimi-k3p1-pro",
+    "input": "stream",
+    "speed": 1,
+    "turns": [
+      {
+        "turn": 1,
+        "patch": {
+          "A>router": "request",
+          "B>router": "request",
+          "C>router": "request"
+        },
+        "ms": 835.2232580184937,
+        "dueMs": 4300,
+        "arrivedMs": 4302.656299948692,
+        "sentMs": 4303.0101799964905,
+        "doneMs": 5138.233438014984,
+        "queueMs": 0.35388004779815674,
+        "lagMs": 838.2334380149841,
+        "partial": {
+          "turn": 1,
+          "patch": {},
+          "ms": 838.4938060045242,
+          "dueMs": 1806,
+          "arrivedMs": 1807.1768029928207,
+          "sentMs": 1807.8846949338913,
+          "doneMs": 2646.3785009384155,
+          "queueMs": 0.7078919410705566,
+          "lagMs": 840.3785009384155,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 480,
+            "completion_tokens": 12,
+            "total_tokens": 492,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 484,
+          "completion_tokens": 28,
+          "total_tokens": 512,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "patch": {
+          "router>service": "route"
+        },
+        "ms": 581.6969170570374,
+        "dueMs": 8600,
+        "arrivedMs": 8601.627053022385,
+        "sentMs": 8602.10336792469,
+        "doneMs": 9183.800284981728,
+        "queueMs": 0.476314902305603,
+        "lagMs": 583.8002849817276,
+        "partial": {
+          "turn": 2,
+          "patch": {},
+          "ms": 617.1730790138245,
+          "dueMs": 6106,
+          "arrivedMs": 6108.081598997116,
+          "sentMs": 6108.561137914658,
+          "doneMs": 6725.734216928482,
+          "queueMs": 0.4795389175415039,
+          "lagMs": 619.734216928482,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 509,
+            "completion_tokens": 12,
+            "total_tokens": 521,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 514,
+          "completion_tokens": 16,
+          "total_tokens": 530,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "patch": {
+          "A>X": "create",
+          "B>X": "join",
+          "C>X": "join"
+        },
+        "ms": 867.1473889350891,
+        "dueMs": 14300,
+        "arrivedMs": 14301.617537975311,
+        "sentMs": 14301.973896980286,
+        "doneMs": 15169.121285915375,
+        "queueMs": 0.35635900497436523,
+        "lagMs": 869.1212859153748,
+        "partial": {
+          "turn": 3,
+          "patch": {},
+          "ms": 745.9452819824219,
+          "dueMs": 10994,
+          "arrivedMs": 10995.80404996872,
+          "sentMs": 10996.19559597969,
+          "doneMs": 11742.140877962112,
+          "queueMs": 0.39154601097106934,
+          "lagMs": 748.1408779621124,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 516,
+            "completion_tokens": 12,
+            "total_tokens": 528,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 524,
+          "completion_tokens": 25,
+          "total_tokens": 549,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "patch": {
+          "C>X": null,
+          "C>Y": "create"
+        },
+        "ms": 655.3889080286026,
+        "dueMs": 20300,
+        "arrivedMs": 20301.79970896244,
+        "sentMs": 20302.037614941597,
+        "doneMs": 20957.4265229702,
+        "queueMs": 0.23790597915649414,
+        "lagMs": 657.4265229701996,
+        "partial": {
+          "turn": 4,
+          "patch": {},
+          "ms": 653.0587730407715,
+          "dueMs": 16820,
+          "arrivedMs": 16821.28863799572,
+          "sentMs": 16821.664331912994,
+          "doneMs": 17474.723104953766,
+          "queueMs": 0.3756939172744751,
+          "lagMs": 654.7231049537659,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 537,
+            "completion_tokens": 12,
+            "total_tokens": 549,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 546,
+          "completion_tokens": 20,
+          "total_tokens": 566,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "patch": {
+          "X>db": "read",
+          "Y>db": "read"
+        },
+        "ms": 538.0074560642242,
+        "dueMs": 23900,
+        "arrivedMs": 23901.63279592991,
+        "sentMs": 23901.86226594448,
+        "doneMs": 24439.869722008705,
+        "queueMs": 0.22947001457214355,
+        "lagMs": 539.8697220087051,
+        "partial": {
+          "turn": 5,
+          "patch": {},
+          "ms": 789.5852869749069,
+          "dueMs": 21812,
+          "arrivedMs": 21813.632339000702,
+          "sentMs": 21813.86372101307,
+          "doneMs": 22603.449007987976,
+          "queueMs": 0.23138201236724854,
+          "lagMs": 791.4490079879761,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 535,
+            "completion_tokens": 12,
+            "total_tokens": 547,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 539,
+          "completion_tokens": 22,
+          "total_tokens": 561,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "patch": {
+          "X>A": "deliver",
+          "X>B": "deliver",
+          "Y>C": "deliver"
+        },
+        "ms": 613.5732630491257,
+        "dueMs": 28500,
+        "arrivedMs": 28501.54546391964,
+        "sentMs": 28501.826522946358,
+        "doneMs": 29115.399785995483,
+        "queueMs": 0.28105902671813965,
+        "lagMs": 615.3997859954834,
+        "partial": {
+          "turn": 6,
+          "patch": {},
+          "ms": 1061.6073869466782,
+          "dueMs": 25832,
+          "arrivedMs": 25833.66612792015,
+          "sentMs": 25833.988052010536,
+          "doneMs": 26895.595438957214,
+          "queueMs": 0.321924090385437,
+          "lagMs": 1063.5954389572144,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 540,
+            "completion_tokens": 12,
+            "total_tokens": 552,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 546,
+          "completion_tokens": 28,
+          "total_tokens": 574,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "patch": {},
+        "ms": 729.4819880723953,
+        "dueMs": 33100,
+        "arrivedMs": 33101.58334994316,
+        "sentMs": 33101.81304693222,
+        "doneMs": 33831.295035004616,
+        "queueMs": 0.22969698905944824,
+        "lagMs": 731.2950350046158,
+        "partial": {
+          "turn": 7,
+          "patch": {},
+          "ms": 713.2263100147247,
+          "dueMs": 30432,
+          "arrivedMs": 30434.06171798706,
+          "sentMs": 30434.28730893135,
+          "doneMs": 31147.513618946075,
+          "queueMs": 0.22559094429016113,
+          "lagMs": 715.5136189460754,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 561,
+            "completion_tokens": 12,
+            "total_tokens": 573,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 568,
+          "completion_tokens": 12,
+          "total_tokens": 580,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "mode": "standard",
+    "model": "accounts/fireworks/models/kimi-k3p1-pro",
+    "input": "stream",
+    "speed": 1,
+    "turns": [
+      {
+        "turn": 1,
+        "patch": {
+          "mic>stt": "audio",
+          "stt>draft": "early",
+          "stt>turn": "transcript"
+        },
+        "ms": 648.9096449613571,
+        "dueMs": 6000,
+        "arrivedMs": 6000.786922097206,
+        "sentMs": 6000.988795042038,
+        "doneMs": 6649.898440003395,
+        "queueMs": 0.20187294483184814,
+        "lagMs": 649.8984400033951,
+        "partial": {
+          "turn": 1,
+          "patch": {},
+          "ms": 788.1687539815903,
+          "dueMs": 2520,
+          "arrivedMs": 2520.3998970985413,
+          "sentMs": 2520.6845800876617,
+          "doneMs": 3308.853334069252,
+          "queueMs": 0.2846829891204834,
+          "lagMs": 788.853334069252,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 491,
+            "completion_tokens": 12,
+            "total_tokens": 503,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 498,
+          "completion_tokens": 32,
+          "total_tokens": 530,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "patch": {
+          "draft>check": "candidate",
+          "turn>check": "confirm"
+        },
+        "ms": 491.9769459962845,
+        "dueMs": 12000,
+        "arrivedMs": 12001.089245080948,
+        "sentMs": 12001.49444103241,
+        "doneMs": 12493.471387028694,
+        "queueMs": 0.405195951461792,
+        "lagMs": 493.47138702869415,
+        "partial": {
+          "turn": 2,
+          "patch": {},
+          "ms": 609.5196160078049,
+          "dueMs": 8520,
+          "arrivedMs": 8521.554941058159,
+          "sentMs": 8523.157630085945,
+          "doneMs": 9132.67724609375,
+          "queueMs": 1.6026890277862549,
+          "lagMs": 612.67724609375,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 532,
+            "completion_tokens": 12,
+            "total_tokens": 544,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 538,
+          "completion_tokens": 22,
+          "total_tokens": 560,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "patch": {
+          "check>synth": "valid",
+          "synth>speaker": "speak"
+        },
+        "ms": 849.7012670040131,
+        "dueMs": 17000,
+        "arrivedMs": 17000.8541110754,
+        "sentMs": 17001.146673083305,
+        "doneMs": 17850.84794008732,
+        "queueMs": 0.29256200790405273,
+        "lagMs": 850.8479400873184,
+        "partial": {
+          "turn": 3,
+          "patch": {},
+          "ms": 773.5470629930496,
+          "dueMs": 14100,
+          "arrivedMs": 14101.475683093071,
+          "sentMs": 14101.704539060593,
+          "doneMs": 14875.251602053642,
+          "queueMs": 0.22885596752166748,
+          "lagMs": 775.2516020536423,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 540,
+            "completion_tokens": 12,
+            "total_tokens": 552,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 547,
+          "completion_tokens": 24,
+          "total_tokens": 571,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "patch": {
+          "check>discard": "changed",
+          "discard>retry": "rebuild"
+        },
+        "ms": 780.6784160137177,
+        "dueMs": 22300,
+        "arrivedMs": 22300.37835907936,
+        "sentMs": 22302.287033081055,
+        "doneMs": 23082.965449094772,
+        "queueMs": 1.9086740016937256,
+        "lagMs": 782.9654490947723,
+        "partial": {
+          "turn": 4,
+          "patch": {},
+          "ms": 1140.3763550519943,
+          "dueMs": 19226,
+          "arrivedMs": 19227.20430600643,
+          "sentMs": 19227.420485019684,
+          "doneMs": 20367.796840071678,
+          "queueMs": 0.2161790132522583,
+          "lagMs": 1141.7968400716782,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 553,
+            "completion_tokens": 12,
+            "total_tokens": 565,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 560,
+          "completion_tokens": 23,
+          "total_tokens": 583,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "patch": {
+          "retry>synth": "valid"
+        },
+        "ms": 1461.3514360189438,
+        "dueMs": 25500,
+        "arrivedMs": 25499.777845025063,
+        "sentMs": 25500.087187051773,
+        "doneMs": 26961.438623070717,
+        "queueMs": 0.30934202671051025,
+        "lagMs": 1461.4386230707169,
+        "partial": {
+          "turn": 5,
+          "patch": {},
+          "ms": 619.5870100259781,
+          "dueMs": 23644,
+          "arrivedMs": 23644.842413067818,
+          "sentMs": 23645.092267036438,
+          "doneMs": 24264.679277062416,
+          "queueMs": 0.2498539686203003,
+          "lagMs": 620.6792770624161,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 562,
+            "completion_tokens": 12,
+            "total_tokens": 574,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 566,
+          "completion_tokens": 16,
+          "total_tokens": 582,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "patch": {
+          "check>synth": null,
+          "draft>synth": "early",
+          "synth>speaker": null,
+          "synth>buffer": "speak",
+          "buffer>speaker": "release"
+        },
+        "ms": 818.3589640855789,
+        "dueMs": 33000,
+        "arrivedMs": 33001.02255499363,
+        "sentMs": 33001.20983302593,
+        "doneMs": 33819.56879711151,
+        "queueMs": 0.18727803230285645,
+        "lagMs": 819.5687971115112,
+        "partial": {
+          "turn": 6,
+          "patch": {},
+          "ms": 750.6392949819565,
+          "dueMs": 28650,
+          "arrivedMs": 28650.14671599865,
+          "sentMs": 28650.32405602932,
+          "doneMs": 29400.963351011276,
+          "queueMs": 0.17734003067016602,
+          "lagMs": 750.9633510112762,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 572,
+            "completion_tokens": 12,
+            "total_tokens": 584,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 581,
+          "completion_tokens": 43,
+          "total_tokens": 624,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "patch": {
+          "check>buffer": "gate",
+          "check>discard": "changed",
+          "discard>buffer": "hold"
+        },
+        "ms": 1006.4862300157547,
+        "dueMs": 40800,
+        "arrivedMs": 40801.05182003975,
+        "sentMs": 40801.23566305637,
+        "doneMs": 41807.72189307213,
+        "queueMs": 0.18384301662445068,
+        "lagMs": 1007.7218930721283,
+        "partial": {
+          "turn": 7,
+          "patch": {},
+          "ms": 613.3161979913712,
+          "dueMs": 36276,
+          "arrivedMs": 36276.885420084,
+          "sentMs": 36277.08814108372,
+          "doneMs": 36890.40433907509,
+          "queueMs": 0.2027209997177124,
+          "lagMs": 614.4043390750885,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 593,
+            "completion_tokens": 12,
+            "total_tokens": 605,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 603,
+          "completion_tokens": 28,
+          "total_tokens": 631,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 8,
+        "patch": {},
+        "ms": 787.2558530569077,
+        "dueMs": 43300,
+        "arrivedMs": 43300.629150033,
+        "sentMs": 43300.81887805462,
+        "doneMs": 44088.07473111153,
+        "queueMs": 0.1897280216217041,
+        "lagMs": 788.0747311115265,
+        "partial": {
+          "turn": 8,
+          "patch": {},
+          "ms": 703.4285789728165,
+          "dueMs": 41850,
+          "arrivedMs": 41851.678683042526,
+          "sentMs": 41851.87752306461,
+          "doneMs": 42555.30610203743,
+          "queueMs": 0.19884002208709717,
+          "lagMs": 705.3061020374298,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 592,
+            "completion_tokens": 12,
+            "total_tokens": 604,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 596,
+          "completion_tokens": 12,
+          "total_tokens": 608,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "mode": "standard",
+    "model": "accounts/fireworks/models/kimi-k3p1-pro",
+    "input": "stream",
+    "speed": 1,
+    "turns": [
+      {
+        "turn": 1,
+        "patch": {
+          "checkout>hook": "completed",
+          "page>hook": "redirect"
+        },
+        "ms": 723.0746150016785,
+        "dueMs": 5700,
+        "arrivedMs": 5701.9615750312805,
+        "sentMs": 5702.16949903965,
+        "doneMs": 6425.244114041328,
+        "queueMs": 0.2079240083694458,
+        "lagMs": 725.2441140413284,
+        "partial": {
+          "turn": 1,
+          "patch": {},
+          "ms": 546.3247439861298,
+          "dueMs": 2394,
+          "arrivedMs": 2395.64331305027,
+          "sentMs": 2395.9334410429,
+          "doneMs": 2942.25818502903,
+          "queueMs": 0.2901279926300049,
+          "lagMs": 548.2581850290298,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 497,
+            "completion_tokens": 12,
+            "total_tokens": 509,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 505,
+          "completion_tokens": 22,
+          "total_tokens": 527,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "patch": {
+          "hook>fulfill": "invoke",
+          "page>fulfill": "invoke"
+        },
+        "ms": 1291.8160200119019,
+        "dueMs": 9600,
+        "arrivedMs": 9601.313402056694,
+        "sentMs": 9601.512559056282,
+        "doneMs": 10893.328579068184,
+        "queueMs": 0.1991569995880127,
+        "lagMs": 1293.328579068184,
+        "partial": {
+          "turn": 2,
+          "patch": {},
+          "ms": 724.4587290287018,
+          "dueMs": 7338,
+          "arrivedMs": 7338.801536083221,
+          "sentMs": 7339.030868053436,
+          "doneMs": 8063.489597082138,
+          "queueMs": 0.22933197021484375,
+          "lagMs": 725.4895970821381,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 524,
+            "completion_tokens": 12,
+            "total_tokens": 536,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 528,
+          "completion_tokens": 24,
+          "total_tokens": 552,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "patch": {
+          "fulfill>lookup": "fetch",
+          "lookup>paid": "check"
+        },
+        "ms": 749.1143540143967,
+        "dueMs": 15300,
+        "arrivedMs": 15300.48877799511,
+        "sentMs": 15300.785387992859,
+        "doneMs": 16049.899742007256,
+        "queueMs": 0.2966099977493286,
+        "lagMs": 749.8997420072556,
+        "partial": {
+          "turn": 3,
+          "patch": {},
+          "ms": 737.2963480949402,
+          "dueMs": 11994,
+          "arrivedMs": 11995.543087005615,
+          "sentMs": 11995.726348996162,
+          "doneMs": 12733.022697091103,
+          "queueMs": 0.18326199054718018,
+          "lagMs": 739.0226970911026,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 536,
+            "completion_tokens": 12,
+            "total_tokens": 548,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 543,
+          "completion_tokens": 23,
+          "total_tokens": 566,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "patch": {
+          "paid>wait": "unpaid",
+          "wait>hook": "delayed"
+        },
+        "ms": 655.0814549922943,
+        "dueMs": 19200,
+        "arrivedMs": 19201.369125008583,
+        "sentMs": 19201.59411609173,
+        "doneMs": 19856.675571084023,
+        "queueMs": 0.2249910831451416,
+        "lagMs": 656.6755710840225,
+        "partial": {
+          "turn": 4,
+          "patch": {},
+          "ms": 781.6068040132523,
+          "dueMs": 16938,
+          "arrivedMs": 16938.58192908764,
+          "sentMs": 16938.81953406334,
+          "doneMs": 17720.42633807659,
+          "queueMs": 0.23760497570037842,
+          "lagMs": 782.4263380765915,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 554,
+            "completion_tokens": 12,
+            "total_tokens": 566,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 559,
+          "completion_tokens": 23,
+          "total_tokens": 582,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "patch": {
+          "paid>unique": "eligible",
+          "unique>skip": "duplicate",
+          "skip>ship": "first"
+        },
+        "ms": 1039.8438439369202,
+        "dueMs": 23100,
+        "arrivedMs": 23100.276611089706,
+        "sentMs": 23100.478990077972,
+        "doneMs": 24140.322834014893,
+        "queueMs": 0.2023789882659912,
+        "lagMs": 1040.3228340148926,
+        "partial": {
+          "turn": 5,
+          "patch": {},
+          "ms": 801.4752089977264,
+          "dueMs": 20838,
+          "arrivedMs": 20838.613488078117,
+          "sentMs": 20838.8132250309,
+          "doneMs": 21640.288434028625,
+          "queueMs": 0.19973695278167725,
+          "lagMs": 802.2884340286255,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 560,
+            "completion_tokens": 12,
+            "total_tokens": 572,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 567,
+          "completion_tokens": 28,
+          "total_tokens": 595,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "patch": {
+          "skip>ship": null,
+          "unique>ship": "first",
+          "ship>record": "persist"
+        },
+        "ms": 1404.8454949855804,
+        "dueMs": 25900,
+        "arrivedMs": 25901.588793039322,
+        "sentMs": 25901.777479052544,
+        "doneMs": 27306.622974038124,
+        "queueMs": 0.18868601322174072,
+        "lagMs": 1406.622974038124,
+        "partial": {
+          "turn": 6,
+          "patch": {},
+          "ms": 1124.640382051468,
+          "dueMs": 24276,
+          "arrivedMs": 24277.38081908226,
+          "sentMs": 24277.623548030853,
+          "doneMs": 25402.26393008232,
+          "queueMs": 0.24272894859313965,
+          "lagMs": 1126.2639300823212,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 577,
+            "completion_tokens": 12,
+            "total_tokens": 589,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 580,
+          "completion_tokens": 28,
+          "total_tokens": 608,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "patch": {
+          "page>hook": null,
+          "page>fulfill": null
+        },
+        "ms": 1432.8399189710617,
+        "dueMs": 31200,
+        "arrivedMs": 31201.924737095833,
+        "sentMs": 31202.38346505165,
+        "doneMs": 32635.223384022713,
+        "queueMs": 0.45872795581817627,
+        "lagMs": 1435.2233840227127,
+        "partial": {
+          "turn": 7,
+          "patch": {},
+          "ms": 720.2033770084381,
+          "dueMs": 28126,
+          "arrivedMs": 28126.60319006443,
+          "sentMs": 28126.791362047195,
+          "doneMs": 28846.994739055634,
+          "queueMs": 0.18817198276519775,
+          "lagMs": 720.9947390556335,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 583,
+            "completion_tokens": 12,
+            "total_tokens": 595,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 589,
+          "completion_tokens": 23,
+          "total_tokens": 612,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 8,
+        "patch": {},
+        "ms": 778.8925549983978,
+        "dueMs": 33700,
+        "arrivedMs": 33701.124417066574,
+        "sentMs": 33701.32096004486,
+        "doneMs": 34480.21351504326,
+        "queueMs": 0.19654297828674316,
+        "lagMs": 780.2135150432587,
+        "partial": {
+          "turn": 8,
+          "patch": {},
+          "ms": 1026.8261259794235,
+          "dueMs": 32250,
+          "arrivedMs": 32251.183395028114,
+          "sentMs": 32636.058350086212,
+          "doneMs": 33662.884476065636,
+          "queueMs": 384.87495505809784,
+          "lagMs": 1412.8844760656357,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 571,
+            "completion_tokens": 12,
+            "total_tokens": 583,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 574,
+          "completion_tokens": 12,
+          "total_tokens": 586,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "mode": "standard",
+    "model": "accounts/fireworks/models/kimi-k3p1-pro",
+    "input": "stream",
+    "speed": 1,
+    "turns": [
+      {
+        "turn": 1,
+        "patch": {
+          "reads>old": "read",
+          "writes>old": "primary"
+        },
+        "ms": 1033.4503749608994,
+        "dueMs": 4600,
+        "arrivedMs": 4599.950465083122,
+        "sentMs": 4600.242300033569,
+        "doneMs": 5633.692674994469,
+        "queueMs": 0.2918349504470825,
+        "lagMs": 1033.6926749944687,
+        "partial": {
+          "turn": 1,
+          "patch": {},
+          "ms": 713.9891290664673,
+          "dueMs": 1932,
+          "arrivedMs": 1932.286808013916,
+          "sentMs": 1932.535688996315,
+          "doneMs": 2646.5248180627823,
+          "queueMs": 0.24888098239898682,
+          "lagMs": 714.5248180627823,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 471,
+            "completion_tokens": 12,
+            "total_tokens": 483,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 478,
+          "completion_tokens": 22,
+          "total_tokens": 500,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "patch": {
+          "old>new": "mirror"
+        },
+        "ms": 1114.5526790618896,
+        "dueMs": 8200,
+        "arrivedMs": 8201.121523976326,
+        "sentMs": 8201.317484021187,
+        "doneMs": 9315.870163083076,
+        "queueMs": 0.19596004486083984,
+        "lagMs": 1115.8701630830765,
+        "partial": {
+          "turn": 2,
+          "patch": {},
+          "ms": 604.42529296875,
+          "dueMs": 6112,
+          "arrivedMs": 6111.836205005646,
+          "sentMs": 6112.036174058914,
+          "doneMs": 6716.461467027664,
+          "queueMs": 0.19996905326843262,
+          "lagMs": 604.4614670276642,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 496,
+            "completion_tokens": 12,
+            "total_tokens": 508,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 502,
+          "completion_tokens": 16,
+          "total_tokens": 518,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "patch": {
+          "old>backfill": "scan",
+          "backfill>new": "fill"
+        },
+        "ms": 766.6183840036392,
+        "dueMs": 13900,
+        "arrivedMs": 13900.965929031372,
+        "sentMs": 13901.20849597454,
+        "doneMs": 14667.82687997818,
+        "queueMs": 0.24256694316864014,
+        "lagMs": 767.8268799781799,
+        "partial": {
+          "turn": 3,
+          "patch": {},
+          "ms": 786.6367840766907,
+          "dueMs": 10594,
+          "arrivedMs": 10593.7737480402,
+          "sentMs": 10593.948850989342,
+          "doneMs": 11380.585635066032,
+          "queueMs": 0.17510294914245605,
+          "lagMs": 786.5856350660324,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 503,
+            "completion_tokens": 12,
+            "total_tokens": 515,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 511,
+          "completion_tokens": 24,
+          "total_tokens": 535,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "patch": {
+          "old>backfill": null,
+          "backfill>new": null,
+          "old>compare": "sample",
+          "new>compare": "sample",
+          "compare>alert": "mismatch"
+        },
+        "ms": 830.3099720478058,
+        "dueMs": 19600,
+        "arrivedMs": 19600.83956003189,
+        "sentMs": 19601.019466996193,
+        "doneMs": 20431.329439044,
+        "queueMs": 0.179906964302063,
+        "lagMs": 831.3294390439987,
+        "partial": {
+          "turn": 4,
+          "patch": {},
+          "ms": 1001.743693947792,
+          "dueMs": 16294,
+          "arrivedMs": 16295.10047698021,
+          "sentMs": 16295.281300067902,
+          "doneMs": 17297.024994015694,
+          "queueMs": 0.18082308769226074,
+          "lagMs": 1003.0249940156937,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 525,
+            "completion_tokens": 12,
+            "total_tokens": 537,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 533,
+          "completion_tokens": 43,
+          "total_tokens": 576,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "patch": {
+          "reads>old": null,
+          "reads>new": "read"
+        },
+        "ms": 980.1802370548248,
+        "dueMs": 23900,
+        "arrivedMs": 23901.19220805168,
+        "sentMs": 23901.382390022278,
+        "doneMs": 24881.562627077103,
+        "queueMs": 0.19018197059631348,
+        "lagMs": 981.5626270771027,
+        "partial": {
+          "turn": 5,
+          "patch": {},
+          "ms": 568.1573810577393,
+          "dueMs": 21406,
+          "arrivedMs": 21407.292872071266,
+          "sentMs": 21407.520529985428,
+          "doneMs": 21975.677911043167,
+          "queueMs": 0.22765791416168213,
+          "lagMs": 569.6779110431671,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 528,
+            "completion_tokens": 12,
+            "total_tokens": 540,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 534,
+          "completion_tokens": 22,
+          "total_tokens": 556,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "patch": {},
+        "ms": 744.0403989553452,
+        "dueMs": 26100,
+        "arrivedMs": 26100.741711974144,
+        "sentMs": 26101.148218035698,
+        "doneMs": 26845.188616991043,
+        "queueMs": 0.4065060615539551,
+        "lagMs": 745.1886169910431,
+        "partial": {
+          "turn": 6,
+          "patch": {},
+          "ms": 980.9183219671249,
+          "dueMs": 24824,
+          "arrivedMs": 24824.577692985535,
+          "sentMs": 24883.165201067924,
+          "doneMs": 25864.08352303505,
+          "queueMs": 58.58750808238983,
+          "lagMs": 1040.0835230350494,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 518,
+            "completion_tokens": 12,
+            "total_tokens": 530,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 519,
+          "completion_tokens": 12,
+          "total_tokens": 531,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "patch": {
+          "writes>old": null,
+          "old>new": null,
+          "writes>new": "primary",
+          "new>old": "archive"
+        },
+        "ms": 934.623132944107,
+        "dueMs": 30400,
+        "arrivedMs": 30401.464843034744,
+        "sentMs": 30401.653438091278,
+        "doneMs": 31336.276571035385,
+        "queueMs": 0.18859505653381348,
+        "lagMs": 936.2765710353851,
+        "partial": {
+          "turn": 7,
+          "patch": {},
+          "ms": 766.3842759132385,
+          "dueMs": 27906,
+          "arrivedMs": 27906.877243995667,
+          "sentMs": 27907.064539074898,
+          "doneMs": 28673.448814988136,
+          "queueMs": 0.1872950792312622,
+          "lagMs": 767.4488149881363,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 513,
+            "completion_tokens": 12,
+            "total_tokens": 525,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 519,
+          "completion_tokens": 34,
+          "total_tokens": 553,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 8,
+        "patch": {
+          "new>old": null,
+          "old>compare": null,
+          "new>compare": null,
+          "compare>alert": null
+        },
+        "ms": 1083.990443944931,
+        "dueMs": 34000,
+        "arrivedMs": 33999.88555598259,
+        "sentMs": 34000.06396508217,
+        "doneMs": 35084.0544090271,
+        "queueMs": 0.17840909957885742,
+        "lagMs": 1084.0544090270996,
+        "partial": {
+          "turn": 8,
+          "patch": {},
+          "ms": 852.0250389575958,
+          "dueMs": 31912,
+          "arrivedMs": 31912.12233197689,
+          "sentMs": 31912.303358078003,
+          "doneMs": 32764.3283970356,
+          "queueMs": 0.18102610111236572,
+          "lagMs": 852.3283970355988,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 520,
+            "completion_tokens": 12,
+            "total_tokens": 532,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 524,
+          "completion_tokens": 34,
+          "total_tokens": 558,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "mode": "standard",
+    "model": "accounts/fireworks/models/kimi-k3p1-pro",
+    "input": "stream",
+    "speed": 1,
+    "turns": [
+      {
+        "turn": 1,
+        "patch": {
+          "client>relay": "wrapped",
+          "relay>gateway": "forward"
+        },
+        "ms": 828.1368499994278,
+        "dueMs": 5300,
+        "arrivedMs": 5299.382292985916,
+        "sentMs": 5299.555662989616,
+        "doneMs": 6127.692512989044,
+        "queueMs": 0.17337000370025635,
+        "lagMs": 827.6925129890442,
+        "partial": {
+          "turn": 1,
+          "patch": {},
+          "ms": 687.370857000351,
+          "dueMs": 2226,
+          "arrivedMs": 2226.330762028694,
+          "sentMs": 2226.4978380203247,
+          "doneMs": 2913.8686950206757,
+          "queueMs": 0.1670759916305542,
+          "lagMs": 687.8686950206757,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 474,
+            "completion_tokens": 12,
+            "total_tokens": 486,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 481,
+          "completion_tokens": 22,
+          "total_tokens": 503,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "patch": {
+          "gateway>origin": "plain",
+          "origin>gateway": "reply",
+          "gateway.body": "yes"
+        },
+        "ms": 871.1523650884628,
+        "dueMs": 10600,
+        "arrivedMs": 10599.411909937859,
+        "sentMs": 10599.584646940231,
+        "doneMs": 11470.737012028694,
+        "queueMs": 0.1727370023727417,
+        "lagMs": 870.7370120286942,
+        "partial": {
+          "turn": 2,
+          "patch": {},
+          "ms": 704.384663105011,
+          "dueMs": 7526,
+          "arrivedMs": 7526.719753026962,
+          "sentMs": 7526.908368945122,
+          "doneMs": 8231.293032050133,
+          "queueMs": 0.18861591815948486,
+          "lagMs": 705.2930320501328,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 501,
+            "completion_tokens": 12,
+            "total_tokens": 513,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 509,
+          "completion_tokens": 27,
+          "total_tokens": 536,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "patch": {
+          "gateway>relay": "sealed",
+          "relay>client": "return"
+        },
+        "ms": 806.9517840147018,
+        "dueMs": 15900,
+        "arrivedMs": 15901.03986299038,
+        "sentMs": 15901.2501039505,
+        "doneMs": 16708.201887965202,
+        "queueMs": 0.21024096012115479,
+        "lagMs": 808.2018879652023,
+        "partial": {
+          "turn": 3,
+          "patch": {},
+          "ms": 725.5357769727707,
+          "dueMs": 12826,
+          "arrivedMs": 12826.417374014854,
+          "sentMs": 12826.593271017075,
+          "doneMs": 13552.129047989845,
+          "queueMs": 0.1758970022201538,
+          "lagMs": 726.1290479898453,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 519,
+            "completion_tokens": 12,
+            "total_tokens": 531,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 526,
+          "completion_tokens": 23,
+          "total_tokens": 549,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "patch": {
+          "relay.ip": "yes",
+          "relay.body": "no"
+        },
+        "ms": 930.0718200206757,
+        "dueMs": 20500,
+        "arrivedMs": 20501.1104940176,
+        "sentMs": 20501.32123696804,
+        "doneMs": 21431.393056988716,
+        "queueMs": 0.21074295043945312,
+        "lagMs": 931.3930569887161,
+        "partial": {
+          "turn": 4,
+          "patch": {},
+          "ms": 536.6705750226974,
+          "dueMs": 17832,
+          "arrivedMs": 17833.085286974907,
+          "sentMs": 17833.287973999977,
+          "doneMs": 18369.958549022675,
+          "queueMs": 0.20268702507019043,
+          "lagMs": 537.9585490226746,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 531,
+            "completion_tokens": 12,
+            "total_tokens": 543,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 536,
+          "completion_tokens": 20,
+          "total_tokens": 556,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "patch": {
+          "gateway.ip": "no"
+        },
+        "ms": 871.8287750482559,
+        "dueMs": 26200,
+        "arrivedMs": 26199.422533988953,
+        "sentMs": 26199.62503695488,
+        "doneMs": 27071.453812003136,
+        "queueMs": 0.20250296592712402,
+        "lagMs": 871.4538120031357,
+        "partial": {
+          "turn": 5,
+          "patch": {},
+          "ms": 846.5488450527191,
+          "dueMs": 22894,
+          "arrivedMs": 22893.245115041733,
+          "sentMs": 22893.45343899727,
+          "doneMs": 23740.002284049988,
+          "queueMs": 0.20832395553588867,
+          "lagMs": 846.0022840499878,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 540,
+            "completion_tokens": 12,
+            "total_tokens": 552,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 548,
+          "completion_tokens": 15,
+          "total_tokens": 563,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "patch": {},
+        "ms": 846.2522300481796,
+        "dueMs": 29400,
+        "arrivedMs": 29400.605430960655,
+        "sentMs": 29400.82639694214,
+        "doneMs": 30247.07862699032,
+        "queueMs": 0.22096598148345947,
+        "lagMs": 847.0786269903183,
+        "partial": {
+          "turn": 6,
+          "patch": {},
+          "ms": 838.2289229631424,
+          "dueMs": 27544,
+          "arrivedMs": 27544.484163045883,
+          "sentMs": 27544.673655986786,
+          "doneMs": 28382.90257894993,
+          "queueMs": 0.18949294090270996,
+          "lagMs": 838.9025789499283,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 545,
+            "completion_tokens": 12,
+            "total_tokens": 557,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 549,
+          "completion_tokens": 12,
+          "total_tokens": 561,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "mode": "standard",
+    "model": "accounts/fireworks/models/kimi-k3p1-pro",
+    "input": "stream",
+    "speed": 1,
+    "turns": [
+      {
+        "turn": 1,
+        "patch": {
+          "ocean>vapor": "evaporate",
+          "vapor>clouds": "condense",
+          "clouds>rain": "rain"
+        },
+        "ms": 1021.4533270597458,
+        "dueMs": 4300,
+        "arrivedMs": 4300.725613951683,
+        "sentMs": 4300.934533953667,
+        "doneMs": 5322.3878610134125,
+        "queueMs": 0.20892000198364258,
+        "lagMs": 1022.3878610134125,
+        "partial": {
+          "turn": 1,
+          "patch": {},
+          "ms": 852.0080169439316,
+          "dueMs": 1806,
+          "arrivedMs": 1805.9742169380188,
+          "sentMs": 1806.1532390117645,
+          "doneMs": 2658.161255955696,
+          "queueMs": 0.17902207374572754,
+          "lagMs": 852.1612559556961,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 484,
+            "completion_tokens": 12,
+            "total_tokens": 496,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 491,
+          "completion_tokens": 35,
+          "total_tokens": 526,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "patch": {
+          "rain>runoff": "overland",
+          "runoff>river": "collect",
+          "river>ocean": "discharge"
+        },
+        "ms": 623.7738189697266,
+        "dueMs": 8900,
+        "arrivedMs": 8899.88620197773,
+        "sentMs": 8900.076321005821,
+        "doneMs": 9523.850139975548,
+        "queueMs": 0.19011902809143066,
+        "lagMs": 623.8501399755478,
+        "partial": {
+          "turn": 2,
+          "patch": {},
+          "ms": 1002.9357550144196,
+          "dueMs": 6232,
+          "arrivedMs": 6232.655030012131,
+          "sentMs": 6232.849867939949,
+          "doneMs": 7235.785622954369,
+          "queueMs": 0.19483792781829834,
+          "lagMs": 1003.7856229543686,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 524,
+            "completion_tokens": 12,
+            "total_tokens": 536,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 531,
+          "completion_tokens": 32,
+          "total_tokens": 563,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "patch": {
+          "rain>soil": "infiltrate",
+          "soil>aquifer": "recharge"
+        },
+        "ms": 740.9431339502335,
+        "dueMs": 12100,
+        "arrivedMs": 12099.83500802517,
+        "sentMs": 12100.033681988716,
+        "doneMs": 12840.97681593895,
+        "queueMs": 0.19867396354675293,
+        "lagMs": 740.9768159389496,
+        "partial": {
+          "turn": 3,
+          "patch": {},
+          "ms": 809.3603259325027,
+          "dueMs": 10244,
+          "arrivedMs": 10243.413367986679,
+          "sentMs": 10243.594465017319,
+          "doneMs": 11052.954790949821,
+          "queueMs": 0.18109703063964844,
+          "lagMs": 808.9547909498215,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 542,
+            "completion_tokens": 12,
+            "total_tokens": 554,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 548,
+          "completion_tokens": 29,
+          "total_tokens": 577,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "patch": {
+          "aquifer>river": "baseflow",
+          "aquifer>ocean": "discharge"
+        },
+        "ms": 1145.4389230012894,
+        "dueMs": 16700,
+        "arrivedMs": 16700.39564692974,
+        "sentMs": 16700.620146989822,
+        "doneMs": 17846.05906999111,
+        "queueMs": 0.22450006008148193,
+        "lagMs": 1146.0590699911118,
+        "partial": {
+          "turn": 4,
+          "patch": {},
+          "ms": 812.5598160028458,
+          "dueMs": 14032,
+          "arrivedMs": 14032.841871976852,
+          "sentMs": 14033.027472019196,
+          "doneMs": 14845.587288022041,
+          "queueMs": 0.18560004234313965,
+          "lagMs": 813.5872880220413,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 562,
+            "completion_tokens": 12,
+            "total_tokens": 574,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 568,
+          "completion_tokens": 26,
+          "total_tokens": 594,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "patch": {
+          "soil>plants": "uptake",
+          "plants>vapor": "transpire"
+        },
+        "ms": 1020.4279080629349,
+        "dueMs": 21300,
+        "arrivedMs": 21299.656162023544,
+        "sentMs": 21299.92585492134,
+        "doneMs": 22320.353762984276,
+        "queueMs": 0.26969289779663086,
+        "lagMs": 1020.3537629842758,
+        "partial": {
+          "turn": 5,
+          "patch": {},
+          "ms": 1433.5733669996262,
+          "dueMs": 18632,
+          "arrivedMs": 18632.486935973167,
+          "sentMs": 18632.71298992634,
+          "doneMs": 20066.286356925964,
+          "queueMs": 0.22605395317077637,
+          "lagMs": 1434.2863569259644,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 581,
+            "completion_tokens": 12,
+            "total_tokens": 593,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 587,
+          "completion_tokens": 27,
+          "total_tokens": 614,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "patch": {
+          "clouds>snow": "snowfall",
+          "snow>runoff": "melt"
+        },
+        "ms": 901.4563930034637,
+        "dueMs": 24900,
+        "arrivedMs": 24899.872141957283,
+        "sentMs": 24900.074296951294,
+        "doneMs": 25801.530689954758,
+        "queueMs": 0.2021549940109253,
+        "lagMs": 901.5306899547577,
+        "partial": {
+          "turn": 6,
+          "patch": {},
+          "ms": 637.0730909109116,
+          "dueMs": 22812,
+          "arrivedMs": 22812.326913952827,
+          "sentMs": 22812.5040320158,
+          "doneMs": 23449.577122926712,
+          "queueMs": 0.17711806297302246,
+          "lagMs": 637.577122926712,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 594,
+            "completion_tokens": 12,
+            "total_tokens": 606,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 601,
+          "completion_tokens": 26,
+          "total_tokens": 627,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "patch": {},
+        "ms": 861.8798040151596,
+        "dueMs": 27400,
+        "arrivedMs": 27400.058038949966,
+        "sentMs": 27400.249413967133,
+        "doneMs": 28262.129217982292,
+        "queueMs": 0.1913750171661377,
+        "lagMs": 862.1292179822922,
+        "partial": {
+          "turn": 7,
+          "patch": {},
+          "ms": 686.4609930515289,
+          "dueMs": 25950,
+          "arrivedMs": 25949.484174966812,
+          "sentMs": 25949.819433927536,
+          "doneMs": 26636.280426979065,
+          "queueMs": 0.33525896072387695,
+          "lagMs": 686.2804269790649,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 607,
+            "completion_tokens": 12,
+            "total_tokens": 619,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 609,
+          "completion_tokens": 12,
+          "total_tokens": 621,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "mode": "standard",
+    "model": "accounts/fireworks/models/kimi-k3p1-pro",
+    "input": "stream",
+    "speed": 1,
+    "turns": [
+      {
+        "turn": 1,
+        "patch": {
+          "query>bm25": "search",
+          "query>vector": "search"
+        },
+        "ms": 903.739068031311,
+        "dueMs": 3900,
+        "arrivedMs": 3900.5195289850235,
+        "sentMs": 3900.709065914154,
+        "doneMs": 4804.448133945465,
+        "queueMs": 0.1895369291305542,
+        "lagMs": 904.4481339454651,
+        "partial": {
+          "turn": 1,
+          "patch": {},
+          "ms": 1687.640457034111,
+          "dueMs": 1638,
+          "arrivedMs": 1639.2821049690247,
+          "sentMs": 1639.530545949936,
+          "doneMs": 3327.171002984047,
+          "queueMs": 0.24844098091125488,
+          "lagMs": 1689.171002984047,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 498,
+            "completion_tokens": 12,
+            "total_tokens": 510,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 502,
+          "completion_tokens": 23,
+          "total_tokens": 525,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "patch": {
+          "bm25>lexical": "normalize",
+          "vector>semantic": "normalize"
+        },
+        "ms": 793.3525609970093,
+        "dueMs": 7800,
+        "arrivedMs": 7801.333133935928,
+        "sentMs": 7801.533481001854,
+        "doneMs": 8594.886041998863,
+        "queueMs": 0.20034706592559814,
+        "lagMs": 794.8860419988632,
+        "partial": {
+          "turn": 2,
+          "patch": {},
+          "ms": 906.841500043869,
+          "dueMs": 5538,
+          "arrivedMs": 5538.554643988609,
+          "sentMs": 5538.766253948212,
+          "doneMs": 6445.607753992081,
+          "queueMs": 0.21160995960235596,
+          "lagMs": 907.6077539920807,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 522,
+            "completion_tokens": 12,
+            "total_tokens": 534,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 527,
+          "completion_tokens": 24,
+          "total_tokens": 551,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "patch": {
+          "k.0": "0.511",
+          "k.1": "1.000",
+          "k.2": "0.450",
+          "k.3": "0.000",
+          "k.4": "0.022"
+        },
+        "ms": 845.2780200242996,
+        "dueMs": 13500,
+        "arrivedMs": 13501.05322599411,
+        "sentMs": 13501.245023965836,
+        "doneMs": 14346.523043990135,
+        "queueMs": 0.19179797172546387,
+        "lagMs": 846.5230439901352,
+        "partial": {
+          "turn": 3,
+          "patch": {},
+          "ms": 651.6096699237823,
+          "dueMs": 10194,
+          "arrivedMs": 10195.481163024902,
+          "sentMs": 10195.669515013695,
+          "doneMs": 10847.279184937477,
+          "queueMs": 0.18835198879241943,
+          "lagMs": 653.2791849374771,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 543,
+            "completion_tokens": 12,
+            "total_tokens": 555,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 566,
+          "completion_tokens": 50,
+          "total_tokens": 616,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "patch": {
+          "v.2": "1.000",
+          "v.4": "0.996",
+          "v.0": "0.993",
+          "v.1": "0.986",
+          "v.3": "0.000"
+        },
+        "ms": 1031.8070670366287,
+        "dueMs": 22000,
+        "arrivedMs": 22000.6796169281,
+        "sentMs": 22000.891309976578,
+        "doneMs": 23032.698377013206,
+        "queueMs": 0.21169304847717285,
+        "lagMs": 1032.6983770132065,
+        "partial": {
+          "turn": 4,
+          "patch": {},
+          "ms": 739.5471749305725,
+          "dueMs": 17070,
+          "arrivedMs": 17070.824777007103,
+          "sentMs": 17071.030961990356,
+          "doneMs": 17810.57813692093,
+          "queueMs": 0.206184983253479,
+          "lagMs": 740.578136920929,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 617,
+            "completion_tokens": 12,
+            "total_tokens": 629,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 642,
+          "completion_tokens": 50,
+          "total_tokens": 692,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "patch": {
+          "lexical>fusion": "combine",
+          "semantic>fusion": "combine",
+          "fusion>ranking": "sort",
+          "alpha": "0.50"
+        },
+        "ms": 975.3989490270615,
+        "dueMs": 28000,
+        "arrivedMs": 28000.596956968307,
+        "sentMs": 28000.779973983765,
+        "doneMs": 28976.178923010826,
+        "queueMs": 0.18301701545715332,
+        "lagMs": 976.1789230108261,
+        "partial": {
+          "turn": 5,
+          "patch": {},
+          "ms": 714.5021319389343,
+          "dueMs": 24520,
+          "arrivedMs": 24521.235049009323,
+          "sentMs": 24521.50241601467,
+          "doneMs": 25236.004547953606,
+          "queueMs": 0.26736700534820557,
+          "lagMs": 716.0045479536057,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 657,
+            "completion_tokens": 12,
+            "total_tokens": 669,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 666,
+          "completion_tokens": 36,
+          "total_tokens": 702,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "patch": {
+          "alpha": "0.99"
+        },
+        "ms": 833.9785850048065,
+        "dueMs": 32300,
+        "arrivedMs": 32301.437098026276,
+        "sentMs": 32301.683194994926,
+        "doneMs": 33135.66177999973,
+        "queueMs": 0.24609696865081787,
+        "lagMs": 835.661779999733,
+        "partial": {
+          "turn": 6,
+          "patch": {},
+          "ms": 564.9757189750671,
+          "dueMs": 29806,
+          "arrivedMs": 29807.677232027054,
+          "sentMs": 29807.861737012863,
+          "doneMs": 30372.83745598793,
+          "queueMs": 0.18450498580932617,
+          "lagMs": 566.8374559879303,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 655,
+            "completion_tokens": 12,
+            "total_tokens": 667,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 660,
+          "completion_tokens": 16,
+          "total_tokens": 676,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "patch": {},
+        "ms": 519.8990249633789,
+        "dueMs": 34800,
+        "arrivedMs": 34800.71841800213,
+        "sentMs": 34800.90182197094,
+        "doneMs": 35320.80084693432,
+        "queueMs": 0.18340396881103516,
+        "lagMs": 520.8008469343185,
+        "partial": {
+          "turn": 7,
+          "patch": {},
+          "ms": 538.3534079790115,
+          "dueMs": 33350,
+          "arrivedMs": 33351.1901910305,
+          "sentMs": 33351.37287700176,
+          "doneMs": 33889.726284980774,
+          "queueMs": 0.1826859712600708,
+          "lagMs": 539.7262849807739,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 644,
+            "completion_tokens": 12,
+            "total_tokens": 656,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 646,
+          "completion_tokens": 12,
+          "total_tokens": 658,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "mode": "standard",
+    "model": "accounts/fireworks/models/kimi-k3p1-pro",
+    "input": "stream",
+    "speed": 1,
+    "turns": [
+      {
+        "turn": 1,
+        "patch": {
+          "q1.self.signup": "100",
+          "q1.self.active": "40",
+          "q1.self.paid": "10"
+        },
+        "ms": 737.4523661136627,
+        "dueMs": 5300,
+        "arrivedMs": 5300.819797992706,
+        "sentMs": 5301.006876945496,
+        "doneMs": 6038.459243059158,
+        "queueMs": 0.18707895278930664,
+        "lagMs": 738.4592430591583,
+        "partial": {
+          "turn": 1,
+          "patch": {},
+          "ms": 743.1974390745163,
+          "dueMs": 2226,
+          "arrivedMs": 2226.1093759536743,
+          "sentMs": 2226.3070919513702,
+          "doneMs": 2969.5045310258865,
+          "queueMs": 0.19771599769592285,
+          "lagMs": 743.5045310258865,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 475,
+            "completion_tokens": 12,
+            "total_tokens": 487,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 482,
+          "completion_tokens": 33,
+          "total_tokens": 515,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "patch": {
+          "q1.sales.signup": "900",
+          "q1.sales.active": "720",
+          "q1.sales.paid": "360"
+        },
+        "ms": 795.8724899291992,
+        "dueMs": 10300,
+        "arrivedMs": 10300.364107966423,
+        "sentMs": 10300.56180202961,
+        "doneMs": 11096.434291958809,
+        "queueMs": 0.1976940631866455,
+        "lagMs": 796.4342919588089,
+        "partial": {
+          "turn": 2,
+          "patch": {},
+          "ms": 619.8109899759293,
+          "dueMs": 7400,
+          "arrivedMs": 7401.08106303215,
+          "sentMs": 7401.268583059311,
+          "doneMs": 8021.07957303524,
+          "queueMs": 0.18752002716064453,
+          "lagMs": 621.0795730352402,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 515,
+            "completion_tokens": 12,
+            "total_tokens": 527,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 524,
+          "completion_tokens": 36,
+          "total_tokens": 560,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "patch": {
+          "q2.self.signup": "900",
+          "q2.self.active": "450"
+        },
+        "ms": 1035.0603170394897,
+        "dueMs": 14200,
+        "arrivedMs": 14201.409222960472,
+        "sentMs": 14201.619047999382,
+        "doneMs": 15236.679365038872,
+        "queueMs": 0.2098250389099121,
+        "lagMs": 1036.6793650388718,
+        "partial": {
+          "turn": 3,
+          "patch": {},
+          "ms": 736.2942140102386,
+          "dueMs": 11938,
+          "arrivedMs": 11938.971923947334,
+          "sentMs": 11939.180812001228,
+          "doneMs": 12675.475026011467,
+          "queueMs": 0.20888805389404297,
+          "lagMs": 737.475026011467,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 538,
+            "completion_tokens": 12,
+            "total_tokens": 550,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 545,
+          "completion_tokens": 25,
+          "total_tokens": 570,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "patch": {
+          "q2.self.paid": "135"
+        },
+        "ms": 810.7606019973755,
+        "dueMs": 16700,
+        "arrivedMs": 16700.670001983643,
+        "sentMs": 16700.90385198593,
+        "doneMs": 17511.664453983307,
+        "queueMs": 0.23385000228881836,
+        "lagMs": 811.6644539833069,
+        "partial": {
+          "turn": 4,
+          "patch": {},
+          "ms": 726.2235009670258,
+          "dueMs": 15250,
+          "arrivedMs": 15249.793398022652,
+          "sentMs": 15250.043877005577,
+          "doneMs": 15976.267377972603,
+          "queueMs": 0.25047898292541504,
+          "lagMs": 726.2673779726028,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 546,
+            "completion_tokens": 12,
+            "total_tokens": 558,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 551,
+          "completion_tokens": 18,
+          "total_tokens": 569,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "patch": {
+          "q2.sales.signup": "100",
+          "q2.sales.active": "90",
+          "q2.sales.paid": "50"
+        },
+        "ms": 847.1513019800186,
+        "dueMs": 21000,
+        "arrivedMs": 21000.615349054337,
+        "sentMs": 21000.811892986298,
+        "doneMs": 21847.963194966316,
+        "queueMs": 0.19654393196105957,
+        "lagMs": 847.9631949663162,
+        "partial": {
+          "turn": 5,
+          "patch": {},
+          "ms": 1050.0795240402222,
+          "dueMs": 18506,
+          "arrivedMs": 18506.059687018394,
+          "sentMs": 18506.279857993126,
+          "doneMs": 19556.359382033348,
+          "queueMs": 0.2201709747314453,
+          "lagMs": 1050.359382033348,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 550,
+            "completion_tokens": 12,
+            "total_tokens": 562,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 559,
+          "completion_tokens": 36,
+          "total_tokens": 595,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "patch": {},
+        "ms": 877.7553679943085,
+        "dueMs": 24900,
+        "arrivedMs": 24900.40207505226,
+        "sentMs": 24900.57943403721,
+        "doneMs": 25778.334802031517,
+        "queueMs": 0.1773589849472046,
+        "lagMs": 878.334802031517,
+        "partial": {
+          "turn": 6,
+          "patch": {},
+          "ms": 770.9796389341354,
+          "dueMs": 22638,
+          "arrivedMs": 22638.807906985283,
+          "sentMs": 22639.013646006584,
+          "doneMs": 23409.99328494072,
+          "queueMs": 0.20573902130126953,
+          "lagMs": 771.9932849407196,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 582,
+            "completion_tokens": 12,
+            "total_tokens": 594,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 590,
+          "completion_tokens": 12,
+          "total_tokens": 602,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "patch": {},
+        "ms": 818.8961910009384,
+        "dueMs": 29900,
+        "arrivedMs": 29900.502900004387,
+        "sentMs": 29900.679669976234,
+        "doneMs": 30719.575860977173,
+        "queueMs": 0.17676997184753418,
+        "lagMs": 819.5758609771729,
+        "partial": {
+          "turn": 7,
+          "patch": {},
+          "ms": 647.1015729904175,
+          "dueMs": 27000,
+          "arrivedMs": 27001.179573059082,
+          "sentMs": 27001.353842020035,
+          "doneMs": 27648.455415010452,
+          "queueMs": 0.1742689609527588,
+          "lagMs": 648.4554150104523,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 582,
+            "completion_tokens": 12,
+            "total_tokens": 594,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 587,
+          "completion_tokens": 12,
+          "total_tokens": 599,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "mode": "standard",
+    "model": "accounts/fireworks/models/kimi-k3p1-pro",
+    "input": "stream",
+    "speed": 1,
+    "turns": [
+      {
+        "turn": 1,
+        "patch": {
+          "FY18.paid": "59000",
+          "FY19.paid": "88000",
+          "FY20.paid": "110000"
+        },
+        "ms": 852.0322740077972,
+        "dueMs": 5700,
+        "arrivedMs": 5700.131193041801,
+        "sentMs": 5700.374649047852,
+        "doneMs": 6552.406923055649,
+        "queueMs": 0.24345600605010986,
+        "lagMs": 852.4069230556488,
+        "partial": {
+          "turn": 1,
+          "patch": {},
+          "ms": 696.129301071167,
+          "dueMs": 2394,
+          "arrivedMs": 2394.127264022827,
+          "sentMs": 2394.3300240039825,
+          "doneMs": 3090.4593250751495,
+          "queueMs": 0.2027599811553955,
+          "lagMs": 696.4593250751495,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 469,
+            "completion_tokens": 12,
+            "total_tokens": 481,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 481,
+          "completion_tokens": 34,
+          "total_tokens": 515,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "patch": {
+          "FY18.large": "298",
+          "FY19.large": "575"
+        },
+        "ms": 582.9646619558334,
+        "dueMs": 11400,
+        "arrivedMs": 11400.51183104515,
+        "sentMs": 11400.710707068443,
+        "doneMs": 11983.675369024277,
+        "queueMs": 0.1988760232925415,
+        "lagMs": 583.6753690242767,
+        "partial": {
+          "turn": 2,
+          "patch": {},
+          "ms": 693.0968589782715,
+          "dueMs": 8094,
+          "arrivedMs": 8095.281356096268,
+          "sentMs": 8095.452082037926,
+          "doneMs": 8788.548941016197,
+          "queueMs": 0.17072594165802002,
+          "lagMs": 694.5489410161972,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 516,
+            "completion_tokens": 12,
+            "total_tokens": 528,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 528,
+          "completion_tokens": 22,
+          "total_tokens": 550,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "patch": {
+          "FY20.large": "893"
+        },
+        "ms": 705.5919100046158,
+        "dueMs": 14200,
+        "arrivedMs": 14199.887956023216,
+        "sentMs": 14200.105401992798,
+        "doneMs": 14905.697311997414,
+        "queueMs": 0.217445969581604,
+        "lagMs": 705.6973119974136,
+        "partial": {
+          "turn": 3,
+          "patch": {},
+          "ms": 499.9880859851837,
+          "dueMs": 12576,
+          "arrivedMs": 12576.390778064728,
+          "sentMs": 12576.577570080757,
+          "doneMs": 13076.56565606594,
+          "queueMs": 0.1867920160293579,
+          "lagMs": 500.56565606594086,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 517,
+            "completion_tokens": 12,
+            "total_tokens": 529,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 522,
+          "completion_tokens": 16,
+          "total_tokens": 538,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "patch": {
+          "FY20.share": "46%",
+          "FY19.share": "40%",
+          "FY18.share": "32%"
+        },
+        "ms": 696.8837329149246,
+        "dueMs": 20600,
+        "arrivedMs": 20600.217200040817,
+        "sentMs": 20600.380654096603,
+        "doneMs": 21297.264387011528,
+        "queueMs": 0.1634540557861328,
+        "lagMs": 697.264387011528,
+        "partial": {
+          "turn": 4,
+          "patch": {},
+          "ms": 824.5051540136337,
+          "dueMs": 16888,
+          "arrivedMs": 16889.024994015694,
+          "sentMs": 16889.23867201805,
+          "doneMs": 17713.743826031685,
+          "queueMs": 0.2136780023574829,
+          "lagMs": 825.7438260316849,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 517,
+            "completion_tokens": 12,
+            "total_tokens": 529,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 534,
+          "completion_tokens": 31,
+          "total_tokens": 565,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "patch": {
+          "FY18.ndr": "152%",
+          "FY19.ndr": "143%",
+          "FY20.ndr": "132%"
+        },
+        "ms": 1122.3868769407272,
+        "dueMs": 25600,
+        "arrivedMs": 25600.747335076332,
+        "sentMs": 25600.93177509308,
+        "doneMs": 26723.318652033806,
+        "queueMs": 0.184440016746521,
+        "lagMs": 1123.3186520338058,
+        "partial": {
+          "turn": 5,
+          "patch": {},
+          "ms": 746.6402579545975,
+          "dueMs": 22700,
+          "arrivedMs": 22700.87287402153,
+          "sentMs": 22701.28555703163,
+          "doneMs": 23447.92581498623,
+          "queueMs": 0.41268301010131836,
+          "lagMs": 747.9258149862289,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 557,
+            "completion_tokens": 12,
+            "total_tokens": 569,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 570,
+          "completion_tokens": 34,
+          "total_tokens": 604,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "patch": {},
+        "ms": 797.685487985611,
+        "dueMs": 29200,
+        "arrivedMs": 29200.502578020096,
+        "sentMs": 29200.685351014137,
+        "doneMs": 29998.37083899975,
+        "queueMs": 0.18277299404144287,
+        "lagMs": 798.3708389997482,
+        "partial": {
+          "turn": 6,
+          "patch": {},
+          "ms": 532.9978380203247,
+          "dueMs": 27112,
+          "arrivedMs": 27112.912036061287,
+          "sentMs": 27113.09595298767,
+          "doneMs": 27646.093791007996,
+          "queueMs": 0.18391692638397217,
+          "lagMs": 534.0937910079956,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 573,
+            "completion_tokens": 12,
+            "total_tokens": 585,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 577,
+          "completion_tokens": 12,
+          "total_tokens": 589,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "mode": "standard",
+    "model": "accounts/fireworks/models/kimi-k3p1-pro",
+    "input": "stream",
+    "speed": 1,
+    "turns": [
+      {
+        "turn": 1,
+        "patch": {
+          "total.rev": "76.4",
+          "total.yoy": "18%",
+          "total.cc": "17%"
+        },
+        "ms": 877.452309012413,
+        "dueMs": 7100,
+        "arrivedMs": 7100.812176942825,
+        "sentMs": 7101.025617003441,
+        "doneMs": 7978.477926015854,
+        "queueMs": 0.21344006061553955,
+        "lagMs": 878.4779260158539,
+        "partial": {
+          "turn": 1,
+          "patch": {},
+          "ms": 603.2514489889145,
+          "dueMs": 2982,
+          "arrivedMs": 2983.037626028061,
+          "sentMs": 2983.2679920196533,
+          "doneMs": 3586.519441008568,
+          "queueMs": 0.23036599159240723,
+          "lagMs": 604.5194410085678,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 534,
+            "completion_tokens": 12,
+            "total_tokens": 546,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 547,
+          "completion_tokens": 30,
+          "total_tokens": 577,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "patch": {
+          "cloud.rev": "46.7",
+          "cloud.gm": "68%"
+        },
+        "ms": 1010.7909749746323,
+        "dueMs": 12400,
+        "arrivedMs": 12401.200861930847,
+        "sentMs": 12401.410527944565,
+        "doneMs": 13412.201502919197,
+        "queueMs": 0.20966601371765137,
+        "lagMs": 1012.2015029191971,
+        "partial": {
+          "turn": 2,
+          "patch": {},
+          "ms": 811.8326749801636,
+          "dueMs": 9326,
+          "arrivedMs": 9327.666849017143,
+          "sentMs": 9327.908239006996,
+          "doneMs": 10139.74091398716,
+          "queueMs": 0.24138998985290527,
+          "lagMs": 813.7409139871597,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 577,
+            "completion_tokens": 12,
+            "total_tokens": 589,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 590,
+          "completion_tokens": 24,
+          "total_tokens": 614,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "patch": {
+          "pbp.rev": "33.1",
+          "pbp.yoy": "16%"
+        },
+        "ms": 810.2919028997421,
+        "dueMs": 16700,
+        "arrivedMs": 16700.65549993515,
+        "sentMs": 16700.8503780365,
+        "doneMs": 17511.14228093624,
+        "queueMs": 0.19487810134887695,
+        "lagMs": 811.1422809362411,
+        "partial": {
+          "turn": 3,
+          "patch": {},
+          "ms": 847.7444740533829,
+          "dueMs": 14206,
+          "arrivedMs": 14206.45012497902,
+          "sentMs": 14206.630630970001,
+          "doneMs": 15054.375105023384,
+          "queueMs": 0.18050599098205566,
+          "lagMs": 848.3751050233841,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 580,
+            "completion_tokens": 12,
+            "total_tokens": 592,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 592,
+          "completion_tokens": 26,
+          "total_tokens": 618,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "patch": {
+          "ic.rev": "29.9",
+          "ic.yoy": "26%",
+          "azure.yoy": "39%"
+        },
+        "ms": 838.2300069332123,
+        "dueMs": 21700,
+        "arrivedMs": 21701.134608983994,
+        "sentMs": 21701.517804026604,
+        "doneMs": 22539.747810959816,
+        "queueMs": 0.38319504261016846,
+        "lagMs": 839.747810959816,
+        "partial": {
+          "turn": 4,
+          "patch": {},
+          "ms": 856.1402720212936,
+          "dueMs": 18800,
+          "arrivedMs": 18800.837607979774,
+          "sentMs": 18801.028705000877,
+          "doneMs": 19657.16897702217,
+          "queueMs": 0.19109702110290527,
+          "lagMs": 857.168977022171,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 591,
+            "completion_tokens": 12,
+            "total_tokens": 603,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 607,
+          "completion_tokens": 31,
+          "total_tokens": 638,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "patch": {
+          "mpc.rev": "13.5",
+          "mpc.yoy": "9%"
+        },
+        "ms": 891.5477230548859,
+        "dueMs": 24500,
+        "arrivedMs": 24500.154909968376,
+        "sentMs": 24500.520165920258,
+        "doneMs": 25392.067888975143,
+        "queueMs": 0.3652559518814087,
+        "lagMs": 892.0678889751434,
+        "partial": {
+          "turn": 5,
+          "patch": {},
+          "ms": 672.2942880392075,
+          "dueMs": 22876,
+          "arrivedMs": 22876.946175932884,
+          "sentMs": 22877.12843799591,
+          "doneMs": 23549.422726035118,
+          "queueMs": 0.18226206302642822,
+          "lagMs": 673.4227260351181,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 612,
+            "completion_tokens": 12,
+            "total_tokens": 624,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 622,
+          "completion_tokens": 24,
+          "total_tokens": 646,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "patch": {
+          "pbp.low": "32.2",
+          "pbp.high": "32.5"
+        },
+        "ms": 722.9358390569687,
+        "dueMs": 30200,
+        "arrivedMs": 30200.822620987892,
+        "sentMs": 30201.026278972626,
+        "doneMs": 30923.962118029594,
+        "queueMs": 0.20365798473358154,
+        "lagMs": 723.9621180295944,
+        "partial": {
+          "turn": 6,
+          "patch": {},
+          "ms": 857.0135020017624,
+          "dueMs": 26894,
+          "arrivedMs": 26893.99535393715,
+          "sentMs": 26894.177048921585,
+          "doneMs": 27751.190550923347,
+          "queueMs": 0.18169498443603516,
+          "lagMs": 857.1905509233475,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 627,
+            "completion_tokens": 12,
+            "total_tokens": 639,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 640,
+          "completion_tokens": 26,
+          "total_tokens": 666,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "patch": {
+          "ic.low": "30.1",
+          "ic.high": "30.4"
+        },
+        "ms": 817.2794080972672,
+        "dueMs": 34100,
+        "arrivedMs": 34100.844780921936,
+        "sentMs": 34101.044727921486,
+        "doneMs": 34918.32413601875,
+        "queueMs": 0.19994699954986572,
+        "lagMs": 818.324136018753,
+        "partial": {
+          "turn": 7,
+          "patch": {},
+          "ms": 826.3907450437546,
+          "dueMs": 31838,
+          "arrivedMs": 31839.780562996864,
+          "sentMs": 31839.975423932076,
+          "doneMs": 32666.36616897583,
+          "queueMs": 0.19486093521118164,
+          "lagMs": 828.3661689758301,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 649,
+            "completion_tokens": 12,
+            "total_tokens": 661,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 660,
+          "completion_tokens": 24,
+          "total_tokens": 684,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 8,
+        "patch": {
+          "mpc.low": "12.4",
+          "mpc.high": "12.9"
+        },
+        "ms": 779.6736999750137,
+        "dueMs": 37700,
+        "arrivedMs": 37701.6193549633,
+        "sentMs": 37701.814931988716,
+        "doneMs": 38481.48863196373,
+        "queueMs": 0.19557702541351318,
+        "lagMs": 781.4886319637299,
+        "partial": {
+          "turn": 8,
+          "patch": {},
+          "ms": 636.1102130413055,
+          "dueMs": 35612,
+          "arrivedMs": 35613.262962937355,
+          "sentMs": 35613.46607398987,
+          "doneMs": 36249.576287031174,
+          "queueMs": 0.20311105251312256,
+          "lagMs": 637.5762870311737,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 654,
+            "completion_tokens": 12,
+            "total_tokens": 666,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 664,
+          "completion_tokens": 24,
+          "total_tokens": 688,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 9,
+        "patch": {},
+        "ms": 581.5916249752045,
+        "dueMs": 41300,
+        "arrivedMs": 41301.30771899223,
+        "sentMs": 41301.49550998211,
+        "doneMs": 41883.08713495731,
+        "queueMs": 0.18779098987579346,
+        "lagMs": 583.0871349573135,
+        "partial": {
+          "turn": 9,
+          "patch": {},
+          "ms": 757.0368700027466,
+          "dueMs": 39212,
+          "arrivedMs": 39212.18793296814,
+          "sentMs": 39212.40522992611,
+          "doneMs": 39969.442099928856,
+          "queueMs": 0.21729695796966553,
+          "lagMs": 757.4420999288559,
+          "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+          "usage": {
+            "prompt_tokens": 668,
+            "completion_tokens": 12,
+            "total_tokens": 680,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/kimi-k3p1-pro",
+        "usage": {
+          "prompt_tokens": 671,
+          "completion_tokens": 12,
+          "total_tokens": 683,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      }
+    ]
+  }
+]

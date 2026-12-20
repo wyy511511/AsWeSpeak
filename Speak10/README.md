@@ -25,6 +25,14 @@ node --env-file=.env run.mjs --mode=ultra --case=02 --speed=1 --live
 
 The endpoint IDs for DeepSeek V4.1 Flash 1017 are in [run.mjs](run.mjs). Use the same speed and cases for both modes. Alternate run order across trials to reduce warm-up effects. Save the endpoint IDs with your results.
 
+To test another Fireworks model, pass `--model` and a file-name `--label`. For example:
+
+```sh
+node run.mjs --mode=ultra --model=accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast --label=deepseek-1214 --reasoning-effort=none --speed=1 --live
+```
+
+`--max-tokens` defaults to 512. GLM 5.3 Flash is thinking-only on Fireworks; use `--reasoning-effort=low --max-tokens=2048` rather than disabling reasoning. The [2026-12-20 model matrix](results/2026-12-20-model-matrix/README.md) archives six complete runs, including raw predictions, detailed scores, token usage, and estimated costs.
+
 The runner prints a scoring command after each live run. Substitute the actual file name. Include the two-digit case ID for a single case, or omit it for a full run.
 
 ```sh

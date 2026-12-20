@@ -1,0 +1,292 @@
+{
+  "benchmark": "Speak10",
+  "date": "2026-12-20",
+  "provider": "Fireworks AI",
+  "api": "https://api.fireworks.ai/inference/v1/chat/completions",
+  "stream": false,
+  "node": "v18.16.0",
+  "notes": [
+    "Each row is one complete 146-request run over all 10 cases at 1x replay speed.",
+    "GLM 5.3 Flash is thinking-only and used reasoning_effort=low with max_tokens=2048; other runs used reasoning_effort=none and max_tokens=512.",
+    "Costs are estimates from returned token usage and public per-million-token rates, not invoice totals. Kimi responses reported zero cached tokens, so all Kimi input is charged at the uncached rate here.",
+    "Single-run measurements have no confidence intervals; rerun before treating small differences as stable."
+  ],
+  "runs": [
+    {
+      "runOrder": 1,
+      "name": "deepseek-1214-standard",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "mode": "standard",
+      "endpoint": "accounts/fireworks/models/deepseek-v4p1-flash-1214",
+      "cases": 10,
+      "requests": 146,
+      "replaySpeed": 1,
+      "temperature": 0,
+      "maxTokens": 512,
+      "reasoningEffort": "none",
+      "usage": {
+        "input": 77443,
+        "cached": 55738,
+        "uncached": 21705,
+        "output": 1946
+      },
+      "estimatedUsd": 0.004591,
+      "pricingPerMillion": {
+        "input": 0.15,
+        "cached": 0.003,
+        "output": 0.6
+      },
+      "overall": {
+        "edits": "57/73",
+        "states": "44/73",
+        "patchF1": 0.8775,
+        "stateF1": 0.8624,
+        "holds": "11/11",
+        "revisions": "1/8",
+        "errors": 0,
+        "onTime": "38/61",
+        "p50ms": 533.16,
+        "p95ms": 833.5,
+        "partialHolds": "73/73",
+        "p95QueueMs": 0.31,
+        "p50LagMs": 534.21,
+        "p95LagMs": 833.6
+      },
+      "files": {
+        "predictions": "deepseek-1214-standard.pred.json",
+        "scores": "deepseek-1214-standard.score.json"
+      },
+      "predictionSha256": "9ad7e9c461f2426fa25c008b815eba479898c5ba1fcaa11119dbd9911aac661c"
+    },
+    {
+      "runOrder": 2,
+      "name": "deepseek-1214-ultra",
+      "model": "DeepSeek V4.1 Flash 1214",
+      "mode": "ultra",
+      "endpoint": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast",
+      "cases": 10,
+      "requests": 146,
+      "replaySpeed": 1,
+      "temperature": 0,
+      "maxTokens": 512,
+      "reasoningEffort": "none",
+      "usage": {
+        "input": 77619,
+        "cached": 40370,
+        "uncached": 37249,
+        "output": 2451
+      },
+      "estimatedUsd": 0.017948,
+      "pricingPerMillion": {
+        "input": 0.375,
+        "cached": 0.0075,
+        "output": 1.5
+      },
+      "overall": {
+        "edits": "55/73",
+        "states": "44/73",
+        "patchF1": 0.8358,
+        "stateF1": 0.819,
+        "holds": "11/11",
+        "revisions": "1/8",
+        "errors": 1,
+        "onTime": "38/61",
+        "p50ms": 215.24,
+        "p95ms": 461.69,
+        "partialHolds": "73/73",
+        "p95QueueMs": 0.71,
+        "p50LagMs": 216,
+        "p95LagMs": 462.14
+      },
+      "files": {
+        "predictions": "deepseek-1214-ultra.pred.json",
+        "scores": "deepseek-1214-ultra.score.json"
+      },
+      "predictionSha256": "fbcfc197b1242fd97572c68e8b9ef5a5803d06765924ee42b12caceccc5cd298"
+    },
+    {
+      "runOrder": 3,
+      "name": "kimi-k3p1-pro-standard",
+      "model": "Kimi K3.1 Pro",
+      "mode": "standard",
+      "endpoint": "accounts/fireworks/models/kimi-k3p1-pro",
+      "cases": 10,
+      "requests": 146,
+      "replaySpeed": 1,
+      "temperature": 0,
+      "maxTokens": 512,
+      "reasoningEffort": "none",
+      "usage": {
+        "input": 80869,
+        "cached": 0,
+        "uncached": 80869,
+        "output": 2676
+      },
+      "estimatedUsd": 0.094249,
+      "pricingPerMillion": {
+        "input": 1,
+        "cached": 0.1,
+        "output": 5
+      },
+      "overall": {
+        "edits": "65/73",
+        "states": "61/73",
+        "patchF1": 0.9598,
+        "stateF1": 0.9731,
+        "holds": "11/11",
+        "revisions": "6/8",
+        "errors": 0,
+        "onTime": "48/61",
+        "p50ms": 835.22,
+        "p95ms": 1122.39,
+        "partialHolds": "73/73",
+        "p95QueueMs": 0.41,
+        "p50LagMs": 838.23,
+        "p95LagMs": 1123.32
+      },
+      "files": {
+        "predictions": "kimi-k3p1-pro-standard.pred.json",
+        "scores": "kimi-k3p1-pro-standard.score.json"
+      },
+      "predictionSha256": "b99ace3be0cb36c6d6a3450b57ca512f5a8d01955e4ddb3b23ec149439a06269"
+    },
+    {
+      "runOrder": 4,
+      "name": "kimi-k3p1-pro-ultra",
+      "model": "Kimi K3.1 Pro",
+      "mode": "ultra",
+      "endpoint": "accounts/fireworks/routers/kimi-k3p1-pro-ultrafast",
+      "cases": 10,
+      "requests": 146,
+      "replaySpeed": 1,
+      "temperature": 0,
+      "maxTokens": 512,
+      "reasoningEffort": "none",
+      "usage": {
+        "input": 80857,
+        "cached": 0,
+        "uncached": 80857,
+        "output": 2664
+      },
+      "estimatedUsd": 0.470885,
+      "pricingPerMillion": {
+        "input": 5,
+        "cached": 0.5,
+        "output": 25
+      },
+      "overall": {
+        "edits": "69/73",
+        "states": "67/73",
+        "patchF1": 0.979,
+        "stateF1": 0.9904,
+        "holds": "11/11",
+        "revisions": "7/8",
+        "errors": 0,
+        "onTime": "53/61",
+        "p50ms": 773.32,
+        "p95ms": 1256.57,
+        "partialHolds": "73/73",
+        "p95QueueMs": 3559.25,
+        "p50LagMs": 777.62,
+        "p95LagMs": 4583.21
+      },
+      "files": {
+        "predictions": "kimi-k3p1-pro-ultra.pred.json",
+        "scores": "kimi-k3p1-pro-ultra.score.json"
+      },
+      "predictionSha256": "974d2b26d06e9a025e5defdb1642b0cb263fc7be1c0da53464b0b67d35045007"
+    },
+    {
+      "runOrder": 5,
+      "name": "glm-5p3-flash-standard",
+      "model": "GLM 5.3 Flash",
+      "mode": "standard",
+      "endpoint": "accounts/fireworks/models/glm-5p3-flash",
+      "cases": 10,
+      "requests": 146,
+      "replaySpeed": 1,
+      "temperature": 0,
+      "maxTokens": 2048,
+      "reasoningEffort": "low",
+      "usage": {
+        "input": 77740,
+        "cached": 37504,
+        "uncached": 40236,
+        "output": 3052
+      },
+      "estimatedUsd": 0.008687,
+      "pricingPerMillion": {
+        "input": 0.15,
+        "cached": 0.03,
+        "output": 0.5
+      },
+      "overall": {
+        "edits": "61/73",
+        "states": "47/73",
+        "patchF1": 0.9138,
+        "stateF1": 0.907,
+        "holds": "11/11",
+        "revisions": "0/8",
+        "errors": 1,
+        "onTime": "38/61",
+        "p50ms": 665.22,
+        "p95ms": 1307.43,
+        "partialHolds": "73/73",
+        "p95QueueMs": 0.65,
+        "p50LagMs": 666.08,
+        "p95LagMs": 1308.18
+      },
+      "files": {
+        "predictions": "glm-5p3-flash-standard.pred.json",
+        "scores": "glm-5p3-flash-standard.score.json"
+      },
+      "predictionSha256": "c69b1c4951b5b2de6842d91860cf48927cbc5bb689c97babd61da2f45a6d254d"
+    },
+    {
+      "runOrder": 6,
+      "name": "minimax-m3p1-flash-standard",
+      "model": "MiniMax M3.1 Flash",
+      "mode": "standard",
+      "endpoint": "accounts/fireworks/models/minimax-m3p1-flash",
+      "cases": 10,
+      "requests": 146,
+      "replaySpeed": 1,
+      "temperature": 0,
+      "maxTokens": 512,
+      "reasoningEffort": "none",
+      "usage": {
+        "input": 99830,
+        "cached": 71680,
+        "uncached": 28150,
+        "output": 1832
+      },
+      "estimatedUsd": 0.006397,
+      "pricingPerMillion": {
+        "input": 0.15,
+        "cached": 0.015,
+        "output": 0.6
+      },
+      "overall": {
+        "edits": "54/73",
+        "states": "42/73",
+        "patchF1": 0.8261,
+        "stateF1": 0.8245,
+        "holds": "11/11",
+        "revisions": "0/8",
+        "errors": 0,
+        "onTime": "36/61",
+        "p50ms": 502.53,
+        "p95ms": 2390.18,
+        "partialHolds": "73/73",
+        "p95QueueMs": 784.24,
+        "p50LagMs": 516.32,
+        "p95LagMs": 3307.8
+      },
+      "files": {
+        "predictions": "minimax-m3p1-flash-standard.pred.json",
+        "scores": "minimax-m3p1-flash-standard.score.json"
+      },
+      "predictionSha256": "0eb8ef16f86bcdbcea48f623e34dbede975721e05df8e3b15b2d659c7de74269"
+    }
+  ]
+}

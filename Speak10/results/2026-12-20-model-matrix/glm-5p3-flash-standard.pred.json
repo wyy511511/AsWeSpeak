@@ -1,0 +1,3946 @@
+[
+  {
+    "id": "01",
+    "mode": "standard",
+    "model": "accounts/fireworks/models/glm-5p3-flash",
+    "input": "stream",
+    "speed": 1,
+    "turns": [
+      {
+        "turn": 1,
+        "patch": {
+          "A>router": "request",
+          "B>router": "request",
+          "C>router": "request"
+        },
+        "ms": 1166.70239007473,
+        "dueMs": 4300,
+        "arrivedMs": 4301.29851603508,
+        "sentMs": 4301.932997941971,
+        "doneMs": 5468.635388016701,
+        "queueMs": 0.6344819068908691,
+        "lagMs": 1168.6353880167007,
+        "partial": {
+          "turn": 1,
+          "patch": {},
+          "ms": 919.1354409456253,
+          "dueMs": 1806,
+          "arrivedMs": 1808.5162880420685,
+          "sentMs": 1809.4936850070953,
+          "doneMs": 2728.6291259527206,
+          "queueMs": 0.9773969650268555,
+          "lagMs": 922.6291259527206,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 461,
+            "completion_tokens": 7,
+            "total_tokens": 468,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 464,
+          "completion_tokens": 69,
+          "total_tokens": 533,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 46,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "patch": {
+          "router>service": "route"
+        },
+        "ms": 653.5649119615555,
+        "dueMs": 8600,
+        "arrivedMs": 8600.580670952797,
+        "sentMs": 8600.920714974403,
+        "doneMs": 9254.485626935959,
+        "queueMs": 0.3400440216064453,
+        "lagMs": 654.4856269359589,
+        "partial": {
+          "turn": 2,
+          "patch": {},
+          "ms": 1566.7234189510345,
+          "dueMs": 6106,
+          "arrivedMs": 6107.640642046928,
+          "sentMs": 6108.282770991325,
+          "doneMs": 7675.00618994236,
+          "queueMs": 0.6421289443969727,
+          "lagMs": 1569.00618994236,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 489,
+            "completion_tokens": 7,
+            "total_tokens": 496,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 493,
+          "completion_tokens": 11,
+          "total_tokens": 504,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "patch": {
+          "A>X": "create",
+          "B>X": "join",
+          "C>X": "join",
+          "X>A": "deliver"
+        },
+        "ms": 2392.221337080002,
+        "dueMs": 14300,
+        "arrivedMs": 14300.74382698536,
+        "sentMs": 14301.187374949455,
+        "doneMs": 16693.408712029457,
+        "queueMs": 0.44354796409606934,
+        "lagMs": 2393.408712029457,
+        "partial": {
+          "turn": 3,
+          "patch": {},
+          "ms": 526.2942700386047,
+          "dueMs": 10994,
+          "arrivedMs": 10995.35455596447,
+          "sentMs": 10995.799775958061,
+          "doneMs": 11522.094045996666,
+          "queueMs": 0.4452199935913086,
+          "lagMs": 528.094045996666,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 496,
+            "completion_tokens": 7,
+            "total_tokens": 503,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 503,
+          "completion_tokens": 188,
+          "total_tokens": 691,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 163,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "patch": {
+          "C>X": null,
+          "C>Y": "create",
+          "Y>C": "deliver"
+        },
+        "ms": 983.2677689790726,
+        "dueMs": 20300,
+        "arrivedMs": 20300.722959041595,
+        "sentMs": 20301.495782017708,
+        "doneMs": 21284.76355099678,
+        "queueMs": 0.7728229761123657,
+        "lagMs": 984.7635509967804,
+        "partial": {
+          "turn": 4,
+          "patch": {},
+          "ms": 576.1149579286575,
+          "dueMs": 16820,
+          "arrivedMs": 16821.398216962814,
+          "sentMs": 16821.863376021385,
+          "doneMs": 17397.978333950043,
+          "queueMs": 0.4651590585708618,
+          "lagMs": 577.9783339500427,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 522,
+            "completion_tokens": 7,
+            "total_tokens": 529,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 530,
+          "completion_tokens": 70,
+          "total_tokens": 600,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 49,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "patch": {
+          "X>db": "read",
+          "Y>db": "read"
+        },
+        "ms": 640.0818289518356,
+        "dueMs": 23900,
+        "arrivedMs": 23900.97605597973,
+        "sentMs": 23901.273239016533,
+        "doneMs": 24541.35506796837,
+        "queueMs": 0.2971830368041992,
+        "lagMs": 641.3550679683685,
+        "partial": {
+          "turn": 5,
+          "patch": {},
+          "ms": 712.9789530038834,
+          "dueMs": 21812,
+          "arrivedMs": 21813.601562976837,
+          "sentMs": 21813.902521014214,
+          "doneMs": 22526.881474018097,
+          "queueMs": 0.3009580373764038,
+          "lagMs": 714.8814740180969,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 526,
+            "completion_tokens": 7,
+            "total_tokens": 533,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 529,
+          "completion_tokens": 32,
+          "total_tokens": 561,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 15,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "patch": {
+          "X>B": "deliver"
+        },
+        "ms": 857.741672039032,
+        "dueMs": 28500,
+        "arrivedMs": 28500.486811041832,
+        "sentMs": 28500.7510099411,
+        "doneMs": 29358.492681980133,
+        "queueMs": 0.264198899269104,
+        "lagMs": 858.492681980133,
+        "partial": {
+          "turn": 6,
+          "patch": {},
+          "ms": 789.1866439580917,
+          "dueMs": 25832,
+          "arrivedMs": 25833.407951951027,
+          "sentMs": 25833.6076990366,
+          "doneMs": 26622.79434299469,
+          "queueMs": 0.19974708557128906,
+          "lagMs": 790.7943429946899,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 530,
+            "completion_tokens": 7,
+            "total_tokens": 537,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 536,
+          "completion_tokens": 51,
+          "total_tokens": 587,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 41,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "patch": {},
+        "ms": 1105.2851250171661,
+        "dueMs": 33100,
+        "arrivedMs": 33101.12475800514,
+        "sentMs": 33103.299343943596,
+        "doneMs": 34208.58446896076,
+        "queueMs": 2.1745859384536743,
+        "lagMs": 1108.584468960762,
+        "partial": {
+          "turn": 7,
+          "patch": {},
+          "ms": 828.0209809541702,
+          "dueMs": 30432,
+          "arrivedMs": 30432.80692100525,
+          "sentMs": 30433.029515028,
+          "doneMs": 31261.05049598217,
+          "queueMs": 0.2225940227508545,
+          "lagMs": 829.0504959821701,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 539,
+            "completion_tokens": 7,
+            "total_tokens": 546,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 546,
+          "completion_tokens": 16,
+          "total_tokens": 562,
+          "prompt_tokens_details": {
+            "cached_tokens": 384
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 9,
+            "rejected_prediction_tokens": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "mode": "standard",
+    "model": "accounts/fireworks/models/glm-5p3-flash",
+    "input": "stream",
+    "speed": 1,
+    "turns": [
+      {
+        "turn": 1,
+        "patch": {
+          "mic>stt": "audio",
+          "stt>draft": "transcript",
+          "stt>turn": "transcript"
+        },
+        "ms": 796.890498995781,
+        "dueMs": 6000,
+        "arrivedMs": 6000.517473936081,
+        "sentMs": 6000.741469979286,
+        "doneMs": 6797.631968975067,
+        "queueMs": 0.22399604320526123,
+        "lagMs": 797.6319689750671,
+        "partial": {
+          "turn": 1,
+          "patch": {},
+          "ms": 388.46761405467987,
+          "dueMs": 2520,
+          "arrivedMs": 2520.1001650094986,
+          "sentMs": 2520.3595299720764,
+          "doneMs": 2908.8271440267563,
+          "queueMs": 0.2593649625778198,
+          "lagMs": 388.8271440267563,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 472,
+            "completion_tokens": 7,
+            "total_tokens": 479,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 478,
+          "completion_tokens": 46,
+          "total_tokens": 524,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 18,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "patch": {
+          "draft>check": "candidate",
+          "turn>check": "confirm"
+        },
+        "ms": 2238.1739770174026,
+        "dueMs": 12000,
+        "arrivedMs": 12001.185135006905,
+        "sentMs": 12002.012382984161,
+        "doneMs": 14240.186360001564,
+        "queueMs": 0.8272479772567749,
+        "lagMs": 2240.186360001564,
+        "partial": {
+          "turn": 2,
+          "patch": {},
+          "ms": 347.30926299095154,
+          "dueMs": 8520,
+          "arrivedMs": 8521.217216968536,
+          "sentMs": 8521.430552005768,
+          "doneMs": 8868.73981499672,
+          "queueMs": 0.2133350372314453,
+          "lagMs": 348.73981499671936,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 513,
+            "completion_tokens": 7,
+            "total_tokens": 520,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 518,
+          "completion_tokens": 263,
+          "total_tokens": 781,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 246,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "patch": {
+          "check>synth": "valid",
+          "synth>speaker": "speak"
+        },
+        "ms": 460.6864060163498,
+        "dueMs": 17000,
+        "arrivedMs": 17000.603014945984,
+        "sentMs": 17000.839597940445,
+        "doneMs": 17461.526003956795,
+        "queueMs": 0.23658299446105957,
+        "lagMs": 461.52600395679474,
+        "partial": {
+          "turn": 3,
+          "patch": {},
+          "ms": 580.1473590135574,
+          "dueMs": 14100,
+          "arrivedMs": 14101.5496519804,
+          "sentMs": 14241.523343920708,
+          "doneMs": 14821.670702934265,
+          "queueMs": 139.97369194030762,
+          "lagMs": 721.6707029342651,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 521,
+            "completion_tokens": 7,
+            "total_tokens": 528,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 527,
+          "completion_tokens": 20,
+          "total_tokens": 547,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "patch": {
+          "check>discard": "discard",
+          "discard>retry": "rebuild",
+          "retry>draft": "rebuild"
+        },
+        "ms": 780.5289429426193,
+        "dueMs": 22300,
+        "arrivedMs": 22300.463201999664,
+        "sentMs": 22300.88836300373,
+        "doneMs": 23081.41730594635,
+        "queueMs": 0.4251610040664673,
+        "lagMs": 781.4173059463501,
+        "partial": {
+          "turn": 4,
+          "patch": {},
+          "ms": 375.5122720003128,
+          "dueMs": 19226,
+          "arrivedMs": 19225.986312031746,
+          "sentMs": 19227.279513001442,
+          "doneMs": 19602.791785001755,
+          "queueMs": 1.293200969696045,
+          "lagMs": 376.79178500175476,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 535,
+            "completion_tokens": 7,
+            "total_tokens": 542,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 541,
+          "completion_tokens": 41,
+          "total_tokens": 582,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 16,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "patch": {
+          "retry>synth": "valid"
+        },
+        "ms": 514.8830000162125,
+        "dueMs": 25500,
+        "arrivedMs": 25501.07734298706,
+        "sentMs": 25501.29388797283,
+        "doneMs": 26016.176887989044,
+        "queueMs": 0.2165449857711792,
+        "lagMs": 516.1768879890442,
+        "partial": {
+          "turn": 5,
+          "patch": {},
+          "ms": 529.3293069601059,
+          "dueMs": 23644,
+          "arrivedMs": 23643.832520008087,
+          "sentMs": 23644.198601961136,
+          "doneMs": 24173.52790892124,
+          "queueMs": 0.36608195304870605,
+          "lagMs": 529.5279089212418,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 551,
+            "completion_tokens": 7,
+            "total_tokens": 558,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 554,
+          "completion_tokens": 37,
+          "total_tokens": 591,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 25,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "patch": {
+          "check>synth": null,
+          "draft>synth": "early",
+          "synth>speaker": null,
+          "synth>buffer": "hold"
+        },
+        "ms": 770.5946569442749,
+        "dueMs": 33000,
+        "arrivedMs": 33000.616773962975,
+        "sentMs": 33000.802309036255,
+        "doneMs": 33771.39696598053,
+        "queueMs": 0.18553507328033447,
+        "lagMs": 771.3969659805298,
+        "partial": {
+          "turn": 6,
+          "patch": {},
+          "ms": 1255.4829030036926,
+          "dueMs": 28650,
+          "arrivedMs": 28650.62214899063,
+          "sentMs": 28650.925791978836,
+          "doneMs": 29906.40869498253,
+          "queueMs": 0.30364298820495605,
+          "lagMs": 1256.4086949825287,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 563,
+            "completion_tokens": 7,
+            "total_tokens": 570,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 570,
+          "completion_tokens": 58,
+          "total_tokens": 628,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 25,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "patch": {
+          "check>buffer": "gate",
+          "buffer>speaker": "release"
+        },
+        "ms": 636.7523750066757,
+        "dueMs": 40800,
+        "arrivedMs": 40800.96591794491,
+        "sentMs": 40801.22313392162,
+        "doneMs": 41437.9755089283,
+        "queueMs": 0.2572159767150879,
+        "lagMs": 637.975508928299,
+        "partial": {
+          "turn": 7,
+          "patch": {},
+          "ms": 484.69142401218414,
+          "dueMs": 36276,
+          "arrivedMs": 36283.80098593235,
+          "sentMs": 36284.20193195343,
+          "doneMs": 36768.893355965614,
+          "queueMs": 0.4009460210800171,
+          "lagMs": 492.8933559656143,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 575,
+            "completion_tokens": 7,
+            "total_tokens": 582,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 585,
+          "completion_tokens": 35,
+          "total_tokens": 620,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 18,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 8,
+        "patch": {},
+        "ms": 389.84481501579285,
+        "dueMs": 43300,
+        "arrivedMs": 43300.209128022194,
+        "sentMs": 43300.48149096966,
+        "doneMs": 43690.32630598545,
+        "queueMs": 0.27236294746398926,
+        "lagMs": 390.32630598545074,
+        "partial": {
+          "turn": 8,
+          "patch": {},
+          "ms": 1058.1014829874039,
+          "dueMs": 41850,
+          "arrivedMs": 41850.40276002884,
+          "sentMs": 41850.69387793541,
+          "doneMs": 42908.79536092281,
+          "queueMs": 0.29111790657043457,
+          "lagMs": 1058.7953609228134,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 575,
+            "completion_tokens": 7,
+            "total_tokens": 582,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 579,
+          "completion_tokens": 7,
+          "total_tokens": 586,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "mode": "standard",
+    "model": "accounts/fireworks/models/glm-5p3-flash",
+    "input": "stream",
+    "speed": 1,
+    "turns": [
+      {
+        "turn": 1,
+        "patch": {
+          "checkout>hook": "completed",
+          "checkout>page": "redirect"
+        },
+        "ms": 485.31338906288147,
+        "dueMs": 5700,
+        "arrivedMs": 5701.022286057472,
+        "sentMs": 5701.310075998306,
+        "doneMs": 6186.623465061188,
+        "queueMs": 0.2877899408340454,
+        "lagMs": 486.62346506118774,
+        "partial": {
+          "turn": 1,
+          "patch": {},
+          "ms": 870.98679292202,
+          "dueMs": 2394,
+          "arrivedMs": 2395.51716196537,
+          "sentMs": 2395.7323590517044,
+          "doneMs": 3266.7191519737244,
+          "queueMs": 0.21519708633422852,
+          "lagMs": 872.7191519737244,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 478,
+            "completion_tokens": 7,
+            "total_tokens": 485,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 485,
+          "completion_tokens": 27,
+          "total_tokens": 512,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 10,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "patch": {
+          "hook>fulfill": "invoke",
+          "page>fulfill": "invoke"
+        },
+        "ms": 634.394080042839,
+        "dueMs": 9600,
+        "arrivedMs": 9601.150202035904,
+        "sentMs": 9601.33278799057,
+        "doneMs": 10235.72686803341,
+        "queueMs": 0.1825859546661377,
+        "lagMs": 635.7268680334091,
+        "partial": {
+          "turn": 2,
+          "patch": {},
+          "ms": 457.10185194015503,
+          "dueMs": 7338,
+          "arrivedMs": 7339.398203015327,
+          "sentMs": 7339.630500078201,
+          "doneMs": 7796.732352018356,
+          "queueMs": 0.23229706287384033,
+          "lagMs": 458.7323520183563,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 504,
+            "completion_tokens": 7,
+            "total_tokens": 511,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 507,
+          "completion_tokens": 26,
+          "total_tokens": 533,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 7,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "patch": {
+          "fulfill>lookup": "fetch",
+          "lookup>paid": "check"
+        },
+        "ms": 958.4090850353241,
+        "dueMs": 15300,
+        "arrivedMs": 15301.202378034592,
+        "sentMs": 15301.463595032692,
+        "doneMs": 16259.872680068016,
+        "queueMs": 0.26121699810028076,
+        "lagMs": 959.872680068016,
+        "partial": {
+          "turn": 3,
+          "patch": {},
+          "ms": 989.0349050760269,
+          "dueMs": 11994,
+          "arrivedMs": 11995.026304006577,
+          "sentMs": 11995.20401597023,
+          "doneMs": 12984.238921046257,
+          "queueMs": 0.17771196365356445,
+          "lagMs": 990.238921046257,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 516,
+            "completion_tokens": 7,
+            "total_tokens": 523,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 522,
+          "completion_tokens": 18,
+          "total_tokens": 540,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "patch": {
+          "paid>wait": "unpaid",
+          "wait>hook": "delayed"
+        },
+        "ms": 732.1234520673752,
+        "dueMs": 19200,
+        "arrivedMs": 19200.798752069473,
+        "sentMs": 19201.035359978676,
+        "doneMs": 19933.15881204605,
+        "queueMs": 0.23660790920257568,
+        "lagMs": 733.158812046051,
+        "partial": {
+          "turn": 4,
+          "patch": {},
+          "ms": 1371.2961210012436,
+          "dueMs": 16938,
+          "arrivedMs": 16939.58979201317,
+          "sentMs": 16939.8586499691,
+          "doneMs": 18311.154770970345,
+          "queueMs": 0.2688579559326172,
+          "lagMs": 1373.1547709703445,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 534,
+            "completion_tokens": 7,
+            "total_tokens": 541,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 538,
+          "completion_tokens": 41,
+          "total_tokens": 579,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 22,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "patch": {
+          "lookup>unique": "eligible",
+          "unique>skip": "duplicate"
+        },
+        "ms": 1226.4383620023727,
+        "dueMs": 23100,
+        "arrivedMs": 23100.64174902439,
+        "sentMs": 23100.90216600895,
+        "doneMs": 24327.340528011322,
+        "queueMs": 0.26041698455810547,
+        "lagMs": 1227.340528011322,
+        "partial": {
+          "turn": 5,
+          "patch": {},
+          "ms": 476.5285179615021,
+          "dueMs": 20838,
+          "arrivedMs": 20838.97504901886,
+          "sentMs": 20839.17559301853,
+          "doneMs": 21315.704110980034,
+          "queueMs": 0.20054399967193604,
+          "lagMs": 477.7041109800339,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 543,
+            "completion_tokens": 7,
+            "total_tokens": 550,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 549,
+          "completion_tokens": 122,
+          "total_tokens": 671,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 105,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "patch": {
+          "unique>ship": "first",
+          "ship>record": "persist"
+        },
+        "ms": 1002.9493570327759,
+        "dueMs": 25900,
+        "arrivedMs": 25899.84776008129,
+        "sentMs": 25900.033764004707,
+        "doneMs": 26902.983121037483,
+        "queueMs": 0.1860039234161377,
+        "lagMs": 1002.9831210374832,
+        "partial": {
+          "turn": 6,
+          "patch": {},
+          "ms": 545.2889220714569,
+          "dueMs": 24276,
+          "arrivedMs": 24276.2600120306,
+          "sentMs": 24328.14620900154,
+          "doneMs": 24873.435131072998,
+          "queueMs": 51.886196970939636,
+          "lagMs": 597.435131072998,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 554,
+            "completion_tokens": 7,
+            "total_tokens": 561,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 556,
+          "completion_tokens": 17,
+          "total_tokens": 573,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "patch": {
+          "checkout>page": null,
+          "page>fulfill": null
+        },
+        "ms": 628.3799430131912,
+        "dueMs": 31200,
+        "arrivedMs": 31200.450868964195,
+        "sentMs": 31200.75646698475,
+        "doneMs": 31829.13640999794,
+        "queueMs": 0.30559802055358887,
+        "lagMs": 629.1364099979401,
+        "partial": {
+          "turn": 7,
+          "patch": {},
+          "ms": 843.8338989019394,
+          "dueMs": 28126,
+          "arrivedMs": 28126.049556970596,
+          "sentMs": 28126.784514069557,
+          "doneMs": 28970.618412971497,
+          "queueMs": 0.7349570989608765,
+          "lagMs": 844.6184129714966,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 564,
+            "completion_tokens": 7,
+            "total_tokens": 571,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 569,
+          "completion_tokens": 28,
+          "total_tokens": 597,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 10,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 8,
+        "patch": {},
+        "ms": 420.0490480661392,
+        "dueMs": 33700,
+        "arrivedMs": 33700.87889897823,
+        "sentMs": 33701.062667012215,
+        "doneMs": 34121.111715078354,
+        "queueMs": 0.18376803398132324,
+        "lagMs": 421.1117150783539,
+        "partial": {
+          "turn": 8,
+          "patch": {},
+          "ms": 514.0651619434357,
+          "dueMs": 32250,
+          "arrivedMs": 32250.66201198101,
+          "sentMs": 32250.854446053505,
+          "doneMs": 32764.91960799694,
+          "queueMs": 0.19243407249450684,
+          "lagMs": 514.9196079969406,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 552,
+            "completion_tokens": 7,
+            "total_tokens": 559,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 555,
+          "completion_tokens": 14,
+          "total_tokens": 569,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 7,
+            "rejected_prediction_tokens": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "mode": "standard",
+    "model": "accounts/fireworks/models/glm-5p3-flash",
+    "input": "stream",
+    "speed": 1,
+    "turns": [
+      {
+        "turn": 1,
+        "patch": {
+          "reads>old": "read",
+          "writes>old": "primary"
+        },
+        "ms": 1307.4315099716187,
+        "dueMs": 4600,
+        "arrivedMs": 4600.50866997242,
+        "sentMs": 4600.7440140247345,
+        "doneMs": 5908.175523996353,
+        "queueMs": 0.2353440523147583,
+        "lagMs": 1308.1755239963531,
+        "partial": {
+          "turn": 1,
+          "patch": {},
+          "ms": 893.0619070529938,
+          "dueMs": 1932,
+          "arrivedMs": 1931.669240951538,
+          "sentMs": 1931.9356549978256,
+          "doneMs": 2824.9975620508194,
+          "queueMs": 0.2664140462875366,
+          "lagMs": 892.9975620508194,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 453,
+            "completion_tokens": 7,
+            "total_tokens": 460,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 459,
+          "completion_tokens": 71,
+          "total_tokens": 530,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 54,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "patch": {
+          "writes>new": "mirror"
+        },
+        "ms": 1035.0124379396439,
+        "dueMs": 8200,
+        "arrivedMs": 8200.086955070496,
+        "sentMs": 8200.483386039734,
+        "doneMs": 9235.495823979378,
+        "queueMs": 0.39643096923828125,
+        "lagMs": 1035.4958239793777,
+        "partial": {
+          "turn": 2,
+          "patch": {},
+          "ms": 841.7686729431152,
+          "dueMs": 6112,
+          "arrivedMs": 6112.015246987343,
+          "sentMs": 6112.338494062424,
+          "doneMs": 6954.107167005539,
+          "queueMs": 0.3232470750808716,
+          "lagMs": 842.1071670055389,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 477,
+            "completion_tokens": 7,
+            "total_tokens": 484,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 482,
+          "completion_tokens": 24,
+          "total_tokens": 506,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 13,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "patch": {
+          "old>backfill": "scan",
+          "backfill>new": "fill"
+        },
+        "ms": 428.34633100032806,
+        "dueMs": 13900,
+        "arrivedMs": 13901.27466404438,
+        "sentMs": 13901.472537994385,
+        "doneMs": 14329.818868994713,
+        "queueMs": 0.19787395000457764,
+        "lagMs": 429.81886899471283,
+        "partial": {
+          "turn": 3,
+          "patch": {},
+          "ms": 438.2768210172653,
+          "dueMs": 10594,
+          "arrivedMs": 10595.112344026566,
+          "sentMs": 10595.371350049973,
+          "doneMs": 11033.648171067238,
+          "queueMs": 0.2590060234069824,
+          "lagMs": 439.64817106723785,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 483,
+            "completion_tokens": 7,
+            "total_tokens": 490,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 490,
+          "completion_tokens": 19,
+          "total_tokens": 509,
+          "prompt_tokens_details": {
+            "cached_tokens": 448
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "patch": {
+          "old>backfill": null,
+          "backfill>new": null,
+          "reads>compare": "sample",
+          "writes>compare": "sample",
+          "compare>alert": "mismatch"
+        },
+        "ms": 1157.2967590093613,
+        "dueMs": 19600,
+        "arrivedMs": 19599.876770973206,
+        "sentMs": 19600.11769402027,
+        "doneMs": 20757.414453029633,
+        "queueMs": 0.24092304706573486,
+        "lagMs": 1157.4144530296326,
+        "partial": {
+          "turn": 4,
+          "patch": {},
+          "ms": 954.1617029905319,
+          "dueMs": 16294,
+          "arrivedMs": 16295.077787041664,
+          "sentMs": 16296.325383067131,
+          "doneMs": 17250.487086057663,
+          "queueMs": 1.247596025466919,
+          "lagMs": 956.487086057663,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 505,
+            "completion_tokens": 7,
+            "total_tokens": 512,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 512,
+          "completion_tokens": 114,
+          "total_tokens": 626,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 77,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "patch": {
+          "reads>old": null,
+          "reads>new": "read"
+        },
+        "ms": 450.38750100135803,
+        "dueMs": 23900,
+        "arrivedMs": 23901.41228699684,
+        "sentMs": 23901.672963023186,
+        "doneMs": 24352.060464024544,
+        "queueMs": 0.2606760263442993,
+        "lagMs": 452.06046402454376,
+        "partial": {
+          "turn": 5,
+          "patch": {},
+          "ms": 1054.609034895897,
+          "dueMs": 21406,
+          "arrivedMs": 21406.55900001526,
+          "sentMs": 21407.081101059914,
+          "doneMs": 22461.69013595581,
+          "queueMs": 0.5221010446548462,
+          "lagMs": 1055.6901359558105,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 507,
+            "completion_tokens": 7,
+            "total_tokens": 514,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 512,
+          "completion_tokens": 17,
+          "total_tokens": 529,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "patch": {},
+        "ms": 966.2747169733047,
+        "dueMs": 26100,
+        "arrivedMs": 26100.738018989563,
+        "sentMs": 26100.914597034454,
+        "doneMs": 27067.18931400776,
+        "queueMs": 0.17657804489135742,
+        "lagMs": 967.1893140077591,
+        "partial": {
+          "turn": 6,
+          "patch": {},
+          "ms": 599.3185149431229,
+          "dueMs": 24824,
+          "arrivedMs": 24824.401908040047,
+          "sentMs": 24824.75417804718,
+          "doneMs": 25424.072692990303,
+          "queueMs": 0.3522700071334839,
+          "lagMs": 600.072692990303,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 497,
+            "completion_tokens": 7,
+            "total_tokens": 504,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 498,
+          "completion_tokens": 37,
+          "total_tokens": 535,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 30,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "patch": {
+          "writes>old": "archive",
+          "writes>new": "primary"
+        },
+        "ms": 1443.866515994072,
+        "dueMs": 30400,
+        "arrivedMs": 30400.12572300434,
+        "sentMs": 30400.309370994568,
+        "doneMs": 31844.17588698864,
+        "queueMs": 0.1836479902267456,
+        "lagMs": 1444.1758869886398,
+        "partial": {
+          "turn": 7,
+          "patch": {},
+          "ms": 1017.3877350091934,
+          "dueMs": 27906,
+          "arrivedMs": 27906.877930998802,
+          "sentMs": 27907.055899977684,
+          "doneMs": 28924.443634986877,
+          "queueMs": 0.17796897888183594,
+          "lagMs": 1018.4436349868774,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 493,
+            "completion_tokens": 7,
+            "total_tokens": 500,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 498,
+          "completion_tokens": 49,
+          "total_tokens": 547,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 32,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 8,
+        "patch": {
+          "writes>old": null,
+          "reads>compare": null,
+          "writes>compare": null,
+          "compare>alert": null
+        },
+        "ms": 844.3063359260559,
+        "dueMs": 34000,
+        "arrivedMs": 33999.9953969717,
+        "sentMs": 34000.19034206867,
+        "doneMs": 34844.49667799473,
+        "queueMs": 0.1949450969696045,
+        "lagMs": 844.4966779947281,
+        "partial": {
+          "turn": 8,
+          "patch": {},
+          "ms": 1454.4329389333725,
+          "dueMs": 31912,
+          "arrivedMs": 31911.921424984932,
+          "sentMs": 31912.084982037544,
+          "doneMs": 33366.51792097092,
+          "queueMs": 0.1635570526123047,
+          "lagMs": 1454.5179209709167,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 500,
+            "completion_tokens": 12,
+            "total_tokens": 512,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 5,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 503,
+          "completion_tokens": 49,
+          "total_tokens": 552,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 21,
+            "rejected_prediction_tokens": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "mode": "standard",
+    "model": "accounts/fireworks/models/glm-5p3-flash",
+    "input": "stream",
+    "speed": 1,
+    "turns": [
+      {
+        "turn": 1,
+        "patch": {
+          "client>relay": "wrapped",
+          "relay>gateway": "forward"
+        },
+        "ms": 837.677188038826,
+        "dueMs": 5300,
+        "arrivedMs": 5301.803540945053,
+        "sentMs": 5302.091838955879,
+        "doneMs": 6139.769026994705,
+        "queueMs": 0.28829801082611084,
+        "lagMs": 839.7690269947052,
+        "partial": {
+          "turn": 1,
+          "patch": {},
+          "ms": 420.5632699728012,
+          "dueMs": 2226,
+          "arrivedMs": 2225.7335159778595,
+          "sentMs": 2225.9378279447556,
+          "doneMs": 2646.5010979175568,
+          "queueMs": 0.20431196689605713,
+          "lagMs": 420.50109791755676,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 455,
+            "completion_tokens": 7,
+            "total_tokens": 462,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 461,
+          "completion_tokens": 17,
+          "total_tokens": 478,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "patch": {
+          "gateway>origin": "plain",
+          "origin>gateway": "reply"
+        },
+        "ms": 1260.9495830535889,
+        "dueMs": 10600,
+        "arrivedMs": 10599.725636005402,
+        "sentMs": 10599.991989970207,
+        "doneMs": 11860.941573023796,
+        "queueMs": 0.266353964805603,
+        "lagMs": 1260.941573023796,
+        "partial": {
+          "turn": 2,
+          "patch": {},
+          "ms": 592.0686810016632,
+          "dueMs": 7526,
+          "arrivedMs": 7526.897598981857,
+          "sentMs": 7527.131551980972,
+          "doneMs": 8119.2002329826355,
+          "queueMs": 0.23395299911499023,
+          "lagMs": 593.2002329826355,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 481,
+            "completion_tokens": 7,
+            "total_tokens": 488,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 488,
+          "completion_tokens": 17,
+          "total_tokens": 505,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "patch": {
+          "gateway>relay": "sealed",
+          "relay>client": "return"
+        },
+        "ms": 586.2435948848724,
+        "dueMs": 15900,
+        "arrivedMs": 15900.633798003197,
+        "sentMs": 15900.864629030228,
+        "doneMs": 16487.1082239151,
+        "queueMs": 0.23083102703094482,
+        "lagMs": 587.1082239151001,
+        "partial": {
+          "turn": 3,
+          "patch": {},
+          "ms": 1109.4571759700775,
+          "dueMs": 12826,
+          "arrivedMs": 12826.585994958878,
+          "sentMs": 12826.763360977173,
+          "doneMs": 13936.22053694725,
+          "queueMs": 0.17736601829528809,
+          "lagMs": 1110.2205369472504,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 494,
+            "completion_tokens": 7,
+            "total_tokens": 501,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 500,
+          "completion_tokens": 17,
+          "total_tokens": 517,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "patch": {
+          "relay.ip": "yes",
+          "relay.body": "no"
+        },
+        "ms": 537.9366949796677,
+        "dueMs": 20500,
+        "arrivedMs": 20500.3216599226,
+        "sentMs": 20500.511687994003,
+        "doneMs": 21038.44838297367,
+        "queueMs": 0.19002807140350342,
+        "lagMs": 538.448382973671,
+        "partial": {
+          "turn": 4,
+          "patch": {},
+          "ms": 596.0761250257492,
+          "dueMs": 17832,
+          "arrivedMs": 17832.89560496807,
+          "sentMs": 17833.129259943962,
+          "doneMs": 18429.20538496971,
+          "queueMs": 0.23365497589111328,
+          "lagMs": 597.2053849697113,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 505,
+            "completion_tokens": 7,
+            "total_tokens": 512,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 509,
+          "completion_tokens": 15,
+          "total_tokens": 524,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "patch": {
+          "gateway.ip": "no",
+          "gateway.body": "yes"
+        },
+        "ms": 960.521978020668,
+        "dueMs": 26200,
+        "arrivedMs": 26201.608572006226,
+        "sentMs": 26202.21582698822,
+        "doneMs": 27162.73780500889,
+        "queueMs": 0.6072549819946289,
+        "lagMs": 962.7378050088882,
+        "partial": {
+          "turn": 5,
+          "patch": {},
+          "ms": 1156.8541240692139,
+          "dueMs": 22894,
+          "arrivedMs": 22894.863966941833,
+          "sentMs": 22895.076262950897,
+          "doneMs": 24051.93038702011,
+          "queueMs": 0.2122960090637207,
+          "lagMs": 1157.930387020111,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 514,
+            "completion_tokens": 7,
+            "total_tokens": 521,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 521,
+          "completion_tokens": 15,
+          "total_tokens": 536,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "patch": {},
+        "ms": 806.940859079361,
+        "dueMs": 29400,
+        "arrivedMs": 29400.547819018364,
+        "sentMs": 29400.812616944313,
+        "doneMs": 30207.753476023674,
+        "queueMs": 0.2647979259490967,
+        "lagMs": 807.753476023674,
+        "partial": {
+          "turn": 6,
+          "patch": {},
+          "ms": 423.81553399562836,
+          "dueMs": 27544,
+          "arrivedMs": 27544.573680996895,
+          "sentMs": 27544.76042699814,
+          "doneMs": 27968.575960993767,
+          "queueMs": 0.1867460012435913,
+          "lagMs": 424.5759609937668,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 524,
+            "completion_tokens": 7,
+            "total_tokens": 531,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 528,
+          "completion_tokens": 12,
+          "total_tokens": 540,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 5,
+            "rejected_prediction_tokens": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "mode": "standard",
+    "model": "accounts/fireworks/models/glm-5p3-flash",
+    "input": "stream",
+    "speed": 1,
+    "turns": [
+      {
+        "turn": 1,
+        "patch": {
+          "ocean>vapor": "evaporate",
+          "vapor>clouds": "condense",
+          "clouds>rain": "rain"
+        },
+        "ms": 1123.51216506958,
+        "dueMs": 4300,
+        "arrivedMs": 4299.590842008591,
+        "sentMs": 4299.781569957733,
+        "doneMs": 5423.293735027313,
+        "queueMs": 0.19072794914245605,
+        "lagMs": 1123.2937350273132,
+        "partial": {
+          "turn": 1,
+          "patch": {},
+          "ms": 503.35059106349945,
+          "dueMs": 1806,
+          "arrivedMs": 1806.321475982666,
+          "sentMs": 1806.524521946907,
+          "doneMs": 2309.8751130104065,
+          "queueMs": 0.20304596424102783,
+          "lagMs": 503.8751130104065,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 466,
+            "completion_tokens": 7,
+            "total_tokens": 473,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 472,
+          "completion_tokens": 30,
+          "total_tokens": 502,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "patch": {
+          "rain>runoff": "overland",
+          "runoff>river": "collect",
+          "river>ocean": "discharge"
+        },
+        "ms": 902.6212270259857,
+        "dueMs": 8900,
+        "arrivedMs": 8900.175354003906,
+        "sentMs": 8900.417554020882,
+        "doneMs": 9803.038781046867,
+        "queueMs": 0.24220001697540283,
+        "lagMs": 903.0387810468674,
+        "partial": {
+          "turn": 2,
+          "patch": {},
+          "ms": 527.9062269926071,
+          "dueMs": 6232,
+          "arrivedMs": 6232.698022007942,
+          "sentMs": 6232.894606947899,
+          "doneMs": 6760.800833940506,
+          "queueMs": 0.19658493995666504,
+          "lagMs": 528.800833940506,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 505,
+            "completion_tokens": 7,
+            "total_tokens": 512,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 511,
+          "completion_tokens": 28,
+          "total_tokens": 539,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "patch": {
+          "rain>soil": "infiltrate",
+          "soil>aquifer": "recharge"
+        },
+        "ms": 821.6711159944534,
+        "dueMs": 12100,
+        "arrivedMs": 12099.820781946182,
+        "sentMs": 12100.099812030792,
+        "doneMs": 12921.770928025246,
+        "queueMs": 0.27903008460998535,
+        "lagMs": 821.7709280252457,
+        "partial": {
+          "turn": 3,
+          "patch": {},
+          "ms": 385.77890408039093,
+          "dueMs": 10244,
+          "arrivedMs": 10243.941967010498,
+          "sentMs": 10244.12698495388,
+          "doneMs": 10629.905889034271,
+          "queueMs": 0.18501794338226318,
+          "lagMs": 385.90588903427124,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 525,
+            "completion_tokens": 7,
+            "total_tokens": 532,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 530,
+          "completion_tokens": 23,
+          "total_tokens": 553,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "patch": {
+          "aquifer>river": "baseflow",
+          "aquifer>ocean": "discharge"
+        },
+        "ms": 574.9376250505447,
+        "dueMs": 16700,
+        "arrivedMs": 16700.899103045464,
+        "sentMs": 16701.080492973328,
+        "doneMs": 17276.018118023872,
+        "queueMs": 0.1813899278640747,
+        "lagMs": 576.0181180238724,
+        "partial": {
+          "turn": 4,
+          "patch": {},
+          "ms": 652.4750120639801,
+          "dueMs": 14032,
+          "arrivedMs": 14032.900171995163,
+          "sentMs": 14033.152619957924,
+          "doneMs": 14685.627632021904,
+          "queueMs": 0.2524479627609253,
+          "lagMs": 653.627632021904,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 544,
+            "completion_tokens": 7,
+            "total_tokens": 551,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 549,
+          "completion_tokens": 22,
+          "total_tokens": 571,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "patch": {
+          "soil>plants": "uptake",
+          "plants>vapor": "transpire"
+        },
+        "ms": 435.72345995903015,
+        "dueMs": 21300,
+        "arrivedMs": 21300.215003967285,
+        "sentMs": 21300.506270051003,
+        "doneMs": 21736.229730010033,
+        "queueMs": 0.2912660837173462,
+        "lagMs": 436.22973001003265,
+        "partial": {
+          "turn": 5,
+          "patch": {},
+          "ms": 633.3022500276566,
+          "dueMs": 18632,
+          "arrivedMs": 18631.287065029144,
+          "sentMs": 18631.47948896885,
+          "doneMs": 19264.781738996506,
+          "queueMs": 0.19242393970489502,
+          "lagMs": 632.7817389965057,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 564,
+            "completion_tokens": 7,
+            "total_tokens": 571,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 569,
+          "completion_tokens": 20,
+          "total_tokens": 589,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "patch": {
+          "clouds>snow": "snowfall",
+          "snow>runoff": "melt"
+        },
+        "ms": 564.4217050075531,
+        "dueMs": 24900,
+        "arrivedMs": 24899.81701898575,
+        "sentMs": 24899.98581302166,
+        "doneMs": 25464.407518029213,
+        "queueMs": 0.16879403591156006,
+        "lagMs": 564.407518029213,
+        "partial": {
+          "turn": 6,
+          "patch": {},
+          "ms": 453.02086305618286,
+          "dueMs": 22812,
+          "arrivedMs": 22812.598297953606,
+          "sentMs": 22812.774647951126,
+          "doneMs": 23265.79551100731,
+          "queueMs": 0.17634999752044678,
+          "lagMs": 453.79551100730896,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 575,
+            "completion_tokens": 7,
+            "total_tokens": 582,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 581,
+          "completion_tokens": 21,
+          "total_tokens": 602,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "patch": {},
+        "ms": 603.4811680316925,
+        "dueMs": 27400,
+        "arrivedMs": 27401.261754989624,
+        "sentMs": 27401.447957992554,
+        "doneMs": 28004.929126024246,
+        "queueMs": 0.1862030029296875,
+        "lagMs": 604.9291260242462,
+        "partial": {
+          "turn": 7,
+          "patch": {},
+          "ms": 736.5965319871902,
+          "dueMs": 25950,
+          "arrivedMs": 25950.59134197235,
+          "sentMs": 25950.83777499199,
+          "doneMs": 26687.43430697918,
+          "queueMs": 0.24643301963806152,
+          "lagMs": 737.4343069791794,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 588,
+            "completion_tokens": 7,
+            "total_tokens": 595,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 590,
+          "completion_tokens": 7,
+          "total_tokens": 597,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "mode": "standard",
+    "model": "accounts/fireworks/models/glm-5p3-flash",
+    "input": "stream",
+    "speed": 1,
+    "turns": [
+      {
+        "turn": 1,
+        "patch": {
+          "query>bm25": "search",
+          "query>vector": "search"
+        },
+        "ms": 552.0386370420456,
+        "dueMs": 3900,
+        "arrivedMs": 3900.6654500961304,
+        "sentMs": 3900.88978099823,
+        "doneMs": 4452.928418040276,
+        "queueMs": 0.22433090209960938,
+        "lagMs": 552.9284180402756,
+        "partial": {
+          "turn": 1,
+          "patch": {},
+          "ms": 366.63269102573395,
+          "dueMs": 1638,
+          "arrivedMs": 1639.1582000255585,
+          "sentMs": 1639.327185034752,
+          "doneMs": 2005.9598760604858,
+          "queueMs": 0.1689850091934204,
+          "lagMs": 367.95987606048584,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 476,
+            "completion_tokens": 7,
+            "total_tokens": 483,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 479,
+          "completion_tokens": 18,
+          "total_tokens": 497,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "patch": {
+          "bm25>lexical": "normalize",
+          "vector>semantic": "normalize"
+        },
+        "ms": 848.564131975174,
+        "dueMs": 7800,
+        "arrivedMs": 7801.090118050575,
+        "sentMs": 7801.299627065659,
+        "doneMs": 8649.863759040833,
+        "queueMs": 0.209509015083313,
+        "lagMs": 849.8637590408325,
+        "partial": {
+          "turn": 2,
+          "patch": {},
+          "ms": 535.4203740358353,
+          "dueMs": 5538,
+          "arrivedMs": 5539.391532063484,
+          "sentMs": 5539.614557027817,
+          "doneMs": 6075.034931063652,
+          "queueMs": 0.22302496433258057,
+          "lagMs": 537.034931063652,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 499,
+            "completion_tokens": 7,
+            "total_tokens": 506,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 503,
+          "completion_tokens": 18,
+          "total_tokens": 521,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "error": "expected string or null",
+        "ms": 684.2484430074692,
+        "dueMs": 13500,
+        "arrivedMs": 13501.47037601471,
+        "sentMs": 13501.666330099106,
+        "doneMs": 14185.914773106575,
+        "queueMs": 0.1959540843963623,
+        "lagMs": 685.914773106575,
+        "partial": {
+          "turn": 3,
+          "patch": {},
+          "ms": 405.7117519378662,
+          "dueMs": 10194,
+          "arrivedMs": 10195.465321063995,
+          "sentMs": 10195.646606087685,
+          "doneMs": 10601.35835802555,
+          "queueMs": 0.18128502368927002,
+          "lagMs": 407.35835802555084,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 519,
+            "completion_tokens": 7,
+            "total_tokens": 526,
+            "prompt_tokens_details": {
+              "cached_tokens": 448
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 543,
+          "completion_tokens": 40,
+          "total_tokens": 583,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "patch": {
+          "v.0": "0.993",
+          "v.1": "0.986",
+          "v.2": "1.000",
+          "v.3": "0.000",
+          "v.4": "0.996"
+        },
+        "ms": 805.7358980178833,
+        "dueMs": 22000,
+        "arrivedMs": 22001.219472050667,
+        "sentMs": 22001.454658031464,
+        "doneMs": 22807.190556049347,
+        "queueMs": 0.23518598079681396,
+        "lagMs": 807.1905560493469,
+        "partial": {
+          "turn": 4,
+          "patch": {},
+          "ms": 639.9517209529877,
+          "dueMs": 17070,
+          "arrivedMs": 17070.875885009766,
+          "sentMs": 17071.056937098503,
+          "doneMs": 17711.00865805149,
+          "queueMs": 0.1810520887374878,
+          "lagMs": 641.0086580514908,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 556,
+            "completion_tokens": 7,
+            "total_tokens": 563,
+            "prompt_tokens_details": {
+              "cached_tokens": 448
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 582,
+          "completion_tokens": 48,
+          "total_tokens": 630,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "patch": {
+          "lexical>fusion": "combine",
+          "semantic>fusion": "combine",
+          "fusion>ranking": "sort",
+          "alpha": "0.50"
+        },
+        "ms": 1134.6183149814606,
+        "dueMs": 28000,
+        "arrivedMs": 28000.7574750185,
+        "sentMs": 28000.93422806263,
+        "doneMs": 29135.55254304409,
+        "queueMs": 0.17675304412841797,
+        "lagMs": 1135.5525430440903,
+        "partial": {
+          "turn": 5,
+          "patch": {},
+          "ms": 403.90837597846985,
+          "dueMs": 24520,
+          "arrivedMs": 24520.906640052795,
+          "sentMs": 24521.124682068825,
+          "doneMs": 24925.033058047295,
+          "queueMs": 0.2180420160293579,
+          "lagMs": 405.0330580472946,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 599,
+            "completion_tokens": 7,
+            "total_tokens": 606,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 607,
+          "completion_tokens": 29,
+          "total_tokens": 636,
+          "prompt_tokens_details": {
+            "cached_tokens": 448
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "patch": {
+          "alpha": "0.99"
+        },
+        "ms": 892.3833830356598,
+        "dueMs": 32300,
+        "arrivedMs": 32302.034288048744,
+        "sentMs": 32302.22547006607,
+        "doneMs": 33194.60885310173,
+        "queueMs": 0.19118201732635498,
+        "lagMs": 894.6088531017303,
+        "partial": {
+          "turn": 6,
+          "patch": {},
+          "ms": 819.567510008812,
+          "dueMs": 29806,
+          "arrivedMs": 29806.43831205368,
+          "sentMs": 29806.63733100891,
+          "doneMs": 30626.204841017723,
+          "queueMs": 0.1990189552307129,
+          "lagMs": 820.2048410177231,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 592,
+            "completion_tokens": 7,
+            "total_tokens": 599,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 596,
+          "completion_tokens": 11,
+          "total_tokens": 607,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "patch": {},
+        "ms": 989.6545939445496,
+        "dueMs": 34800,
+        "arrivedMs": 34801.29691803455,
+        "sentMs": 34801.50489509106,
+        "doneMs": 35791.15948903561,
+        "queueMs": 0.2079770565032959,
+        "lagMs": 991.1594890356064,
+        "partial": {
+          "turn": 7,
+          "patch": {},
+          "ms": 968.0793620347977,
+          "dueMs": 33350,
+          "arrivedMs": 33350.81669199467,
+          "sentMs": 33351.06683707237,
+          "doneMs": 34319.14619910717,
+          "queueMs": 0.2501450777053833,
+          "lagMs": 969.1461991071701,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 581,
+            "completion_tokens": 7,
+            "total_tokens": 588,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 583,
+          "completion_tokens": 7,
+          "total_tokens": 590,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "mode": "standard",
+    "model": "accounts/fireworks/models/glm-5p3-flash",
+    "input": "stream",
+    "speed": 1,
+    "turns": [
+      {
+        "turn": 1,
+        "patch": {
+          "q1.self.signup": "100",
+          "q1.self.active": "40",
+          "q1.self.paid": "10"
+        },
+        "ms": 839.4167240858078,
+        "dueMs": 5300,
+        "arrivedMs": 5301.577376961708,
+        "sentMs": 5301.858293890953,
+        "doneMs": 6141.275017976761,
+        "queueMs": 0.2809169292449951,
+        "lagMs": 841.2750179767609,
+        "partial": {
+          "turn": 1,
+          "patch": {},
+          "ms": 996.2199989557266,
+          "dueMs": 2226,
+          "arrivedMs": 2226.4121539592743,
+          "sentMs": 2226.6665469408035,
+          "doneMs": 3222.88654589653,
+          "queueMs": 0.25439298152923584,
+          "lagMs": 996.8865458965302,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 456,
+            "completion_tokens": 7,
+            "total_tokens": 463,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 461,
+          "completion_tokens": 27,
+          "total_tokens": 488,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "patch": {
+          "q1.sales.signup": "900",
+          "q1.sales.active": "720",
+          "q1.sales.paid": "360"
+        },
+        "ms": 1001.7418819665909,
+        "dueMs": 10300,
+        "arrivedMs": 10301.630698919296,
+        "sentMs": 10301.86841392517,
+        "doneMs": 11303.610295891762,
+        "queueMs": 0.2377150058746338,
+        "lagMs": 1003.6102958917618,
+        "partial": {
+          "turn": 2,
+          "patch": {},
+          "ms": 361.0352510213852,
+          "dueMs": 7400,
+          "arrivedMs": 7400.656700968742,
+          "sentMs": 7400.87523496151,
+          "doneMs": 7761.910485982895,
+          "queueMs": 0.21853399276733398,
+          "lagMs": 361.9104859828949,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 493,
+            "completion_tokens": 7,
+            "total_tokens": 500,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 501,
+          "completion_tokens": 44,
+          "total_tokens": 545,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 17,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "patch": {
+          "q2.self.signup": "900",
+          "q2.self.active": "450"
+        },
+        "ms": 428.86480700969696,
+        "dueMs": 14200,
+        "arrivedMs": 14209.250146985054,
+        "sentMs": 14209.901115894318,
+        "doneMs": 14638.765922904015,
+        "queueMs": 0.6509689092636108,
+        "lagMs": 438.7659229040146,
+        "partial": {
+          "turn": 3,
+          "patch": {},
+          "ms": 464.4250589609146,
+          "dueMs": 11938,
+          "arrivedMs": 11938.48966395855,
+          "sentMs": 11938.724774956703,
+          "doneMs": 12403.149833917618,
+          "queueMs": 0.23511099815368652,
+          "lagMs": 465.1498339176178,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 513,
+            "completion_tokens": 7,
+            "total_tokens": 520,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 518,
+          "completion_tokens": 19,
+          "total_tokens": 537,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "patch": {
+          "q2.self.paid": "135"
+        },
+        "ms": 623.5670820474625,
+        "dueMs": 16700,
+        "arrivedMs": 16701.011794924736,
+        "sentMs": 16701.307449936867,
+        "doneMs": 17324.87453198433,
+        "queueMs": 0.2956550121307373,
+        "lagMs": 624.8745319843292,
+        "partial": {
+          "turn": 4,
+          "patch": {},
+          "ms": 456.30887496471405,
+          "dueMs": 15250,
+          "arrivedMs": 15251.30692088604,
+          "sentMs": 15251.922837972641,
+          "doneMs": 15708.231712937355,
+          "queueMs": 0.6159170866012573,
+          "lagMs": 458.23171293735504,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 519,
+            "completion_tokens": 7,
+            "total_tokens": 526,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 523,
+          "completion_tokens": 13,
+          "total_tokens": 536,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "patch": {
+          "q2.sales.signup": "100",
+          "q2.sales.active": "90",
+          "q2.sales.paid": "50"
+        },
+        "ms": 707.3152610063553,
+        "dueMs": 21000,
+        "arrivedMs": 21001.341669917107,
+        "sentMs": 21001.587010979652,
+        "doneMs": 21708.902271986008,
+        "queueMs": 0.24534106254577637,
+        "lagMs": 708.9022719860077,
+        "partial": {
+          "turn": 5,
+          "patch": {},
+          "ms": 394.34607696533203,
+          "dueMs": 18506,
+          "arrivedMs": 18506.449876904488,
+          "sentMs": 18506.65796291828,
+          "doneMs": 18901.004039883614,
+          "queueMs": 0.2080860137939453,
+          "lagMs": 395.0040398836136,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 524,
+            "completion_tokens": 7,
+            "total_tokens": 531,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 532,
+          "completion_tokens": 33,
+          "total_tokens": 565,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 6,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "patch": {},
+        "ms": 431.68947899341583,
+        "dueMs": 24900,
+        "arrivedMs": 24901.04443693161,
+        "sentMs": 24901.228155970573,
+        "doneMs": 25332.91763496399,
+        "queueMs": 0.18371903896331787,
+        "lagMs": 432.91763496398926,
+        "partial": {
+          "turn": 6,
+          "patch": {},
+          "ms": 354.00471901893616,
+          "dueMs": 22638,
+          "arrivedMs": 22638.836666941643,
+          "sentMs": 22639.016972899437,
+          "doneMs": 22993.021691918373,
+          "queueMs": 0.18030595779418945,
+          "lagMs": 355.0216919183731,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 552,
+            "completion_tokens": 7,
+            "total_tokens": 559,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 560,
+          "completion_tokens": 12,
+          "total_tokens": 572,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 5,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "patch": {},
+        "ms": 458.2632780075073,
+        "dueMs": 29900,
+        "arrivedMs": 29900.495709896088,
+        "sentMs": 29900.679327964783,
+        "doneMs": 30358.94260597229,
+        "queueMs": 0.18361806869506836,
+        "lagMs": 458.94260597229004,
+        "partial": {
+          "turn": 7,
+          "patch": {},
+          "ms": 768.981673002243,
+          "dueMs": 27000,
+          "arrivedMs": 27000.774832963943,
+          "sentMs": 27000.987553954124,
+          "doneMs": 27769.969226956367,
+          "queueMs": 0.21272099018096924,
+          "lagMs": 769.9692269563675,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 553,
+            "completion_tokens": 7,
+            "total_tokens": 560,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 557,
+          "completion_tokens": 19,
+          "total_tokens": 576,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 12,
+            "rejected_prediction_tokens": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "mode": "standard",
+    "model": "accounts/fireworks/models/glm-5p3-flash",
+    "input": "stream",
+    "speed": 1,
+    "turns": [
+      {
+        "turn": 1,
+        "patch": {
+          "FY18.paid": "59000",
+          "FY19.paid": "88000",
+          "FY20.paid": "110000"
+        },
+        "ms": 1468.8282150030136,
+        "dueMs": 5700,
+        "arrivedMs": 5703.084776997566,
+        "sentMs": 5703.372470021248,
+        "doneMs": 7172.2006850242615,
+        "queueMs": 0.2876930236816406,
+        "lagMs": 1472.2006850242615,
+        "partial": {
+          "turn": 1,
+          "patch": {},
+          "ms": 1057.6073039770126,
+          "dueMs": 2394,
+          "arrivedMs": 2393.9358760118484,
+          "sentMs": 2394.1992090940475,
+          "doneMs": 3451.80651307106,
+          "queueMs": 0.2633330821990967,
+          "lagMs": 1057.8065130710602,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 450,
+            "completion_tokens": 7,
+            "total_tokens": 457,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 461,
+          "completion_tokens": 31,
+          "total_tokens": 492,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "patch": {
+          "FY18.large": "298",
+          "FY19.large": "575"
+        },
+        "ms": 436.54199397563934,
+        "dueMs": 11400,
+        "arrivedMs": 11400.243299007416,
+        "sentMs": 11400.48685002327,
+        "doneMs": 11837.028843998909,
+        "queueMs": 0.24355101585388184,
+        "lagMs": 437.028843998909,
+        "partial": {
+          "turn": 2,
+          "patch": {},
+          "ms": 432.072958946228,
+          "dueMs": 8094,
+          "arrivedMs": 8101.186618089676,
+          "sentMs": 8101.455663084984,
+          "doneMs": 8533.528622031212,
+          "queueMs": 0.26904499530792236,
+          "lagMs": 439.52862203121185,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 497,
+            "completion_tokens": 7,
+            "total_tokens": 504,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 510,
+          "completion_tokens": 19,
+          "total_tokens": 529,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "patch": {
+          "FY20.large": "893"
+        },
+        "ms": 476.94337499141693,
+        "dueMs": 14200,
+        "arrivedMs": 14200.654581069946,
+        "sentMs": 14200.840344071388,
+        "doneMs": 14677.783719062805,
+        "queueMs": 0.18576300144195557,
+        "lagMs": 477.7837190628052,
+        "partial": {
+          "turn": 3,
+          "patch": {},
+          "ms": 474.83306205272675,
+          "dueMs": 12576,
+          "arrivedMs": 12575.781676054,
+          "sentMs": 12576.019937038422,
+          "doneMs": 13050.852999091148,
+          "queueMs": 0.23826098442077637,
+          "lagMs": 474.8529990911484,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 502,
+            "completion_tokens": 7,
+            "total_tokens": 509,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 507,
+          "completion_tokens": 12,
+          "total_tokens": 519,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "patch": {
+          "FY18.share": "32%",
+          "FY19.share": "40%",
+          "FY20.share": "46%"
+        },
+        "ms": 936.1353380680084,
+        "dueMs": 20600,
+        "arrivedMs": 20600.61045205593,
+        "sentMs": 20600.822587013245,
+        "doneMs": 21536.957925081253,
+        "queueMs": 0.2121349573135376,
+        "lagMs": 936.957925081253,
+        "partial": {
+          "turn": 4,
+          "patch": {},
+          "ms": 790.0211769342422,
+          "dueMs": 16888,
+          "arrivedMs": 16888.22322499752,
+          "sentMs": 16888.441556096077,
+          "doneMs": 17678.46273303032,
+          "queueMs": 0.21833109855651855,
+          "lagMs": 790.4627330303192,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 503,
+            "completion_tokens": 7,
+            "total_tokens": 510,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 519,
+          "completion_tokens": 26,
+          "total_tokens": 545,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "patch": {
+          "FY18.ndr": "152%",
+          "FY19.ndr": "143%",
+          "FY20.ndr": "132%"
+        },
+        "ms": 555.9981019496918,
+        "dueMs": 25600,
+        "arrivedMs": 25600.100033044815,
+        "sentMs": 25600.322364091873,
+        "doneMs": 26156.320466041565,
+        "queueMs": 0.22233104705810547,
+        "lagMs": 556.3204660415649,
+        "partial": {
+          "turn": 5,
+          "patch": {},
+          "ms": 352.84123599529266,
+          "dueMs": 22700,
+          "arrivedMs": 22699.854229092598,
+          "sentMs": 22700.061447024345,
+          "doneMs": 23052.902683019638,
+          "queueMs": 0.20721793174743652,
+          "lagMs": 352.90268301963806,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 542,
+            "completion_tokens": 7,
+            "total_tokens": 549,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 554,
+          "completion_tokens": 29,
+          "total_tokens": 583,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "patch": {},
+        "ms": 922.9730160236359,
+        "dueMs": 29200,
+        "arrivedMs": 29200.695703983307,
+        "sentMs": 29200.91628098488,
+        "doneMs": 30123.889297008514,
+        "queueMs": 0.22057700157165527,
+        "lagMs": 923.8892970085144,
+        "partial": {
+          "turn": 6,
+          "patch": {},
+          "ms": 666.2662990093231,
+          "dueMs": 27112,
+          "arrivedMs": 27112.31989300251,
+          "sentMs": 27112.684939026833,
+          "doneMs": 27778.951238036156,
+          "queueMs": 0.36504602432250977,
+          "lagMs": 666.9512380361557,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 558,
+            "completion_tokens": 7,
+            "total_tokens": 565,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 562,
+          "completion_tokens": 7,
+          "total_tokens": 569,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "mode": "standard",
+    "model": "accounts/fireworks/models/glm-5p3-flash",
+    "input": "stream",
+    "speed": 1,
+    "turns": [
+      {
+        "turn": 1,
+        "patch": {
+          "total.rev": "76.4",
+          "total.yoy": "18%",
+          "total.cc": "17%"
+        },
+        "ms": 665.2175890207291,
+        "dueMs": 7100,
+        "arrivedMs": 7100.553679943085,
+        "sentMs": 7100.858081936836,
+        "doneMs": 7766.075670957565,
+        "queueMs": 0.3044019937515259,
+        "lagMs": 666.0756709575653,
+        "partial": {
+          "turn": 1,
+          "patch": {},
+          "ms": 529.4091680049896,
+          "dueMs": 2982,
+          "arrivedMs": 2982.431097984314,
+          "sentMs": 2982.879273891449,
+          "doneMs": 3512.2884418964386,
+          "queueMs": 0.44817590713500977,
+          "lagMs": 530.2884418964386,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 520,
+            "completion_tokens": 7,
+            "total_tokens": 527,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 532,
+          "completion_tokens": 25,
+          "total_tokens": 557,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "patch": {
+          "cloud.rev": "46.7",
+          "cloud.gm": "68%"
+        },
+        "ms": 996.3095709085464,
+        "dueMs": 12400,
+        "arrivedMs": 12401.373945951462,
+        "sentMs": 12401.624940991402,
+        "doneMs": 13397.934511899948,
+        "queueMs": 0.25099503993988037,
+        "lagMs": 997.9345118999481,
+        "partial": {
+          "turn": 2,
+          "patch": {},
+          "ms": 369.7887340784073,
+          "dueMs": 9326,
+          "arrivedMs": 9327.012943983078,
+          "sentMs": 9327.720434904099,
+          "doneMs": 9697.509168982506,
+          "queueMs": 0.7074909210205078,
+          "lagMs": 371.5091689825058,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 562,
+            "completion_tokens": 7,
+            "total_tokens": 569,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 574,
+          "completion_tokens": 19,
+          "total_tokens": 593,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "patch": {
+          "pbp.rev": "33.1",
+          "pbp.yoy": "16%"
+        },
+        "ms": 1089.6861839294434,
+        "dueMs": 16700,
+        "arrivedMs": 16701.165032982826,
+        "sentMs": 16701.37175798416,
+        "doneMs": 17791.057941913605,
+        "queueMs": 0.20672500133514404,
+        "lagMs": 1091.0579419136047,
+        "partial": {
+          "turn": 3,
+          "patch": {},
+          "ms": 1563.9038889408112,
+          "dueMs": 14206,
+          "arrivedMs": 14207.144454956055,
+          "sentMs": 14207.372753977776,
+          "doneMs": 15771.276642918587,
+          "queueMs": 0.22829902172088623,
+          "lagMs": 1565.2766429185867,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 565,
+            "completion_tokens": 7,
+            "total_tokens": 572,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 576,
+          "completion_tokens": 40,
+          "total_tokens": 616,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 19,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "patch": {
+          "ic.rev": "29.9",
+          "ic.yoy": "26%",
+          "azure.yoy": "39%"
+        },
+        "ms": 491.9487919807434,
+        "dueMs": 21700,
+        "arrivedMs": 21701.349616885185,
+        "sentMs": 21701.54774093628,
+        "doneMs": 22193.496532917023,
+        "queueMs": 0.19812405109405518,
+        "lagMs": 493.4965329170227,
+        "partial": {
+          "turn": 4,
+          "patch": {},
+          "ms": 352.0403070449829,
+          "dueMs": 18800,
+          "arrivedMs": 18800.632638931274,
+          "sentMs": 18800.833795905113,
+          "doneMs": 19152.874102950096,
+          "queueMs": 0.20115697383880615,
+          "lagMs": 352.87410295009613,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 577,
+            "completion_tokens": 7,
+            "total_tokens": 584,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 592,
+          "completion_tokens": 26,
+          "total_tokens": 618,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 5,
+        "patch": {
+          "mpc.rev": "13.5",
+          "mpc.yoy": "9%"
+        },
+        "ms": 559.8659800291061,
+        "dueMs": 24500,
+        "arrivedMs": 24501.315653920174,
+        "sentMs": 24501.51225090027,
+        "doneMs": 25061.378230929375,
+        "queueMs": 0.19659698009490967,
+        "lagMs": 561.3782309293747,
+        "partial": {
+          "turn": 5,
+          "patch": {},
+          "ms": 365.48839008808136,
+          "dueMs": 22876,
+          "arrivedMs": 22876.98600399494,
+          "sentMs": 22877.221165895462,
+          "doneMs": 23242.709555983543,
+          "queueMs": 0.2351619005203247,
+          "lagMs": 366.7095559835434,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 598,
+            "completion_tokens": 7,
+            "total_tokens": 605,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 607,
+          "completion_tokens": 21,
+          "total_tokens": 628,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 6,
+        "patch": {
+          "pbp.low": "32.2",
+          "pbp.high": "32.5"
+        },
+        "ms": 851.8624439239502,
+        "dueMs": 30200,
+        "arrivedMs": 30200.616387963295,
+        "sentMs": 30200.79244196415,
+        "doneMs": 31052.6548858881,
+        "queueMs": 0.1760540008544922,
+        "lagMs": 852.6548858880997,
+        "partial": {
+          "turn": 6,
+          "patch": {},
+          "ms": 673.8060449361801,
+          "dueMs": 26894,
+          "arrivedMs": 26894.824470996857,
+          "sentMs": 26895.024065971375,
+          "doneMs": 27568.830110907555,
+          "queueMs": 0.19959497451782227,
+          "lagMs": 674.8301109075546,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 614,
+            "completion_tokens": 7,
+            "total_tokens": 621,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 626,
+          "completion_tokens": 29,
+          "total_tokens": 655,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 8,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 7,
+        "patch": {
+          "ic.low": "30.1",
+          "ic.high": "30.4"
+        },
+        "ms": 494.3973170518875,
+        "dueMs": 34100,
+        "arrivedMs": 34101.86118996143,
+        "sentMs": 34102.07299590111,
+        "doneMs": 34596.470312952995,
+        "queueMs": 0.21180593967437744,
+        "lagMs": 496.4703129529953,
+        "partial": {
+          "turn": 7,
+          "patch": {},
+          "ms": 360.0809509754181,
+          "dueMs": 31838,
+          "arrivedMs": 31839.859927892685,
+          "sentMs": 31840.093310952187,
+          "doneMs": 32200.174261927605,
+          "queueMs": 0.23338305950164795,
+          "lagMs": 362.1742619276047,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 636,
+            "completion_tokens": 7,
+            "total_tokens": 643,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 646,
+          "completion_tokens": 19,
+          "total_tokens": 665,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 8,
+        "patch": {
+          "mpc.low": "12.4",
+          "mpc.high": "12.9"
+        },
+        "ms": 482.3900320529938,
+        "dueMs": 37700,
+        "arrivedMs": 37701.53356099129,
+        "sentMs": 37701.718946933746,
+        "doneMs": 38184.10897898674,
+        "queueMs": 0.18538594245910645,
+        "lagMs": 484.1089789867401,
+        "partial": {
+          "turn": 8,
+          "patch": {},
+          "ms": 337.72880589962006,
+          "dueMs": 35612,
+          "arrivedMs": 35613.98809289932,
+          "sentMs": 35614.17322599888,
+          "doneMs": 35951.9020318985,
+          "queueMs": 0.18513309955596924,
+          "lagMs": 339.90203189849854,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 641,
+            "completion_tokens": 7,
+            "total_tokens": 648,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 650,
+          "completion_tokens": 21,
+          "total_tokens": 671,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null
+          }
+        }
+      },
+      {
+        "turn": 9,
+        "patch": {},
+        "ms": 444.43122804164886,
+        "dueMs": 41300,
+        "arrivedMs": 41302.82030594349,
+        "sentMs": 41303.06780195236,
+        "doneMs": 41747.49902999401,
+        "queueMs": 0.24749600887298584,
+        "lagMs": 447.4990299940109,
+        "partial": {
+          "turn": 9,
+          "patch": {},
+          "ms": 630.1342170238495,
+          "dueMs": 39212,
+          "arrivedMs": 39212.653973937035,
+          "sentMs": 39212.87249290943,
+          "doneMs": 39843.00670993328,
+          "queueMs": 0.21851897239685059,
+          "lagMs": 631.006709933281,
+          "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+          "usage": {
+            "prompt_tokens": 657,
+            "completion_tokens": 7,
+            "total_tokens": 664,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null
+            }
+          }
+        },
+        "responseModel": "accounts/fireworks/models/glm-5p3-flash",
+        "usage": {
+          "prompt_tokens": 660,
+          "completion_tokens": 13,
+          "total_tokens": 673,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "reasoning_tokens": 6,
+            "rejected_prediction_tokens": null
+          }
+        }
+      }
+    ]
+  }
+]
