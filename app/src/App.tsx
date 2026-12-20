@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { AlertCircle, ArrowRight, Check, LoaderCircle, Mic, RotateCcw, Share2, Sparkles, Square, X } from 'lucide-react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { AlertCircle, ArrowRight, Presentation as PresentIcon, Check, LoaderCircle, Mic, RotateCcw, Share2, Sparkles, Square, X } from 'lucide-react'
 import { Brand } from './components/Brand'
 import { DiagramCanvas } from './components/DiagramCanvas'
 import { TranscriptPanel } from './components/TranscriptPanel'
@@ -8,7 +8,11 @@ import { getBackendHealth, updateDiagram } from './lib/api'
 import { useSpeechToText } from './lib/useSpeechToText'
 import type { GraphState, ModelId, TranscriptEntry } from './types'
 
+const Presentation = lazy(() => import('./presentation/Presentation'))
+const inPresentation = () => /^\/presentation\/?$/.test(location.pathname)
+
 export default function App() {
+  const [presenting, setPresenting] = useState(inPresentation)
   const [graph, setGraph] = useState<GraphState>({})
   const [entries, setEntries] = useState<TranscriptEntry[]>([])
   const [model, setModel] = useState<ModelId>('kimi-k3p1-pro-ultra')
@@ -116,6 +120,31 @@ export default function App() {
   }
 
   const speech = useSpeechToText(submitThought)
+  // Keep one graph, transcript, queue and share URL while moving through the talk.
+  useEffect(() => {
+    const onRoute = () => {
+      speech.stop()
+      setPresenting(inPresentation())
+    }
+    window.addEventListener('popstate', onRoute)
+    return () => window.removeEventListener('popstate', onRoute)
+  }, [speech.stop])
+
+  function present(enabled: boolean) {
+    speech.stop()
+    history.pushState(null, '', enabled ? '/presentation' : '/')
+    setPresenting(enabled)
+  }
+
+  if (presenting) return (
+    <Suspense fallback={<p>Opening presentation…</p>}>
+      <Presentation onExit={() => present(false)} live={{
+        graph, changedKeys, entries, speech, submitThought, model, setModel,
+        shareUrl: '/share/' + sessionRef.current, error: apiError, githubProof,
+      }} />
+    </Suspense>
+  )
+
   const speechTitle = speech.isListening ? 'Listening… speak naturally' : speech.status === 'requesting' ? 'Waiting for microphone access' : 'Start speaking'
 
   return (
@@ -124,6 +153,7 @@ export default function App() {
         <Brand />
         <div className={`topbar-center backend-${backend}`}><span className="workspace-dot" />{backend === 'ready' ? 'Fireworks connected' : backend === 'missing' ? 'Add FIREWORKS_API_KEY to go live' : backend === 'offline' ? 'Backend offline' : 'Checking model connection'}</div>
         <div className="topbar-actions">
+          <button className="button button-primary present-mode" aria-label="Presentation mode" title="Presentation mode" onClick={() => present(true)}><PresentIcon size={16} /><span>Present</span></button>
           <button className="button button-secondary share-session" onClick={copyShareLink}>{shareCopied ? <Check size={15} /> : <Share2 size={15} />}{shareCopied ? 'Link copied' : 'Share live'}</button>
           <label className="model-select">
             <Sparkles size={15} />

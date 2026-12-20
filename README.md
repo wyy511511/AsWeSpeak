@@ -8,6 +8,10 @@ Built for the **Fireworks Ultra Fast Nexus Hackathon**. This repository contains
 
 [Open the six-model real SSE replay](Speak10/results/2026-12-20-streaming-matrix/index.html) · [Explore the ten scenarios](Speak10/KEY.md) · [Run the benchmark](Speak10/README.md)
 
+## Presentation mode
+
+Run `cd app && npm install && npm run present`, then open [the interactive presentation](http://127.0.0.1:5180/presentation). This command disables automatic transcript pushes. The live architecture demo and Nexus section share the same canvas. Explore the [speaker guide](app/README.md#presentation-mode), [V2 script](presentation/v2.md) and [opening slide](presentation/v2-opening.pptx).
+
 ## Thinking out loud at work
 
 A speaker can hold several branches of a decision in mind at once. A listener hears one sentence at a time. By the time the speaker has followed a side effect to its conclusion, the listener may have lost track of which assumption led there.

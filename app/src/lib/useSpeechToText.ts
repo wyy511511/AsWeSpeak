@@ -43,6 +43,7 @@ export function useSpeechToText(onFinal: (text: string) => void) {
   const audioContextRef = useRef<AudioContext | null>(null)
   const frameRef = useRef<number | null>(null)
   const restartTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const requestRef = useRef(0)
   const activeRef = useRef(false)
   const onFinalRef = useRef(onFinal)
   onFinalRef.current = onFinal
@@ -58,6 +59,7 @@ export function useSpeechToText(onFinal: (text: string) => void) {
   }, [])
 
   const stop = useCallback(() => {
+    requestRef.current += 1
     activeRef.current = false
     if (restartTimerRef.current) clearTimeout(restartTimerRef.current)
     restartTimerRef.current = null
@@ -106,11 +108,17 @@ export function useSpeechToText(onFinal: (text: string) => void) {
       return
     }
 
+    const request = ++requestRef.current
     setStatus('requesting')
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
       })
+      // Changing slides may cancel capture while the browser permission dialog is open.
+      if (request !== requestRef.current) {
+        stream.getTracks().forEach((track) => track.stop())
+        return
+      }
       streamRef.current = stream
       activeRef.current = true
       monitorAudio(stream)
@@ -132,6 +140,7 @@ export function useSpeechToText(onFinal: (text: string) => void) {
         if (final.trim()) onFinalRef.current(final.trim())
       }
       recognition.onerror = (event) => {
+        if (request !== requestRef.current) return
         if (event.error === 'no-speech' || event.error === 'aborted') return
         const denied = event.error === 'not-allowed' || event.error === 'service-not-allowed'
         setStatus(denied ? 'denied' : 'error')
@@ -144,6 +153,7 @@ export function useSpeechToText(onFinal: (text: string) => void) {
         releaseAudio()
       }
       recognition.onend = () => {
+        if (request !== requestRef.current) return
         if (!activeRef.current) return
         restartTimerRef.current = setTimeout(() => {
           try { recognition.start() } catch { activeRef.current = false; setStatus('error') }
@@ -153,6 +163,7 @@ export function useSpeechToText(onFinal: (text: string) => void) {
       recognition.start()
       setStatus('listening')
     } catch (cause) {
+      if (request !== requestRef.current) return
       activeRef.current = false
       releaseAudio()
       const name = cause instanceof DOMException ? cause.name : ''
@@ -167,6 +178,7 @@ export function useSpeechToText(onFinal: (text: string) => void) {
   }, [monitorAudio, releaseAudio, status])
 
   useEffect(() => () => {
+    requestRef.current += 1
     activeRef.current = false
     if (restartTimerRef.current) clearTimeout(restartTimerRef.current)
     recognitionRef.current?.abort()

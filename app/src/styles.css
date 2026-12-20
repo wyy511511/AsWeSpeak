@@ -248,3 +248,12 @@ button:disabled { cursor: not-allowed; opacity: .45; }
   .audience-grid .canvas-panel { height: 440px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+
+@media (max-width: 1110px) {
+  .present-mode span { display: none; }
+  .present-mode { padding: 0 10px; }
+}
+@media (max-width: 400px) {
+  .topbar-actions { gap: 4px; }
+  .topbar { padding-inline: 10px; }
+}

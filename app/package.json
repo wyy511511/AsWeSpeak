@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev": "node server/index.mjs",
+    "present": "GIT_PROOF_PUSH=false PORT=5180 node server/index.mjs",
+    "test:presentation": "node tests/presentation-smoke.mjs",
     "build": "tsc -b && vite build",
     "start": "NODE_ENV=production node server/index.mjs",
     "preview": "vite preview --host 0.0.0.0",

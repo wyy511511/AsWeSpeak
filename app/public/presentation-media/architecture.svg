@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 498" width="1100" height="498" role="img" aria-labelledby="title desc">
+<title id="title">How As We Speak turns speech into a shared visual</title>
+<desc id="desc">Browser speech recognition sends finished phrases to the server. The server asks Fireworks for a graph edit and validates the response. Listeners receive graph updates and can choose a language. A dashed branch shows the proposed streaming voice integration. The development workflow uses Codex and Nexus.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#26795f"/></marker>
+  <style>
+  text{font-family:Arial,sans-serif;font-size:16px;fill:#47635b}
+  .head{font-size:14px;font-weight:bold;letter-spacing:1.8px;fill:#266b59}
+  .name{font-size:20px;font-weight:bold;fill:#123b33}
+  .light{fill:#fff}.lime{fill:#d9f99d}
+  .flow{fill:none;stroke:#26795f;stroke-width:2.2;marker-end:url(#arrow)}
+  </style>
+</defs>
+<rect width="1100" height="498" rx="14" fill="white"/>
+<text x="30" y="34" class="head">LIVE SESSION</text>
+<g fill="#eff5f1">
+  <rect x="30" y="56" width="202" height="96" rx="10"/>
+  <rect x="301" y="56" width="212" height="96" rx="10"/>
+  <rect x="301" y="208" width="212" height="96" rx="10" fill="#164837"/>
+  <rect x="583" y="56" width="194" height="96" rx="10"/>
+  <rect x="844" y="56" width="226" height="96" rx="10" fill="#d9f99d"/>
+  <rect x="844" y="208" width="226" height="96" rx="10"/>
+</g>
+<g text-anchor="middle">
+<text x="131" y="95" class="name">Browser mic</text><text x="131" y="123">Speech recognition</text>
+<text x="407" y="95" class="name">App server</text><text x="407" y="123">Phrase + graph</text>
+<text x="407" y="247" class="name light">Fireworks API</text><text x="407" y="275" class="lime">Ultra-fast inference</text>
+<text x="680" y="95" class="name">Validation</text><text x="680" y="123">Apply graph edit</text>
+<text x="957" y="95" class="name">Live canvas</text><text x="957" y="123">Shared visual</text>
+<text x="957" y="247" class="name">Audience view</text><text x="957" y="275">9 language options</text>
+<text x="811" y="90">SSE</text>
+</g>
+<path d="M232 104H299" class="flow"/><path d="M407 152V206" class="flow"/>
+<path d="M513 256H680V154" class="flow"/><text x="563" y="243">JSON edit</text>
+<path d="M777 104H842" class="flow"/><path d="M957 152V206" class="flow"/>
+<path d="M131 208V154" stroke-dasharray="6 5" class="flow"/>
+<rect x="30" y="208" width="202" height="96" rx="10" stroke="#26795f" stroke-dasharray="6 5" stroke-width="2" fill="#fff"/>
+<text x="131" y="244" class="head" text-anchor="middle">ROADMAP</text>
+<text x="131" y="272" class="name" text-anchor="middle">Streaming voice AI</text>
+<path d="M30 340H1070" stroke="#cbdcd5"/>
+<text x="30" y="375" class="head">DEVELOPMENT</text>
+<g fill="#edf2fa">
+<rect x="30" y="396" width="202" height="72" rx="10"/><rect x="301" y="396" width="212" height="72" rx="10"/>
+<rect x="583" y="396" width="194" height="72" rx="10"/><rect x="844" y="396" width="226" height="72" rx="10"/>
+</g>
+<g text-anchor="middle">
+<text x="131" y="439" class="name">Codex harness</text>
+<text x="407" y="439" class="name">Fireworks Nexus</text>
+<text x="680" y="439" class="name">Kimi K3.1 Pro</text>
+<text x="957" y="439" class="name">UI + Speak10 tests</text>
+</g>
+<path d="M232 432H299" class="flow"/><path d="M513 432H581" class="flow"/><path d="M777 432H842" class="flow"/>
+</svg>

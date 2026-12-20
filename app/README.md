@@ -90,3 +90,17 @@ The Worker is named `as-we-speak` and receives a `workers.dev` URL from your own
 Durable Object history replaces the local JSONL files in this runtime. Automatic local `git commit`/`git push` is intentionally disabled in Workers because Workers cannot run Git or write the repository filesystem. Existing local proof logs remain available when running the Node server.
 
 For the account-independent Pages URL, use `npm run deploy:pages`. It deploys the same application as Pages advanced mode and binds to the `SessionRoom` Durable Object in the `as-we-speak` Worker. The public hostname is `as-we-speak.pages.dev`, with no account-specific `workers.dev` subdomain.
+
+## Presentation mode
+
+After installation, run `npm run present` from this directory on macOS or Linux. Open [the presentation](http://127.0.0.1:5180/presentation) or click **Present** in the workspace. This command disables automatic GitHub publishing for its process. Accepted edits still save locally. A normal server started with `npm run dev` or `npm start` inherits your configured proof logging.
+
+- Click any section on the left, or use the arrow or Page Up / Page Down keys. The toolbar toggles the outline, speaker notes and full screen. Notes are visible on the recording if you leave them open.
+- In **Live architecture**, open **Audience view** in a second window and choose a language. Use your microphone for the live demo. The suggested lines and text box also call the configured Fireworks model. Each submission can incur inference charges.
+- Switching pages stops the mic. The examples use local visuals and saved data, so they leave the presenter graph alone. **Continue the live diagram** resumes the same graph, context and audience URL. Stay in the same tab without refreshing. Reloading starts a new presenter session.
+- **Backup diagram** opens the [prepared architecture](public/presentation-media/architecture.svg) without changing the live diagram. The dashed path shows proposed streaming voice support. The map, financial examples, diagrams, tool previews and benchmark replay can all run from the local server without external services.
+- The latency page reports median response time from [the timed transcript benchmark](../Speak10/results/2026-12-20-streaming-matrix/README.md). The [WebRTC](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API) comparison illustrates why lag matters. The Savings page shows the builder’s Nexus dashboard totals separately from benchmark inference estimates.
+
+The editor previews come from [Excalidraw’s official banner](https://github.com/excalidraw/excalidraw/blob/master/.github/assets/banner-light.png) and [draw.io’s editor guide](https://www.drawio.com/docs/getting-started/). The benchmark illustrations are the [Speak10 reference visuals](../Speak10/visuals/). Keep the repository layout intact for Vite imports.
+
+Run `npm run test:presentation` for the browser checks with simulated inference. Run `npm run build` and then `NODE_ENV=production npm run test:presentation` to check the production assets.
