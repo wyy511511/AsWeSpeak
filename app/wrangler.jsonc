@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aswespeak-live",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-20",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "SESSIONS", "class_name": "SessionRoom" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["SessionRoom"] }
+  ],
+  "rules": [
+    { "type": "Text", "globs": ["**/*.txt"], "fallthrough": true }
+  ],
+  "vars": {
+    "KIMI_MODEL": "accounts/fireworks/routers/kimi-k3p1-pro-ultrafast",
+    "DEEPSEEK_MODEL": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast"
+  }
+}

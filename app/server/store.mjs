@@ -1,9 +1,8 @@
 import { appendFile, mkdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
+import { validSessionId } from '../shared/diagram.mjs'
 
-export function validSessionId(value) {
-  return typeof value === 'string' && /^[a-zA-Z0-9-]{8,64}$/.test(value)
-}
+export { validSessionId } from '../shared/diagram.mjs'
 
 export function createSessionStore(directory) {
   const queues = new Map()

@@ -72,3 +72,19 @@ Click **Share live** in the presenter workspace to copy `/share/<session-id>`. T
 For other devices on the same network, run with `HOST=0.0.0.0` and use the computer's LAN URL. For a public audience, deploy the app behind HTTPS or use a tunnel to port 5173; a `127.0.0.1` link only works on the presenter's computer.
 
 The canvas now supports three model-directed views: semantic graphs, Natural Earth country maps with flows, and financial KPI/chart/table views. The model selects these through `canvas.type` while the server retains the same patch validation rules.
+
+## Deploy to your Cloudflare account
+
+The production Worker uses static Assets for the React build and one Durable Object per session for durable event history and live SSE broadcasts. Diagram inference and translation share the same core modules as the Node server. Node 22.19 or newer is required for Wrangler.
+
+```sh
+nvm use
+npx wrangler login
+npx wrangler secret put FIREWORKS_API_KEY
+npm run check:worker
+npm run deploy
+```
+
+The Worker is named `aswespeak-live` and receives a `workers.dev` URL from your own Cloudflare account. Model IDs are configured in `wrangler.jsonc`; set `TRANSLATION_MODEL` as a Worker variable only if you want a different translation model.
+
+Durable Object history replaces the local JSONL files in this runtime. Automatic local `git commit`/`git push` is intentionally disabled in Workers because Workers cannot run Git or write the repository filesystem. Existing local proof logs remain available when running the Node server.

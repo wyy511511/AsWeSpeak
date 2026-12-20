@@ -11,6 +11,9 @@
     "build": "tsc -b && vite build",
     "start": "NODE_ENV=production node server/index.mjs",
     "preview": "vite preview --host 0.0.0.0",
+    "deploy": "npm run build && wrangler deploy",
+    "cf:dev": "wrangler dev",
+    "check:worker": "tsc -p worker/tsconfig.json",
     "test": "node --test server/*.test.mjs",
     "test:browser": "node tests/browser-smoke.mjs && node tests/audience-smoke.mjs"
   },
@@ -24,6 +27,7 @@
     "world-atlas": "^2.0.2"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@types/d3-geo": "^3.1.1",
     "@types/geojson": "^7946.0.16",
     "@types/react": "^18.3.12",
@@ -32,6 +36,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "playwright": "^1.57.0",
     "typescript": "~5.6.3",
-    "vite": "^6.4.6"
+    "vite": "^6.4.6",
+    "wrangler": "^4.176.0"
   }
 }
