@@ -1,0 +1,15 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "as-we-speak",
+  "pages_build_output_dir": "../dist",
+  "compatibility_date": "2026-12-20",
+  "durable_objects": {
+    "bindings": [
+      { "name": "SESSIONS", "class_name": "SessionRoom", "script_name": "as-we-speak" }
+    ]
+  },
+  "vars": {
+    "KIMI_MODEL": "accounts/fireworks/routers/kimi-k3p1-pro-ultrafast",
+    "DEEPSEEK_MODEL": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast"
+  }
+}
