@@ -1,9 +1,10 @@
-import { useState } from 'react'
-import { ArrowRight, LoaderCircle, Mic, RotateCcw, Sparkles, Square } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { AlertCircle, ArrowRight, LoaderCircle, Mic, RotateCcw, Sparkles, Square, X } from 'lucide-react'
 import { Brand } from './components/Brand'
 import { DiagramCanvas } from './components/DiagramCanvas'
 import { TranscriptPanel } from './components/TranscriptPanel'
 import { demoState, demoTranscript, examplePrompts } from './lib/demo'
+import { getBackendHealth, updateDiagram } from './lib/api'
 import { useSpeechToText } from './lib/useSpeechToText'
 import type { GraphState, ModelId, TranscriptEntry } from './types'
 
@@ -13,29 +14,87 @@ export default function App() {
   const [model, setModel] = useState<ModelId>('kimi-k3p1-pro-ultra')
   const [isExample, setIsExample] = useState(true)
   const [sessionTitle, setSessionTitle] = useState('Visualizing As We Speak')
+  const [changedKeys, setChangedKeys] = useState<Set<string>>(new Set())
+  const [apiError, setApiError] = useState('')
+  const [backend, setBackend] = useState<'checking' | 'ready' | 'missing' | 'offline'>('checking')
+  const graphRef = useRef<GraphState>(demoState)
+  const previousTextRef = useRef(demoTranscript.at(-1)?.text ?? '')
+  const generationRef = useRef(0)
+  const queueRef = useRef<Promise<void>>(Promise.resolve())
+  const abortRef = useRef<AbortController | null>(null)
+
+  useEffect(() => {
+    getBackendHealth()
+      .then((health) => setBackend(health.configured ? 'ready' : 'missing'))
+      .catch(() => setBackend('offline'))
+  }, [])
 
   function resetSession() {
+    generationRef.current += 1
+    abortRef.current?.abort()
+    queueRef.current = Promise.resolve()
+    graphRef.current = {}
+    previousTextRef.current = ''
     setGraph({})
     setEntries([])
+    setChangedKeys(new Set())
+    setApiError('')
     setIsExample(false)
     setSessionTitle('Untitled session')
   }
 
   function loadExample() {
+    generationRef.current += 1
+    abortRef.current?.abort()
+    queueRef.current = Promise.resolve()
+    graphRef.current = demoState
+    previousTextRef.current = demoTranscript.at(-1)?.text ?? ''
     setGraph(demoState)
     setEntries(demoTranscript)
+    setChangedKeys(new Set())
+    setApiError('')
     setIsExample(true)
     setSessionTitle('Visualizing As We Speak')
   }
 
   function submitThought(text: string) {
     if (isExample) resetSession()
-    setEntries((current) => [...current, {
-      id: crypto.randomUUID(),
-      text,
-      createdAt: new Date(),
-      status: 'processing',
-    }])
+    const id = crypto.randomUUID()
+    const generation = generationRef.current
+    const selectedModel = model
+    setEntries((current) => [...current, { id, text, createdAt: new Date(), status: 'processing' }])
+    setApiError('')
+
+    queueRef.current = queueRef.current.then(async () => {
+      if (generation !== generationRef.current) return
+      const controller = new AbortController()
+      abortRef.current = controller
+      try {
+        const result = await updateDiagram({
+          text,
+          previousText: previousTextRef.current,
+          state: graphRef.current,
+          model: selectedModel,
+        }, controller.signal)
+        if (generation !== generationRef.current) return
+        graphRef.current = result.state
+        previousTextRef.current = text
+        setGraph(result.state)
+        setChangedKeys(new Set(Object.keys(result.patch)))
+        setEntries((current) => current.map((entry) => entry.id === id
+          ? { ...entry, status: 'done', latencyMs: result.latencyMs }
+          : entry))
+        setBackend('ready')
+      } catch (error) {
+        if (generation !== generationRef.current || (error instanceof DOMException && error.name === 'AbortError')) return
+        const message = error instanceof Error ? error.message : 'Couldn’t update the canvas. Please try again.'
+        setApiError(message)
+        setEntries((current) => current.map((entry) => entry.id === id ? { ...entry, status: 'error' } : entry))
+        if (message.includes('FIREWORKS_API_KEY')) setBackend('missing')
+      } finally {
+        if (generation === generationRef.current) abortRef.current = null
+      }
+    })
   }
 
   const speech = useSpeechToText(submitThought)
@@ -45,7 +104,7 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         <Brand />
-        <div className="topbar-center"><span className="workspace-dot" />Personal workspace</div>
+        <div className={`topbar-center backend-${backend}`}><span className="workspace-dot" />{backend === 'ready' ? 'Fireworks connected' : backend === 'missing' ? 'Add FIREWORKS_API_KEY to go live' : backend === 'offline' ? 'Backend offline' : 'Checking model connection'}</div>
         <div className="topbar-actions">
           <label className="model-select">
             <Sparkles size={15} />
@@ -74,7 +133,7 @@ export default function App() {
 
         <div className="workspace-grid">
           <div className="canvas-column">
-            <DiagramCanvas state={graph} isExample={isExample} />
+            <DiagramCanvas state={graph} changedKeys={changedKeys} isExample={isExample} />
             <section className="voice-dock" aria-label="Voice controls">
               <button
                 className={`mic-button ${speech.isListening ? 'listening' : ''}`}
@@ -100,6 +159,7 @@ export default function App() {
           <TranscriptPanel entries={entries} interim={speech.interim} onSubmit={submitThought} />
         </div>
       </main>
+      {apiError && <div className="error-toast" role="alert"><AlertCircle size={17} /><span>{apiError}</span><button className="icon-button" onClick={() => setApiError('')} aria-label="Dismiss error"><X size={15} /></button></div>}
       <footer className="app-footer"><span>Think out loud. We’ll draw the connections.</span><span>Speech → meaning → visual</span></footer>
     </div>
   )

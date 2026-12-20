@@ -2,9 +2,11 @@
 
 **Turn a spoken explanation into a diagram that changes as the speaker thinks out loud.**
 
+> The live microphone app is now available in [`app/`](app/). Run it with `cd app && npm install && npm run dev`, and see [the app guide](app/README.md) for Fireworks API setup.
+
 Built for the **Fireworks Ultra Fast Nexus Hackathon**. This repository contains Speak10, a benchmark and an offline viewer for testing whether a model can keep a diagram accurate as an explanation unfolds.
 
-[Explore the ten scenarios](Speak10/KEY.md) · [Open the answer cards](Speak10/Speak10_Answers.pdf) · [Run the benchmark](Speak10/README.md)
+[Open the six-model real SSE replay](Speak10/results/2026-12-20-streaming-matrix/index.html) · [Explore the ten scenarios](Speak10/KEY.md) · [Run the benchmark](Speak10/README.md)
 
 ## Thinking out loud at work
 
@@ -50,4 +52,4 @@ For a **Fireworks Standard vs. Ultra-fast** comparison, run both modes on the sa
 
 ### Scope
 
-This prototype uses timed text replay. Live runs send separate requests to Fireworks and score structured JSON edits. The SVGs are hand-designed examples of the intended visual state. Microphone capture, speech recognition, and rendering arbitrary model predictions are outside the current benchmark.
+The core benchmark uses timed text replay and scores structured JSON edits. The capture runner additionally records real Fireworks SSE deltas and renders every predicted state in headless Chrome, saving all 876 response SVGs for the six-model matrix. Microphone capture, speech recognition and physical-display latency remain outside this benchmark.

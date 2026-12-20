@@ -1,0 +1,53 @@
+# As We Speak live app
+
+A live microphone-to-diagram workspace powered by Fireworks AI. The browser captures speech; the Node server keeps the Fireworks key private and applies validated model patches to a semantic graph.
+
+## Run locally
+
+Requires Node.js 18 or newer. Chrome or Edge is recommended for browser speech recognition. Microphone access requires `localhost` or HTTPS.
+
+```sh
+cd app
+npm install
+cp .env.example .env
+# Edit .env and add FIREWORKS_API_KEY.
+npm run dev
+```
+
+Open **http://127.0.0.1:5173**. Click **Start speaking**, allow microphone access, and explain a system or process. Interim speech stays in the transcript; only final phrases are sent to the selected model. You can also type into the transcript composer.
+
+The model menu includes:
+
+- Kimi K3.1 Pro Ultra (`accounts/fireworks/routers/kimi-k3p1-pro-ultrafast`)
+- DeepSeek V4.1 Flash Ultra (`accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast`)
+
+Override their IDs with `KIMI_MODEL` and `DEEPSEEK_MODEL` if your Fireworks deployment uses different aliases. API keys must remain in `.env`, never in a `VITE_` variable or client code.
+
+## API
+
+`GET /api/health` reports whether the server is configured and returns the public model menu.
+
+`POST /api/diagram` accepts JSON:
+
+```json
+{
+  "text": "The client sends requests to the API gateway.",
+  "previousText": "",
+  "state": {},
+  "model": "kimi-k3p1-pro-ultra"
+}
+```
+
+It returns the accepted `patch`, the complete validated `state`, resolved model ID, latency, and token usage. Request bodies are limited to 64 KiB, state to 256 fields, and model patches to 32 fields. Upstream requests time out after 30 seconds.
+
+## Production and checks
+
+```sh
+npm test
+npm run build
+npm start
+```
+
+`npm start` serves the built frontend and API from the same origin. The development command runs Vite middleware and the API on one port as well.
+
+Browser speech recognition is provided by the browser and may use its own speech service. No audio is sent to the As We Speak Node server or Fireworks; only final transcript text is sent for diagram generation.
