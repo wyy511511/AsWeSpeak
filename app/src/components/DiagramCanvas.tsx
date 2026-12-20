@@ -1,11 +1,14 @@
 import { useMemo, useState } from 'react'
 import { Download, Maximize2, Minus, Plus } from 'lucide-react'
 import type { GraphState } from '../types'
+import { GeographyCanvas } from './GeographyCanvas'
+import { FinanceCanvas } from './FinanceCanvas'
 
 interface DiagramCanvasProps {
   state: GraphState
   changedKeys?: Set<string>
   isExample?: boolean
+  translate?: (text: string) => string
 }
 
 interface NodeLayout {
@@ -99,9 +102,11 @@ function edgePath(from: NodeLayout, to: NodeLayout) {
   return `M ${startX} ${from.y} C ${startX + curve} ${from.y}, ${endX - curve} ${to.y}, ${endX} ${to.y}`
 }
 
-export function DiagramCanvas({ state, changedKeys = new Set(), isExample = false }: DiagramCanvasProps) {
+export function DiagramCanvas({ state, changedKeys = new Set(), isExample = false, translate = (text) => text }: DiagramCanvasProps) {
   const [zoom, setZoom] = useState(1)
   const graph = useMemo(() => layoutGraph(state), [state])
+  if (state['canvas.type'] === 'map') return <GeographyCanvas state={state} changedKeys={changedKeys} translate={translate} />
+  if (state['canvas.type'] === 'finance') return <FinanceCanvas state={state} translate={translate} />
   const viewWidth = graph.width / zoom
   const viewHeight = graph.height / zoom
   const viewX = (graph.width - viewWidth) / 2
@@ -168,7 +173,7 @@ export function DiagramCanvas({ state, changedKeys = new Set(), isExample = fals
                     <path d={path} markerEnd={`url(#${fresh ? 'arrow-fresh' : 'arrow'})`} />
                     <g transform={`translate(${middleX} ${middleY})`}>
                       <rect x={-(edge.label.length * 3.4 + 12)} y="-11" width={edge.label.length * 6.8 + 24} height="22" rx="6" />
-                      <text textAnchor="middle" dominantBaseline="central">{edge.label}</text>
+                      <text textAnchor="middle" dominantBaseline="central">{translate(edge.label)}</text>
                     </g>
                   </g>
                 )
@@ -181,7 +186,7 @@ export function DiagramCanvas({ state, changedKeys = new Set(), isExample = fals
                   <g key={node.id} className={fresh ? 'node fresh' : 'node'} transform={`translate(${node.x - NODE_WIDTH / 2} ${node.y - NODE_HEIGHT / 2})`}>
                     <rect width={NODE_WIDTH} height={NODE_HEIGHT} rx="8" />
                     <circle cx="20" cy="22" r="4" />
-                    <text className="node-label" x={NODE_WIDTH / 2} y="27" textAnchor="middle">{node.label}</text>
+                    <text className="node-label" x={NODE_WIDTH / 2} y="27" textAnchor="middle">{translate(node.label)}</text>
                     <text className="node-type" x={NODE_WIDTH / 2} y="47" textAnchor="middle">{node.rank === 0 ? 'INPUT' : node.rank === Math.max(...[...graph.layouts.values()].map((item) => item.rank)) ? 'OUTPUT' : 'PROCESS'}</text>
                   </g>
                 )

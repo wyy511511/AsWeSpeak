@@ -64,12 +64,21 @@ try {
     requests.push(input)
     const first = { 'Client>API Gateway': 'sends requests' }
     const second = { 'API Gateway>Billing': 'forwards' }
-    const patch = requests.length === 1 ? first : requests.length === 2 ? second : {}
+    let patch = requests.length === 1 ? first : requests.length === 2 ? second : {}
+    let nextState = { ...input.state, ...patch }
+    if (input.text === 'Show financial results.') {
+      patch = { 'canvas.type': 'finance', 'canvas.title': 'FY26 revenue', 'canvas.unit': 'USD billions', 'metric.Total revenue': '$245B', 'series.Cloud.Revenue': '120', 'series.Cloud.Growth': '21%', 'series.Productivity.Revenue': '80', 'series.Productivity.Growth': '14%' }
+      nextState = patch
+    }
+    if (input.text === 'Show a trade map.') {
+      patch = { 'canvas.type': 'map', 'canvas.title': 'Global trade', 'geo.China': 'Exporter', 'geo.Germany': 'Importer', 'geo.United States': 'Importer', 'China>Germany': 'ships goods', 'China>United States': 'ships goods' }
+      nextState = patch
+    }
     await new Promise((resolve) => setTimeout(resolve, 80))
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
-      body: JSON.stringify({ patch, state: { ...input.state, ...patch }, model: 'test-model', latencyMs: 123, usage: null }),
+      body: JSON.stringify({ patch, state: nextState, model: 'test-model', latencyMs: 123, usage: null, proof: { sequence: requests.length, github: 'disabled' } }),
     })
   })
 
@@ -94,6 +103,17 @@ try {
   assert.equal(await page.locator('.node').count(), 3)
   assert.deepEqual(requests[1].state, { 'Client>API Gateway': 'sends requests' })
   assert.equal(requests[1].previousText, 'The client sends requests to the API gateway.')
+
+  await page.getByLabel('Or type a thought').fill('Show financial results.')
+  await page.getByLabel('Or type a thought').press('Enter')
+  await page.getByText('FY26 revenue', { exact: true }).waitFor()
+  assert.equal(await page.locator('.finance-table tbody tr').count(), 2)
+  assert.equal(await page.locator('.kpi').count(), 1)
+  await page.getByLabel('Or type a thought').fill('Show a trade map.')
+  await page.getByLabel('Or type a thought').press('Enter')
+  await page.getByText('Global trade', { exact: true }).waitFor()
+  assert.equal(await page.locator('.map-place').count(), 3)
+  assert.equal(await page.locator('.map-routes path').count(), 2)
 
   await page.locator('.mic-button').click()
   await page.getByText('Listening… speak naturally').waitFor()

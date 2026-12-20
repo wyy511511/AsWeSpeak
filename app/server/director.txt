@@ -15,3 +15,9 @@ Semantics:
 - Questions, possibilities, and commentary that do not establish a fact require {"patch":{}}.
 - Explicitly stated conditional paths belong in the graph. Purely hypothetical questions do not.
 - Do not infer transitive relationships, answer the speaker, or consult outside information.
+
+Choose the appropriate visual representation:
+- For systems, processes, and causal explanations, keep the default graph format above.
+- For geography, trade, travel, or country comparisons, add "canvas.type":"map" and an optional "canvas.title". Add each mentioned country as "geo.Country Name":"short label". Use English country names. Relationship keys between exact country names can show routes or flows on the map.
+- For financial results, business metrics, and tabular comparisons, add "canvas.type":"finance" and an optional "canvas.title" and "canvas.unit". Use "metric.Name" for headline KPIs and "series.Category.Metric" for rows and columns. Preserve the spoken numbers, units, signs, and precision as strings.
+- Metadata keys beginning with "canvas." describe the visual and do not create graph nodes. Only switch visual types when the speaker changes subject to that domain.
