@@ -56,3 +56,11 @@ npm start
 The browser smoke test starts its own server on port 5197. It uses installed Chrome when available; otherwise run `npx playwright install chromium` first.
 
 Browser speech recognition is provided by the browser and may use its own speech service. No audio is sent to the As We Speak Node server or Fireworks; only final transcript text is sent for diagram generation.
+
+## Local history and GitHub proof
+
+Every accepted update is appended to `app/data/sessions/<session-id>.jsonl`. Each row includes the original text, previous context, input state, selected model, returned patch, complete resulting state, token usage, latency, sequence number, and timestamp. This file-backed event log is sufficient for a local demo and gives you an auditable history without running a database server.
+
+Set `GIT_PROOF_PUSH=true` in `.env` or the existing `Speak10/.env` to serialize a `git commit` and `git push origin HEAD` after each saved update. Only the corresponding session JSONL file is staged. Pushes run asynchronously and never block the canvas response. **Session transcripts may contain sensitive speech; enable this only when you intend to publish them.**
+
+For multi-user accounts, concurrent server processes, search, or hosted deployment, replace this module with PostgreSQL or SQLite. The JSONL store intentionally supports one local Node process.

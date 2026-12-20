@@ -45,6 +45,7 @@ export function TranscriptPanel({ entries, interim = '', onSubmit, disabled = fa
             </div>
             <p>{entry.text}</p>
             {entry.latencyMs !== undefined && <span className="entry-latency">Canvas updated in {entry.latencyMs} ms</span>}
+            {entry.proof && <span className="entry-proof">Proof #{entry.proof.sequence} · {entry.proof.github === 'queued' ? 'GitHub push queued' : 'Saved locally'}</span>}
             {entry.status === 'error' && <span className="entry-error">Couldn’t update the canvas. Try again.</span>}
           </article>
         ))}

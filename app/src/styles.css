@@ -124,8 +124,9 @@ button:disabled { cursor: not-allowed; opacity: .45; }
 .entry-meta time { margin-left: auto; }
 .entry-meta svg { color: #71937d; }
 .transcript-entry p { margin: 9px 0 0; color: #3a4941; font-size: 12px; line-height: 1.65; }
-.entry-latency, .entry-error { display: block; margin-top: 9px; font-size: 9px; }
+.entry-latency, .entry-error, .entry-proof { display: block; margin-top: 9px; font-size: 9px; }
 .entry-latency { color: #89a08e; }
+.entry-proof { margin-top: 4px; color: #9a8b63; }
 .entry-error { color: #b45749; }
 .spin { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }

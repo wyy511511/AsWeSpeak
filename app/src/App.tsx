@@ -17,7 +17,9 @@ export default function App() {
   const [changedKeys, setChangedKeys] = useState<Set<string>>(new Set())
   const [apiError, setApiError] = useState('')
   const [backend, setBackend] = useState<'checking' | 'ready' | 'missing' | 'offline'>('checking')
+  const [githubProof, setGithubProof] = useState(false)
   const graphRef = useRef<GraphState>(demoState)
+  const sessionRef = useRef(crypto.randomUUID())
   const previousTextRef = useRef(demoTranscript.at(-1)?.text ?? '')
   const generationRef = useRef(0)
   const queueRef = useRef<Promise<void>>(Promise.resolve())
@@ -25,7 +27,7 @@ export default function App() {
 
   useEffect(() => {
     getBackendHealth()
-      .then((health) => setBackend(health.configured ? 'ready' : 'missing'))
+      .then((health) => { setBackend(health.configured ? 'ready' : 'missing'); setGithubProof(health.proof.github) })
       .catch(() => setBackend('offline'))
   }, [])
 
@@ -35,6 +37,7 @@ export default function App() {
     queueRef.current = Promise.resolve()
     graphRef.current = {}
     previousTextRef.current = ''
+    sessionRef.current = crypto.randomUUID()
     setGraph({})
     setEntries([])
     setChangedKeys(new Set())
@@ -49,6 +52,7 @@ export default function App() {
     queueRef.current = Promise.resolve()
     graphRef.current = demoState
     previousTextRef.current = demoTranscript.at(-1)?.text ?? ''
+    sessionRef.current = crypto.randomUUID()
     setGraph(demoState)
     setEntries(demoTranscript)
     setChangedKeys(new Set())
@@ -62,6 +66,7 @@ export default function App() {
     const id = crypto.randomUUID()
     const generation = generationRef.current
     const selectedModel = model
+    const sessionId = sessionRef.current
     setEntries((current) => [...current, { id, text, createdAt: new Date(), status: 'processing' }])
     setApiError('')
 
@@ -75,6 +80,7 @@ export default function App() {
           previousText: previousTextRef.current,
           state: graphRef.current,
           model: selectedModel,
+          sessionId,
         }, controller.signal)
         if (generation !== generationRef.current) return
         graphRef.current = result.state
@@ -82,7 +88,7 @@ export default function App() {
         setGraph(result.state)
         setChangedKeys(new Set(Object.keys(result.patch)))
         setEntries((current) => current.map((entry) => entry.id === id
-          ? { ...entry, status: 'done', latencyMs: result.latencyMs }
+          ? { ...entry, status: 'done', latencyMs: result.latencyMs, proof: result.proof }
           : entry))
         setBackend('ready')
       } catch (error) {
@@ -127,7 +133,7 @@ export default function App() {
             {isExample
               ? <button className="example-badge" onClick={loadExample} title="Reload example">INTERACTIVE EXAMPLE</button>
               : <span className="live-badge">READY</span>}
-            <span>Semantic updates, one thought at a time</span>
+            <span>{githubProof ? 'Local + GitHub proof logging' : 'Local proof logging'}</span>
           </div>
         </section>
 

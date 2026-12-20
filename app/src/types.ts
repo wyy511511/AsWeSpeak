@@ -7,4 +7,5 @@ export interface TranscriptEntry {
   createdAt: Date
   status: 'processing' | 'done' | 'error'
   latencyMs?: number
+  proof?: { sequence: number; github: 'queued' | 'disabled' }
 }

@@ -6,6 +6,7 @@ export interface DiagramResponse {
   model: string
   latencyMs: number
   usage: unknown
+  proof: { sequence: number; github: 'queued' | 'disabled' }
 }
 
 export async function updateDiagram(input: {
@@ -13,6 +14,7 @@ export async function updateDiagram(input: {
   previousText: string
   state: GraphState
   model: ModelId
+  sessionId: string
 }, signal?: AbortSignal): Promise<DiagramResponse> {
   const response = await fetch('/api/diagram', {
     method: 'POST',
@@ -28,5 +30,5 @@ export async function updateDiagram(input: {
 export async function getBackendHealth() {
   const response = await fetch('/api/health', { headers: { Accept: 'application/json' } })
   if (!response.ok) throw new Error('Backend unavailable')
-  return response.json() as Promise<{ status: string; configured: boolean }>
+  return response.json() as Promise<{ status: string; configured: boolean; proof: { local: boolean; github: boolean } }>
 }

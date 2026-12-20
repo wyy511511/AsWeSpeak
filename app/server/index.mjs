@@ -4,11 +4,15 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { publicModels } from './config.mjs'
 import { DiagramError, requestDiagram } from './diagram.mjs'
+import { createSessionStore } from './store.mjs'
+import { createProofPublisher } from './proof.mjs'
 
 const production = process.env.NODE_ENV === 'production'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const port = Number(process.env.PORT || 5173)
 const host = process.env.HOST || '127.0.0.1'
+const store = createSessionStore(path.join(root, 'data', 'sessions'))
+const publisher = createProofPublisher({ repoRoot: path.resolve(root, '..') })
 const vite = production ? null : await (await import('vite')).createServer({
   root,
   server: { middlewareMode: true, port, hmr: { port: port + 1, clientPort: port + 1 } },
@@ -38,7 +42,7 @@ async function readJson(request) {
 
 async function handleApi(request, response, url) {
   if (url.pathname === '/api/health' && request.method === 'GET') {
-    json(response, 200, { status: 'ok', configured: Boolean(process.env.FIREWORKS_API_KEY), models: publicModels })
+    json(response, 200, { status: 'ok', configured: Boolean(process.env.FIREWORKS_API_KEY), models: publicModels, proof: { local: true, github: publisher.enabled } })
     return true
   }
   if (url.pathname !== '/api/diagram') return false
@@ -52,7 +56,10 @@ async function handleApi(request, response, url) {
       throw new DiagramError('Use Content-Type: application/json.', 415, 'UNSUPPORTED_MEDIA_TYPE')
     }
     const input = await readJson(request)
-    json(response, 200, await requestDiagram(input))
+    const result = await requestDiagram(input)
+    const { event } = await store.append(input, result)
+    publisher.publish(event)
+    json(response, 200, { ...result, proof: { sequence: event.sequence, github: publisher.enabled ? 'queued' : 'disabled' } })
   } catch (error) {
     if (error?.name === 'AbortError') return true
     if (!(error instanceof DiagramError)) console.error('Diagram request failed:', error)
@@ -100,10 +107,12 @@ const server = http.createServer(async (request, response) => {
 server.listen(port, host, () => {
   console.log(`\nAs We Speak is ready at http://${host}:${port}`)
   console.log(process.env.FIREWORKS_API_KEY ? 'Fireworks API key loaded.' : 'Add FIREWORKS_API_KEY to app/.env to enable live models.')
+  console.log(publisher.enabled ? 'Local proof logging + automatic GitHub commits enabled.' : 'Local proof logging enabled. Set GIT_PROOF_PUSH=true for GitHub commits.')
 })
 
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.on(signal, async () => {
+    await publisher.flush()
     await vite?.close()
     server.close(() => process.exit(0))
   })

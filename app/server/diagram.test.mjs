@@ -7,6 +7,7 @@ const baseInput = {
   previousText: '',
   state: {},
   model: 'kimi-k3p1-pro-ultra',
+  sessionId: 'test-session-0001',
 }
 
 function modelResponse(patch) {

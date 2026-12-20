@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { models } from './config.mjs'
+import { validSessionId } from './store.mjs'
 
 const director = await readFile(new URL('./director.txt', import.meta.url), 'utf8')
 const endpoint = 'https://api.fireworks.ai/inference/v1/chat/completions'
@@ -61,6 +62,7 @@ function validateInput(input) {
     throw new DiagramError('Previous text must be a string of at most 4,000 characters.')
   }
   if (!Object.hasOwn(models, input.model)) throw new DiagramError('Choose an available model.')
+  if (!validSessionId(input.sessionId)) throw new DiagramError('A valid session ID is required.')
   validateState(input.state)
 }
 
