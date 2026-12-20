@@ -14,3 +14,6 @@ scores-*.json
 /project-context/originals/
 /Speak10.html
 /Speak10_Answers.pdf
+
+# Local inference traces and rendered frames
+/Speak10/recordings/

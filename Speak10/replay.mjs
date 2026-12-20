@@ -16,12 +16,13 @@ export function timeline(turns, speed) {
 
 // Arm all arrivals before starting inference. Only the consumer waits for the
 // previous request, so each event sees the latest committed diagram in order.
-export async function replay(c, {speed=1, serial=false, ask, onArrival=()=>{}, onResult=()=>{}}) {
+export async function replay(c, {speed=1, serial=false, ask, onStart=()=>{}, onArrival=()=>{}, onResult=()=>{}}) {
   const events = serial
     ? c.turns.map(t=>({turn:t.turn, phase:'final', segment:t.text}))
     : timeline(c.turns, speed)
   const start = performance.now()
   const now = () => performance.now() - start
+  onStart(start)
   const timers = []
   const arrivals = serial ? [] : events.map(event => new Promise(resolve => {
     timers.push(setTimeout(() => {
@@ -60,7 +61,7 @@ export async function replay(c, {speed=1, serial=false, ask, onArrival=()=>{}, o
         turns.push(item)
         previous = segment
       }
-      onResult(phase, item, turns)
+      onResult(phase, item, turns, state)
     }
     return turns
   } finally {
