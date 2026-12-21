@@ -1,28 +1,20 @@
 # Future goals
 
-**Let the speaker think out loud in their own language while each listener follows the same diagram in theirs.** When the speaker mentions a familiar screenshot, bring it into the explanation at the right moment.
+## ✅ Completed · One conversation, nine audience languages
 
-## Where the app stands
+Each listener can open [Share live](../app/README.md#live-audience-links) and choose English, Simplified Chinese, Spanish, French, German, Japanese, Korean, Portuguese or Hindi. The server translates transcript text and visual labels while preserving the shared graph. Listeners can switch languages independently during a talk.
 
-The current demo supports English speech and [nine audience display languages](../app/README.md#live-audience-links). The next step is to let the speaker choose an input language independently.
+For example, a presenter can explain a system in English while a buyer follows the diagram in Chinese. When the presenter changes “mobile app” to “web app,” both views follow the same correction.
 
-- [Speech input](../app/src/lib/useSpeechToText.ts) uses the browser's `SpeechRecognition` or `webkitSpeechRecognition`, currently fixed to `en-US`. The separate microphone stream drives the level meter. The browser may use its own speech service.
-- [The live app](../app/src/App.tsx) displays interim text and queues only finalized phrases for diagram updates. The app sends text and graph context to its server, which calls Fireworks. The app does not forward microphone audio to Fireworks. Typed input is also available.
-- [The streaming benchmark](../Speak10/results/2026-12-20-streaming-matrix/README.md) replays timed text and tests both partial and final requests. Its timings exclude speech recognition, so they cannot tell us how well the microphone experience works.
-
-## One conversation, several display languages
-
-In a design review, a Mandarin speaker explains that the mobile app sends orders to the order service. An English-speaking listener sees **Mobile app → sends orders to → Order service**. A Chinese-speaking listener sees the same nodes and connection in Chinese. The speaker corrects “mobile app” to “web app.” Both views replace the same node and keep the order service in place.
-
-Add a spoken language selector to the presenter workspace. Test a correction on two audience devices while one listener changes display languages.
-
-- Keep a single committed graph. The [server currently validates ASCII keys](../app/shared/diagram.mjs), and [the canvas](../app/src/components/DiagramCanvas.tsx) often uses those keys as labels. Give entities stable IDs and localize node labels, edge verbs and captions separately. Preserve product names, numbers, units and arrow directions.
-- Apply a correction to the graph once. Attach translations to that revision so a late translation cannot restore a removed connection. If a translation is still pending, show the original wording and keep the diagram stable.
-- Test the same sequence in both directions, including a question that should leave the drawing unchanged. Ask listeners which component receives orders after the correction. Check whether they can answer before the next step depends on it.
-
-## Multilingual streaming Voice AI
+## 🌟🌟🌟🌟🌟 Multilingual streaming Voice AI
 
 **The next experiment goes beyond the Buildathon demo.** We want to find out whether a dedicated multilingual recognizer improves the accuracy of live diagrams and slides enough to justify any extra delay. The current browser recognizer can mishear a product name, lose a correction or wait through a pause before finalizing a phrase. We have yet to measure how often these errors reach the audience.
+
+### Current speech input
+
+[Browser speech recognition](../app/src/lib/useSpeechToText.ts) currently uses US English. [The live app](../app/src/App.tsx) displays interim text and sends only finalized phrases and graph context to the server. The browser may use its own speech service. The app does not forward microphone audio to Fireworks.
+
+The next step is to let the speaker choose an input language independently of each listener’s display language.
 
 ### Proposed cascaded design
 

@@ -2,7 +2,7 @@
 
 **Turn a spoken explanation into a diagram or slide that changes as you think out loud.** When a buyer asks a question you didn’t prepare a slide for, you can draw the answer by talking. Each listener can follow the same live canvas in their own language.
 
-**[Try the live demo](https://as-we-speak.pages.dev/)** · [Explore all ten cases](Speak10/KEY.md) · [Compare actual results](Speak10/CASES.md) · [Replay a run](#replay-a-run-without-an-api-key) · [Roadmap](#roadmap)
+**[Try Live Product Demo](https://as-we-speak.pages.dev/)** · [Explore all ten cases](Speak10/KEY.md) · [Compare actual results](Speak10/CASES.md) · [Replay a run](#replay-a-run-without-an-api-key) · [Roadmap](project-context/futuregoal.md)
 
 The hosted demo has limited Fireworks API credit. You can speak or type to edit a real diagram or slide without your own key while credits last. Uptime and credit availability aren’t guaranteed. If the demo is offline or out of credit, [bring your own key](#bring-your-own-key) or [watch a recorded run](#replay-a-run-without-an-api-key).
 
@@ -10,12 +10,30 @@ The hosted demo has limited Fireworks API credit. You can speak or type to edit 
 
 A speaker can explore an alternative, correct a detail and come back to the original plan in three sentences. The audience has to remember which parts still hold. As We Speak keeps that picture on screen and updates it as the explanation unfolds.
 
-| Who is listening? | Where the explanation gets hard | What to watch |
-| --- | --- | --- |
-| A buyer in a technical demo | “You moved reads to the new database. Where do writes go?” | [Stripe migration](Speak10/KEY.md#04-stripe--move-a-live-database) keeps the two paths separate through a question and a reversal. |
-| A student following a science lesson | “If rain soaks into the ground, how does it get back to the river?” | [USGS water cycle](Speak10/KEY.md#06-usgs--one-storm-three-return-paths) splits one rainfall into two paths and reconnects them downstream. |
-| An investor listening to a founder | “Both channels improved. How did overall conversion fall?” | [Founder pitch](Speak10/KEY.md#08-cohort-lab--every-channel-improved-did-we) shows how the share of signups changed. |
-| An analyst on an earnings call | “Should I add Microsoft Cloud to the three segments?” | [Microsoft earnings](Speak10/KEY.md#10-microsoft--one-quarter-two-cloud-numbers) keeps overlapping metrics and next-quarter guidance separate from reported revenue. |
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Technical sales</strong> · <a href="Speak10/KEY.md#02-livekit--the-reply-that-never-played">LiveKit</a><br>
+      <a href="Speak10/visuals/02.svg"><img src="Speak10/visuals/02.svg" width="100%" alt="LiveKit voice agent buffering a draft and releasing only approved audio"></a>
+    </td>
+    <td width="50%" align="center">
+      <strong>Education</strong> · <a href="Speak10/KEY.md#06-usgs--one-storm-three-return-paths">USGS</a><br>
+      <a href="Speak10/visuals/06.svg"><img src="Speak10/visuals/06.svg" width="100%" alt="Rainfall returning to the water cycle through surface runoff, groundwater and plants"></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Investor pitches</strong> · <a href="Speak10/KEY.md#08-cohort-lab--every-channel-improved-did-we">Sample startup</a><br>
+      <a href="Speak10/visuals/08.svg"><img src="Speak10/visuals/08.svg" width="100%" alt="Two channels improve while a shift in signup mix lowers overall conversion"></a>
+    </td>
+    <td width="50%" align="center">
+      <strong>Earnings calls</strong> · <a href="Speak10/KEY.md#10-microsoft--one-quarter-two-cloud-numbers">Microsoft FY25 Q4</a><br>
+      <a href="Speak10/visuals/10.svg"><img src="Speak10/visuals/10.svg" width="100%" alt="Microsoft quarterly revenue, cloud metrics and next-quarter guidance"></a>
+    </td>
+  </tr>
+</table>
+
+*Select a reference visual to enlarge it, or follow the case name to see the script and expected edits.*
 
 For an interview or keynote rehearsal, explain a project once and look at the resulting canvas. Can someone trace the decision you made, the alternative you ruled out and the impact of your work?
 
@@ -23,9 +41,7 @@ For an interview or keynote rehearsal, explain a project once and look at the re
 
 In our sample founder pitch, self-serve conversion rose from 10% to 15% and sales-led conversion rose from 40% to 50%. Yet overall conversion **fell from 37% to 18.5%**. The lower-converting channel went from 10% to 90% of signups. When the founder asks whether to report a simple average of 32.5%, the recorded edit leaves the underlying counts unchanged.
 
-![Reference slide showing the shift in signup mix and conversion across both quarters](Speak10/visuals/08.svg)
-
-*Prepared reference slide for case 08, using synthetic figures. Compare the [turn-by-turn answer key](Speak10/KEY.md#08-cohort-lab--every-channel-improved-did-we) with the [recorded DeepSeek table at turn 6](Speak10/results/2026-12-20-streaming-matrix/deepseek-1214-ultra/frames/08-06-final.svg).*
+Compare the [sample pitch script](Speak10/KEY.md#08-cohort-lab--every-channel-improved-did-we) with the [recorded DeepSeek table at turn 6](Speak10/results/2026-12-20-streaming-matrix/deepseek-1214-ultra/frames/08-06-final.svg).
 
 ## Explore the ten benchmark tasks
 
@@ -100,10 +116,8 @@ For live editing, set `FIREWORKS_API_KEY` in a local `app/.env` using [the examp
 
 [Architecture diagram](app/public/presentation-media/fireworks-flow.svg) · [Benchmark runner and scoring](Speak10/README.md) · [Project context](project-context/README.md)
 
-## Roadmap
+## [Roadmap](project-context/futuregoal.md)
 
 **Our next step is to improve accuracy from speech to screen.** The live demo relies on the browser’s English speech recognition. If it hears “fifty” when a founder says “fifteen,” even a perfectly executed edit can put the wrong number on the slide. Speak10 starts with timed text, so its scores leave this part of the experience unmeasured.
 
-After the Buildathon, we plan to compare browser recognition with a cascaded Voice AI pipeline that streams multilingual speech into the existing editor. Can a listener see the right number in their own language before the speaker uses it to make the next point? We’ll measure visual accuracy, end-to-end latency and how often listeners need the speaker to repeat a detail.
-
-[Explore the proposed pipeline and evaluation plan](project-context/futuregoal.md#multilingual-streaming-voice-ai)
+[🌟🌟🌟🌟🌟 Multilingual streaming Voice AI](project-context/futuregoal.md) is our next priority. We’ll compare speech recognition accuracy, end-to-end latency and how often listeners need the speaker to repeat a detail.
