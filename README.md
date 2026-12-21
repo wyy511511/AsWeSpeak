@@ -2,7 +2,7 @@
 
 **Turn a spoken explanation into a diagram or slide that changes as you think out loud.** When a buyer asks a question you didn’t prepare a slide for, you can draw the answer by talking. Each listener can follow the same live canvas in their own language.
 
-**[Try the live demo](https://as-we-speak.pages.dev/)** · [Explore all ten cases](Speak10/KEY.md) · [Compare actual results](Speak10/CASES.md) · [Replay a run](#replay-a-run-without-an-api-key)
+**[Try the live demo](https://as-we-speak.pages.dev/)** · [Explore all ten cases](Speak10/KEY.md) · [Compare actual results](Speak10/CASES.md) · [Replay a run](#replay-a-run-without-an-api-key) · [Roadmap](#roadmap)
 
 The hosted demo has limited Fireworks API credit. You can speak or type to edit a real diagram or slide without your own key while credits last. Uptime and credit availability aren’t guaranteed. If the demo is offline or out of credit, [bring your own key](#bring-your-own-key) or [watch a recorded run](#replay-a-run-without-an-api-key).
 
@@ -99,3 +99,11 @@ For live editing, set `FIREWORKS_API_KEY` in a local `app/.env` using [the examp
 **Live inference.** The browser displays interim speech and submits finalized phrases. The server sends the phrase, prior context and current canvas to the Fireworks Inference API gateway on the Ultra-fast tier. Kimi K3.1 Pro or DeepSeek V4.1 Flash proposes a structured edit. The [live server](app/shared/diagram.mjs) requests a complete JSON response, validates the edit and streams committed updates to audience browsers over Server-Sent Events. The [benchmark capture](Speak10/capture/README.md) separately enables token streaming from Fireworks. Listeners can choose from nine display languages.
 
 [Architecture diagram](app/public/presentation-media/fireworks-flow.svg) · [Benchmark runner and scoring](Speak10/README.md) · [Project context](project-context/README.md)
+
+## Roadmap
+
+**Our next step is to improve accuracy from speech to screen.** The live demo relies on the browser’s English speech recognition. If it hears “fifty” when a founder says “fifteen,” even a perfectly executed edit can put the wrong number on the slide. Speak10 starts with timed text, so its scores leave this part of the experience unmeasured.
+
+After the Buildathon, we plan to compare browser recognition with a cascaded Voice AI pipeline that streams multilingual speech into the existing editor. Can a listener see the right number in their own language before the speaker uses it to make the next point? We’ll measure visual accuracy, end-to-end latency and how often listeners need the speaker to repeat a detail.
+
+[Explore the proposed pipeline and evaluation plan](project-context/futuregoal.md#multilingual-streaming-voice-ai)
