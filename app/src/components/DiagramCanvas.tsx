@@ -154,10 +154,10 @@ export function DiagramCanvas({ state, changedKeys = new Set(), isExample = fals
           >
             <defs>
               <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 1 L 8 5 L 0 9" fill="none" stroke="#799087" strokeWidth="1.5" />
+                <path d="M 0 1 L 8 5 L 0 9" fill="none" stroke="#947db0" strokeWidth="1.5" />
               </marker>
               <marker id="arrow-fresh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 1 L 8 5 L 0 9" fill="none" stroke="#34765a" strokeWidth="1.5" />
+                <path d="M 0 1 L 8 5 L 0 9" fill="none" stroke="#6d37ad" strokeWidth="1.5" />
               </marker>
             </defs>
             <g className="edges">

@@ -1,6 +1,6 @@
 # As We Speak
 
-**Turn a spoken explanation into a diagram that changes as the speaker thinks out loud.**
+**Turn a spoken explanation into a diagram/slide that changes as the speaker thinks out loud.**
 
 > The live microphone app is now available in [`app/`](app/). Run it with `cd app && npm install && npm run dev`, and see [the app guide](app/README.md) for Fireworks API setup.
 

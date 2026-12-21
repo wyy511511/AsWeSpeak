@@ -113,7 +113,7 @@ async function handleApi(request, response, url) {
   return true
 }
 
-const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' }
+const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.json': 'application/json' }
 async function serveProduction(request, response, url) {
   let pathname
   try { pathname = decodeURIComponent(url.pathname) }

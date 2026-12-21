@@ -67,7 +67,7 @@ export function GeographyCanvas({ state, changedKeys = new Set(), translate = (t
           <defs>
             <marker id="map-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 8 5 L 0 9" fill="none" stroke="#b45f46" strokeWidth="1.5" /></marker>
           </defs>
-          <rect width="1000" height="510" fill="#f4f8f6" />
+          <rect width="1000" height="510" fill="#f8f5fc" />
           <g className="world-countries">
             {countries.features.map((country, index) => {
               const active = model.places.find((place) => place.country === country)

@@ -1,28 +1,38 @@
 import { useState } from 'react'
-import { ExternalLink } from 'lucide-react'
-import { DiagramCanvas } from '../components/DiagramCanvas'
-import type { GraphState } from '../types'
+import { ChartNoAxesCombined, ExternalLink } from 'lucide-react'
+import { details, recordings } from './recordings'
 
 const visuals = import.meta.glob<string>('../../../Speak10/visuals/*.svg', { eager: true, query: '?url', import: 'default' })
+const brandIcons = [
+  'discord.png', 'livekit.png', 'stripe.png', 'stripe.png', 'cloudflare.png',
+  'usgs.ico', 'weaviate.ico', null, 'slack.png', 'microsoft.ico',
+]
 const cases = [
   ['Discord', 'Reading messages at scale'], ['LiveKit', 'Voice agent turn handling'],
   ['Stripe', 'Order fulfillment'], ['Stripe', 'Live database migration'],
   ['Cloudflare', 'Request privacy'], ['USGS', 'Water cycle'],
-  ['Weaviate', 'Hybrid search'], ['Sample data', 'Investor pitch'],
+  ['Weaviate', 'Hybrid search'], ['Founder–investor pitch', 'Investor pitch'],
   ['Slack', 'Revenue expansion'], ['Microsoft', 'FY25 Q4 earnings'],
 ].map(([org, title], i) => ({
-  org, title, image: visuals['../../../Speak10/visuals/' + String(i + 1).padStart(2, '0') + '.svg'],
+  org, title, icon: brandIcons[i], image: visuals['../../../Speak10/visuals/' + String(i + 1).padStart(2, '0') + '.svg'],
 }))
 
 export function Opening({ show }: { show: (src: string) => void }) {
   return <>
-    <h1>Show buyers how your product fits.</h1>
-    <p>As We Speak turns your answers into live diagrams and charts, in your audience’s language.</p>
+    <h1>Turn a spoken explanation into a diagram/slide that changes as the speaker thinks out loud.</h1>
+    <p>Show buyers how your product fits, in their own language.</p>
     <div className="talk-four">
       {(['Technical sales', 'Education', 'Investor pitches', 'Earnings calls']).map((label, i) => {
         const item = cases[[1, 5, 7, 9][i]]
         return <button key={label} onClick={() => show(item.image)}>
-          <span><b>{label}</b><small>{item.org}</small></span><img src={item.image} alt={item.title}/>
+          <span>
+            <b>{label}</b>
+            <small>
+              {item.icon ? <img src={'/presentation-media/brands/' + item.icon} alt=""/> : <ChartNoAxesCombined size={17}/>}
+              {['LiveKit', 'USGS', 'Sample startup', 'Microsoft FY25 Q4'][i]}
+            </small>
+          </span>
+          <img src={item.image} alt={item.title}/>
         </button>
       })}
     </div>
@@ -52,50 +62,33 @@ export function Cases({ show }: { show: (src: string) => void }) {
   const [selected, setSelected] = useState(0)
   const item = cases[selected]
   return <>
-    <h1>Ten tests of visual accuracy</h1>
-    <p>Engineering posts, product documentation, a science lesson, financial reports and a sample investor pitch.</p>
+    <h1>Where did the ground truth come from?</h1>
+    <p>Cases use official sources from real business use cases, including engineering posts from Discord, Stripe and Cloudflare, and Microsoft’s earnings call.</p>
     <div className="talk-cases">
-      {cases.map(({ org, title }, i) => <button key={title} title={title} aria-pressed={selected === i} onClick={() => setSelected(i)}>{i + 1} · {org}</button>)}
+      {cases.map(({ org, title, icon }, i) =>
+        <button key={title} title={title} aria-pressed={selected === i} onClick={() => setSelected(i)}>
+          {icon ? <img src={'/presentation-media/brands/' + icon} alt=""/> : <ChartNoAxesCombined size={21}/>}
+          <b>{org}</b><small>{String(i + 1).padStart(2, '0')}</small>
+        </button>)}
     </div>
     <button className="talk-zoom" onClick={() => show(item.image)}><img src={item.image} alt={item.title}/></button>
-    <small>Speak10 reference {selected + 1} / 10 · {item.org} · {item.title}</small>
-  </>
-}
-
-// Public demo snapshots render with the app's real map and finance components.
-// The presenter graph and the audience session are never reset by an example.
-const geography: GraphState = {
-  'canvas.type': 'map', 'canvas.title': 'Global trade', 'geo.China': 'exporter',
-  'geo.Germany': 'importer', 'geo.United States': 'importer',
-  'China>Germany': 'ships goods to', 'China>United States': 'ships goods to',
-}
-const finance: GraphState = {
-  'canvas.type': 'finance', 'canvas.unit': 'USD billions',
-  'series.Cloud.Revenue': '120', 'series.Cloud.Growth': '21%',
-  'series.Productivity.Revenue': '80', 'series.Productivity.Growth': '14%',
-  'metric.Total revenue': '$245 billion',
-}
-
-export function Example({ id, show }: { id: string; show: (src: string) => void }) {
-  const [reference, setReference] = useState(false)
-  if (id === 'pitch') return <>
-    <h1>Both channels improved. Why did conversion fall?</h1>
-    <button className="talk-zoom" onClick={() => show(cases[7].image)}><img src={cases[7].image} alt="Two-quarter signup and conversion funnel"/></button>
-    <p>Self-service grew from 10% to 90% of signups. Its lower conversion rate pulled the overall average down.</p>
-    <small>Speak10 · Illustrative investor pitch</small>
-  </>
-  const map = id === 'education'
-  const item = cases[map ? 5 : 9]
-  return <>
-    <h1>{map ? (reference ? 'Where does the rain go?' : 'One exporter, two trade routes') :
-      (reference ? 'Microsoft’s results and outlook' : 'Which business grew faster?')}</h1>
-    <div className="talk-switch">
-      <button aria-pressed={!reference} onClick={() => setReference(false)}>Saved example</button>
-      <button aria-pressed={reference} onClick={() => setReference(true)}>{item.org} reference</button>
+    <div className="talk-case-links">
+      <b>{item.title}</b>
+      <Sources index={selected}/>
+      <a href={details(recordings[selected].id)} target="_blank" rel="noreferrer">Replay requests &amp; accuracy <ExternalLink size={15}/></a>
     </div>
-    {reference ? <button className="talk-zoom" onClick={() => show(item.image)}><img src={item.image} alt={item.title}/></button> :
-      <DiagramCanvas state={map ? geography : finance}/>}
-    <p>{map ? (reference ? 'Rain reaches rivers through runoff or underground flow.' : 'Trace the routes from China to Germany and the United States.') :
-      (reference ? 'The blue column shows next quarter’s guidance alongside reported results.' : 'In this sample report, Cloud grew 21% and Productivity grew 14%.')}</p>
   </>
+}
+
+export function Sources({ index }: { index: number }) {
+  const recording = recordings[index]
+  if (!recording.sources.length) return <span>Original synthetic data</span>
+  return <>{recording.sources.map(({ url, title }, i) =>
+    <a key={url} href={url} title={title} target="_blank" rel="noreferrer">
+      {recording.id === '10' ? ['Earnings call', 'Metrics', 'Release'][i] :
+        recording.id === '02' ? ['Speech generation', 'Turn handling'][i] :
+        recording.id === '06' ? ['USGS diagram', 'Groundwater'][i] :
+        cases[index].org + (recording.id === '09' ? ' 10-K' : ' source')}
+      <ExternalLink size={13}/>
+    </a>)}</>
 }

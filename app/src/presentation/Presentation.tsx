@@ -1,45 +1,49 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Maximize, Minimize, PanelLeft, StickyNote, X } from 'lucide-react'
-import { Brand } from '../components/Brand'
-import { architecture, designLines, LiveDemo, nexusLines, type LiveSession } from './LiveDemo'
-import { Cases, Example, Opening, Tools } from './Examples'
-import { Latency, Results, Savings } from './Evidence'
+import { designLines, LiveDemo, nexusLines, type LiveSession } from './LiveDemo'
+import { Cases, Opening, Tools } from './Examples'
+import { Latency, Results, Savings, TimingFormulas } from './Evidence'
+import { Replay } from './Replay'
+import { Roadmap } from './Roadmap'
 import './presentation.css'
 
 const chapters = [
   { title: 'Problem & target users', pages: [
-    ['opening', 'Who it helps', 'As We Speak helps sales teams show buyers how a product fits their business. It turns your answers into live diagrams and charts. Teachers can trace the water cycle. Founders can explain conversion rates. Investors can follow an earnings call.'],
-    ['tools', 'Excalidraw & draw.io', 'You know the architecture diagrams people draw in Excalidraw or draw.io? In a sales meeting, the most important diagram is often the one you didn’t prepare. Now you can draw it by talking.'],
-    ['cases', 'Ten benchmark cases', 'To test whether the picture matched what I said and kept up with me, I built Speak10. It includes material from Discord, Stripe, Cloudflare and Microsoft’s quarterly earnings call.'],
+    ['opening', 'Who it helps', 'Turn a spoken explanation into a diagram or slide that changes as the speaker thinks out loud. As We Speak helps sales teams show buyers how a product fits their business, in their own language. Teachers can trace the water cycle. Founders can explain conversion rates. Investors can follow an earnings call.'],
+    ['tools', 'Excalidraw & draw.io', 'You know the architecture diagrams and slides people prepare in Excalidraw or draw.io? In a sales meeting, the most important slide is often the one you didn’t prepare. Now you can draw it by talking.'],
+    ['cases', 'Ten benchmark cases', 'To test whether the picture matched what I said and kept up with me, I built Speak10. I built nine answer keys from official sources, including engineering posts from Discord, Stripe and Cloudflare, and Microsoft’s earnings call. The investor pitch uses synthetic data.'],
   ] },
   { title: 'System design', pages: [
-    ['design', 'Live architecture', 'Let’s have As We Speak draw its own architecture. Open Audience view, choose Chinese, then start speaking.\n\n' + designLines.join('\n') + '\n\nStop the microphone. I spoke English. Each listener can follow the same diagram and transcript in one of nine languages.'],
+    ['design', 'Live architecture', 'Let’s have As We Speak draw its own architecture. Open Audience view, choose Chinese, then start speaking.\n\n' + designLines.join('\n') + '\n\nStop the microphone. I spoke English. Each listener can follow the same diagrams, slides and transcript in one of nine languages.'],
   ] },
   { title: 'Use cases', pages: [
-    ['education', 'Education', 'Here’s a saved geography lesson. A student can follow both trade routes from one country to two destinations.'],
-    ['finance', 'Earnings call', 'Cloud grew twenty-one percent. Productivity grew fourteen percent. Even if you missed the first number, you can still compare the two.'],
+    ['education', 'Education', 'Watch this recorded water cycle lesson. First you see the rain. Then the drawing splits into surface runoff and groundwater. The student can trace both routes back to the ocean. At the end, Beautify reveals the illustrated reference slide.'],
+    ['finance', 'Earnings call', 'Here’s a replay based on Microsoft’s earnings call. Watch the reported numbers fill in first. When the speaker switches to the outlook, investors can compare next quarter’s guidance with this quarter’s results.'],
     ['pitch', 'Investor pitch', 'A founder reports that both channels improved. Why did overall conversion fall by half? Look at the signups. Most shifted to self-service, where the conversion rate is lower.'],
   ] },
   { title: 'Design & Nexus integration', pages: [
-    ['nexus', 'Continue the live diagram', 'That was the app in action. Now I’ll add the tools I used to build it to the same diagram. Start speaking.\n\n' + nexusLines.join('\n') + '\n\nStop the microphone. My favorite feature about Fireworks Nexus is Ultra-fast mode. I could change the interface in Codex and replay the same test right away.'],
-    ['roadmap', 'Architecture & roadmap', 'At runtime, the server sends each phrase and the current diagram through the Fireworks Inference API gateway on the Ultra-fast tier. The model returns just the change. My server checks it, then streams the update to everyone. The dashed line is my next experiment with streaming voice AI.'],
+    ['nexus', 'Continue the live diagram/slide', 'That was the app in action. Now I’ll add the tools I used to build it to the same live canvas. Start speaking.\n\n' + nexusLines.join('\n') + '\n\nStop the microphone. My favorite feature about Fireworks Nexus is Ultra-fast mode. I could change the interface in Codex and replay the same test right away.'],
+    ['roadmap', 'Architecture & roadmap', 'At runtime, the server sends each phrase and the current canvas through the Fireworks Inference API gateway on the Ultra-fast tier. The model returns just the change. My server checks it, then streams the update to everyone. The dashed line is my next experiment with streaming voice AI.'],
   ] },
   { title: 'Speed & cost', pages: [
     ['benchmark', 'Benchmark results', 'I replayed timed transcripts and streamed the responses from Fireworks. On DeepSeek V4.1 Flash, Ultra-fast cut median time to first token from 416 milliseconds to 179. Both tiers matched 54 of 73 edits exactly.'],
+    ['on-time', 'What counts as on time?', 'Think of a connecting flight. Even if you land at the right airport, you miss the flight if the gate has closed. When I say “follow this arrow,” the right arrow has to be there. Speak10 uses the end of the next phrase as a deadline. Both DeepSeek tiers passed 38 of 61 checks. Kimi Ultra-fast passed 52 of 61.'],
     ['latency', '188.9 ms & WebRTC', 'WebRTC helps keep browser video calls in sync. Here the diagram has to keep up with my voice. The median full model response took under 189 milliseconds. At 150 words a minute, that’s less than half a word. Speech recognition adds time.'],
     ['savings', 'Nexus savings', 'For development, Nexus shows ten dollars in spend against an estimated fifty-two dollars on GPT-6 Astra. That’s forty-two dollars saved. Separately, 146 DeepSeek Ultra-fast requests cost an estimated two cents.'],
   ] },
   { title: 'Closing', pages: [
-    ['closing', 'As We Speak', 'We think in branches. We speak in sequences. Now your audience can see the connections. As We Speak. Close every deal. Win every opportunity.'],
+    ['closing', 'As We Speak', 'We think in branches. We speak in sequences. Now your audience can follow every step and see the big picture behind your pitch. Edit live diagrams and slides in real time, as we speak. Close every deal. Win every opportunity.'],
   ] },
 ]
 const pages = chapters.flatMap(chapter => chapter.pages.map(([id, label, notes]) => ({ id, label, notes, chapter: chapter.title })))
 function currentPage() {
-  return Math.max(0, pages.findIndex(page => page.id === location.hash.slice(1)))
+  const formulas = location.hash === '#on-time-formulas'
+  const id = formulas ? 'on-time' : location.hash.slice(1)
+  return { index: Math.max(0, pages.findIndex(page => page.id === id)), formulas }
 }
 
 export default function Presentation({ live, onExit }: { live: LiveSession; onExit: () => void }) {
-  const [index, setIndex] = useState(currentPage)
+  const [{ index, formulas }, setRoute] = useState(currentPage)
   const [rail, setRail] = useState(() => window.innerWidth > 900)
   const [notes, setNotes] = useState(false)
   const [zoom, setZoom] = useState('')
@@ -51,15 +55,15 @@ export default function Presentation({ live, onExit }: { live: LiveSession; onEx
   function go(to: number) {
     if (!pages[to]) return
     if (window.innerWidth <= 900) setRail(false)
-    if (to === index) return
+    if (to === index && !formulas) return
     stop()
     setZoom('')
-    setIndex(to)
+    setRoute({ index: to, formulas: false })
     history.replaceState(null, '', '#' + pages[to].id)
   }
 
   useEffect(() => {
-    const sync = () => { stop(); setZoom(''); setIndex(currentPage()) }
+    const sync = () => { stop(); setZoom(''); setRoute(currentPage()) }
     const fullscreen = () => setFull(!!document.fullscreenElement)
     window.addEventListener('hashchange', sync)
     document.addEventListener('fullscreenchange', fullscreen)
@@ -72,20 +76,21 @@ export default function Presentation({ live, onExit }: { live: LiveSession; onEx
   useEffect(() => {
     stage.current?.scrollTo(0, 0)
     document.querySelector('.talk-nav [aria-current]')?.scrollIntoView({ block: 'nearest' })
-  }, [index, rail])
+  }, [index, rail, formulas])
 
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if (e.key === 'Escape') {
         if (zoom) setZoom('')
         else if (notes) setNotes(false)
+        else if (formulas) go(index)
         else if (window.innerWidth <= 900) setRail(false)
         return
       }
       if (zoom || e.altKey || e.metaKey || e.ctrlKey || (e.target as HTMLElement).matches('input, textarea, select, [contenteditable]')) return
       if (['ArrowRight', 'PageDown', 'ArrowLeft', 'PageUp'].includes(e.key)) {
         e.preventDefault()
-        go(index + (e.key === 'ArrowRight' || e.key === 'PageDown' ? 1 : -1))
+        go(index + (e.key === 'ArrowRight' || e.key === 'PageDown' ? 1 : formulas ? 0 : -1))
       }
     }
     window.addEventListener('keydown', key)
@@ -102,27 +107,34 @@ export default function Presentation({ live, onExit }: { live: LiveSession; onEx
         <h1>{page.id === 'design' ? 'As We Speak draws itself.' : 'How I built it with Fireworks Nexus'}</h1>
         <LiveDemo key={page.id} live={live} nexus={page.id === 'nexus'}/>
       </>
-      case 'roadmap': return <>
-        <h1>How speech becomes a shared visual</h1>
-        <button className="talk-zoom" onClick={() => setZoom(architecture)}><img src={architecture} alt="Live system, future streaming voice AI and Codex development path"/></button>
-        <p>Next, test streaming voice AI to shorten the wait between a spoken phrase and its first visual update.</p>
-      </>
+      case 'roadmap': return <Roadmap show={setZoom}/>
+      case 'education':
+      case 'finance':
+      case 'pitch': return <Replay key={page.id} id={page.id} show={setZoom}/>
       case 'benchmark': return <Results/>
+      case 'on-time': return formulas ? <TimingFormulas/> : <Results explain/>
       case 'latency': return <Latency/>
-      case 'savings': return <Savings/>
+      case 'savings': return <Savings show={setZoom}/>
       case 'closing': return <div className="talk-close">
-        <Brand/>
-        <h1>We think in branches.<br/>We speak in sequences.<br/><em>Now you can see the connections.</em></h1>
-        <p>Close every deal. Win every opportunity.</p>
+        <img className="talk-wordmark" alt="As We Speak" src="/presentation-media/wordmark.svg"/>
+        <h1>We think in branches.<br/>We speak in sequences.</h1>
+        <p>Now your audience can follow every step and see the big picture behind your pitch.</p>
+        <div className="talk-benefits">
+          <img src="/presentation-media/flow.svg" alt=""/>
+          <ul>
+            <li>Edit live diagrams and slides in real time, as we speak.</li>
+            <li>Close every deal.</li>
+            <li>Win every opportunity.</li>
+          </ul>
+        </div>
       </div>
-      default: return <Example key={page.id} id={page.id} show={setZoom}/>
     }
   }
 
   return <div className="talk" data-page={page.id}>
     {rail && <><button aria-label="Dismiss navigation" className="talk-shade" onClick={() => setRail(false)}/>
       <aside className="talk-rail">
-        <Brand/>
+        <div className="brand"><img width="33" height="33" src="/presentation-media/flow.svg" alt=""/>As We Speak</div>
         <nav className="talk-nav" aria-label="Presentation chapters">
           {chapters.map(({ title, pages: items }, i) => <section key={title}>
             <button className="talk-chapter" onClick={() => go(pages.findIndex(p => p.chapter === title))}>
@@ -137,7 +149,7 @@ export default function Presentation({ live, onExit }: { live: LiveSession; onEx
     <div className="talk-body">
       <header>
         <button title="Toggle navigation" aria-label="Toggle navigation" aria-expanded={rail} onClick={() => setRail(!rail)}><PanelLeft size={18}/></button>
-        <b>{page.chapter}</b><span>{page.label}</span>
+        <b>{page.chapter}</b><span>{formulas ? 'Timing formulas' : page.label}</span>
         <button aria-pressed={notes} title="Speaker notes" aria-label="Speaker notes" onClick={() => setNotes(!notes)}><StickyNote size={18}/></button>
         {document.fullscreenEnabled && <button title="Full screen" aria-label="Full screen" onClick={() => full ? document.exitFullscreen() : document.documentElement.requestFullscreen()}>{full ? <Minimize size={18}/> : <Maximize size={18}/>}</button>}
         <button title="Exit presentation" aria-label="Exit presentation" onClick={onExit}><X size={19}/></button>
@@ -149,7 +161,7 @@ export default function Presentation({ live, onExit }: { live: LiveSession; onEx
       <footer>
         <span>{String(index+1).padStart(2,'0')} / {pages.length}</span>
         <progress max={pages.length} value={index+1} aria-label="Presentation progress"/>
-        <button aria-label="Previous page" disabled={!index} onClick={() => go(index-1)}><ChevronLeft size={20}/></button>
+        <button aria-label="Previous page" disabled={!index} onClick={() => go(formulas ? index : index-1)}><ChevronLeft size={20}/></button>
         <button className="talk-next" aria-label={index === pages.length-1 ? 'Restart presentation' : 'Next page'} onClick={() => go((index+1)%pages.length)}>
           {index === pages.length-1 ? <>Restart <ArrowRight size={16}/></> : <>Next <ChevronRight size={17}/></>}
         </button>

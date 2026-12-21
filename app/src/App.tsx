@@ -150,7 +150,7 @@ export default function App() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <Brand />
+        <Brand workspace />
         <div className={`topbar-center backend-${backend}`}><span className="workspace-dot" />{backend === 'ready' ? 'Fireworks connected' : backend === 'missing' ? 'Add FIREWORKS_API_KEY to go live' : backend === 'offline' ? 'Backend offline' : 'Checking model connection'}</div>
         <div className="topbar-actions">
           <button className="button button-primary present-mode" aria-label="Presentation mode" title="Presentation mode" onClick={() => present(true)}><PresentIcon size={16} /><span>Present</span></button>
