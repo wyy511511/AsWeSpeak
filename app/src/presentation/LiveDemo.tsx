@@ -18,25 +18,25 @@ export interface LiveSession {
 }
 
 export const designLines = [
-  'The microphone sends audio to the browser’s speech recognizer.',
-  'The speech recognizer sends each finished phrase to the app server.',
-  'The app server sends the phrase and current canvas to the Fireworks API.',
-  'The Fireworks API returns a graph edit to the validator.',
-  'The validator sends the approved update to the live canvas.',
-  'The live canvas shares the updated visual with each listener in their chosen language.',
+  'As We Speak uses two Fireworks products, one for development and one for the live backend.',
+  'For development, I used Codex as my coding harness and connected it to Fireworks Nexus.',
+  'Nexus routed my coding requests to Kimi K3.1 Pro.',
+  'For the live backend, my server calls the Fireworks Inference API gateway on the Ultra-fast tier.',
+  'The gateway lets me choose between Kimi K3.1 Pro and DeepSeek V4.1 Flash.',
+  'My server checks each edit and streams it to the audience.',
 ]
 
 export const nexusLines = [
-  'Add a separate development path. Codex connects to Fireworks Nexus.',
-  'Fireworks Nexus routes coding requests to Kimi K3.1 Pro.',
-  'Kimi K3.1 Pro helps build the live canvas and run the Speak10 benchmark.',
+  'Kimi helped me build the canvas and run the Speak10 benchmark.',
+  'Speak10 records the streamed model responses and checks each visual update against the answer key.',
 ]
 
+const fireworksFlow = '/presentation-media/fireworks-flow.svg'
 export const architecture = '/presentation-media/architecture.svg'
 
 export function LiveDemo({ live, nexus }: { live: LiveSession; nexus: boolean }) {
   const { graph, changedKeys, entries, speech, model, setModel, shareUrl, submitThought } = live
-  const [backup, setBackup] = useState(false)
+  const [polished, setPolished] = useState(false)
   const [draft, setDraft] = useState('')
   const lines = nexus ? nexusLines : designLines
   const last = entries.at(-1)
@@ -44,24 +44,28 @@ export function LiveDemo({ live, nexus }: { live: LiveSession; nexus: boolean })
   const capturing = speech.isListening || speech.status === 'requesting'
   const index = lines.findIndex(line => !entries.some(e => e.text === line && e.status !== 'error'))
   return <>
+    <div className="fireworks-legend">
+      <span>01 &nbsp; Development · Fireworks Nexus</span>
+      <span>02 &nbsp; Live backend · Fireworks Inference API</span>
+    </div>
     <div className="talk-live-bar">
       <div className="talk-switch">
-        <button aria-pressed={!backup} onClick={() => setBackup(false)}>Live canvas</button>
-        <button className="beautify-action" aria-pressed={backup} onClick={() => { speech.stop(); setBackup(true) }}><Sparkles size={16}/> Beautify</button>
+        <button aria-pressed={!polished} onClick={() => setPolished(false)}>Live canvas</button>
+        <button className="beautify-action" aria-pressed={polished} onClick={() => { speech.stop(); setPolished(true) }}><Sparkles size={16}/> Beautify</button>
       </div>
-      {backup ? <a href={architecture} target="_blank" rel="noreferrer">Open prepared slide <ExternalLink size={15}/></a> :
+      {polished ? <a href={fireworksFlow} target="_blank" rel="noreferrer">Open prepared slide <ExternalLink size={15}/></a> :
         <><select aria-label="Presentation model" value={model} onChange={e => setModel(e.target.value as ModelId)}>
           <option value="kimi-k3p1-pro-ultra">Kimi K3.1 Pro · Ultra</option>
           <option value="deepseek-1214-ultra">DeepSeek V4.1 Flash · Ultra</option>
         </select><a href={shareUrl} target="_blank" rel="noreferrer">Audience view <ExternalLink size={15}/></a></>}
     </div>
-    {backup ? <img className="talk-art reference-reveal" alt="Prepared architecture with live and development paths" src={architecture}/> :
+    {polished ? <img className="talk-art reference-reveal" alt="Development with Codex and Fireworks Nexus, and live inference with the Fireworks API gateway" src={fireworksFlow}/> :
       <>
         <DiagramCanvas state={graph} changedKeys={changedKeys}/>
         <div className="talk-transcript" aria-live="polite">
           {live.githubProof && <strong>GitHub session logging is on. </strong>}
           {speech.error || live.error || speech.interim || (pending ? 'Updating the canvas…' : last?.text) ||
-            'Speak in English or send a line below. Listeners can choose their own language.'}
+            'Start speaking to draw the two branches, or send the suggested lines below.'}
         </div>
         <form className="talk-composer" onSubmit={e => {
           e.preventDefault()

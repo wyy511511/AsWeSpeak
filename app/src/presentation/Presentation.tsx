@@ -5,6 +5,7 @@ import { Cases, Opening, Tools } from './Examples'
 import { Latency, Results, Savings, TimingFormulas } from './Evidence'
 import { Replay } from './Replay'
 import { Roadmap } from './Roadmap'
+import { Brand } from '../components/Brand'
 import './presentation.css'
 
 const chapters = [
@@ -13,8 +14,8 @@ const chapters = [
     ['tools', 'Excalidraw & draw.io', 'You know the architecture diagrams and slides people prepare in Excalidraw or draw.io? In a sales meeting, the most important slide is often the one you didn’t prepare. Now you can draw it by talking.'],
     ['cases', 'Ten benchmark cases', 'To test whether the picture matched what I said and kept up with me, I built Speak10. I built nine answer keys from official sources, including engineering posts from Discord, Stripe and Cloudflare, and Microsoft’s earnings call. The investor pitch uses synthetic data.'],
   ] },
-  { title: 'System design', pages: [
-    ['design', 'Live architecture', 'Let’s have As We Speak draw its own architecture. Open Audience view, choose Chinese, then start speaking.\n\n' + designLines.join('\n') + '\n\nStop the microphone. I spoke English. Each listener can follow the same diagrams, slides and transcript in one of nine languages.'],
+  { title: 'Building with Fireworks', pages: [
+    ['design', 'Live architecture', 'Now I’ll show you how I built As We Speak with Fireworks Nexus. I’ll let the app draw the explanation as I go.\n\n[Open Audience view in a second window. Choose a language and click Start speaking.]\n\n' + designLines.join('\n\n') + '\n\n[Stop speaking. Click Beautify to reveal the prepared diagram.]\n\nI’m speaking English, but each listener can follow the same diagram in their own language.'],
   ] },
   { title: 'Use cases', pages: [
     ['education', 'Education', 'Watch this recorded water cycle lesson. First you see the rain. Then the drawing splits into surface runoff and groundwater. The student can trace both routes back to the ocean. At the end, Beautify reveals the illustrated reference slide.'],
@@ -22,17 +23,17 @@ const chapters = [
     ['pitch', 'Investor pitch', 'A founder reports that both channels improved. Why did overall conversion fall by half? Look at the signups. Most shifted to self-service, where the conversion rate is lower.'],
   ] },
   { title: 'Design & Nexus integration', pages: [
-    ['nexus', 'Continue the live diagram/slide', 'That was the app in action. Now I’ll add the tools I used to build it to the same live canvas. Start speaking.\n\n' + nexusLines.join('\n') + '\n\nStop the microphone. My favorite feature about Fireworks Nexus is Ultra-fast mode. I could change the interface in Codex and replay the same test right away.'],
+    ['nexus', 'Continue the live diagram/slide', 'Let’s go back to the development branch.\n\n[Start speaking in the same session.]\n\n' + nexusLines.join('\n\n') + '\n\n[Stop speaking.]\n\nMy favorite feature of Fireworks Nexus is Ultra-fast mode. I could change the interface in Codex, replay the same example, and see right away whether the change helped.'],
     ['roadmap', 'Architecture & roadmap', 'At runtime, the server sends each phrase and the current canvas through the Fireworks Inference API gateway on the Ultra-fast tier. The model returns just the change. My server checks it, then streams the update to everyone. The dashed line is my next experiment with streaming voice AI.'],
   ] },
   { title: 'Speed & cost', pages: [
     ['benchmark', 'Benchmark results', 'I replayed timed transcripts and streamed the responses from Fireworks. On DeepSeek V4.1 Flash, Ultra-fast cut median time to first token from 416 milliseconds to 179. Both tiers matched 54 of 73 edits exactly.'],
     ['on-time', 'What counts as on time?', 'Think of a connecting flight. Even if you land at the right airport, you miss the flight if the gate has closed. When I say “follow this arrow,” the right arrow has to be there. Speak10 uses the end of the next phrase as a deadline. Both DeepSeek tiers passed 38 of 61 checks. Kimi Ultra-fast passed 52 of 61.'],
     ['latency', '188.9 ms & WebRTC', 'WebRTC helps keep browser video calls in sync. Here the diagram has to keep up with my voice. The median full model response took under 189 milliseconds. At 150 words a minute, that’s less than half a word. Speech recognition adds time.'],
-    ['savings', 'Nexus savings', 'For development, Nexus shows ten dollars in spend against an estimated fifty-two dollars on GPT-6 Astra. That’s forty-two dollars saved. Separately, 146 DeepSeek Ultra-fast requests cost an estimated two cents.'],
+    ['savings', 'Nexus savings', 'Nexus estimates I saved about eighty-one percent on development compared with OpenAI’s GPT-6 Astra. I spent ten dollars instead of an estimated fifty-two. Separately, 146 DeepSeek Ultra-fast requests cost an estimated two cents.'],
   ] },
   { title: 'Closing', pages: [
-    ['closing', 'As We Speak', 'We think in branches. We speak in sequences. Now your audience can follow every step and see the big picture behind your pitch. Edit live diagrams and slides in real time, as we speak. Close every deal. Win every opportunity.'],
+    ['closing', 'As We Speak', 'We think in branches. We speak in sequences. Now your audience can follow every step and see the big picture behind your pitch. Auto-edit live diagrams and slides in real time, as we speak. Close every deal. Win every opportunity.'],
   ] },
 ]
 const pages = chapters.flatMap(chapter => chapter.pages.map(([id, label, notes]) => ({ id, label, notes, chapter: chapter.title })))
@@ -104,7 +105,7 @@ export default function Presentation({ live, onExit }: { live: LiveSession; onEx
       case 'cases': return <Cases show={setZoom}/>
       case 'design':
       case 'nexus': return <>
-        <h1>{page.id === 'design' ? 'As We Speak draws itself.' : 'How I built it with Fireworks Nexus'}</h1>
+        <h1>{page.id === 'design' ? 'How I built As We Speak with Fireworks' : 'How I used Nexus to build and test the canvas'}</h1>
         <LiveDemo key={page.id} live={live} nexus={page.id === 'nexus'}/>
       </>
       case 'roadmap': return <Roadmap show={setZoom}/>
@@ -122,7 +123,7 @@ export default function Presentation({ live, onExit }: { live: LiveSession; onEx
         <div className="talk-benefits">
           <img src="/presentation-media/flow.svg" alt=""/>
           <ul>
-            <li>Edit live diagrams and slides in real time, as we speak.</li>
+            <li>Auto-edit live diagrams and slides in real time, as we speak.</li>
             <li>Close every deal.</li>
             <li>Win every opportunity.</li>
           </ul>
@@ -134,7 +135,7 @@ export default function Presentation({ live, onExit }: { live: LiveSession; onEx
   return <div className="talk" data-page={page.id}>
     {rail && <><button aria-label="Dismiss navigation" className="talk-shade" onClick={() => setRail(false)}/>
       <aside className="talk-rail">
-        <div className="brand"><img width="33" height="33" src="/presentation-media/flow.svg" alt=""/>As We Speak</div>
+        <Brand workspace />
         <nav className="talk-nav" aria-label="Presentation chapters">
           {chapters.map(({ title, pages: items }, i) => <section key={title}>
             <button className="talk-chapter" onClick={() => go(pages.findIndex(p => p.chapter === title))}>

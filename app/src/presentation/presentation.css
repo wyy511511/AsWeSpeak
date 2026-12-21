@@ -13,7 +13,8 @@
 .talk button { background: none; border: none; padding: 0; }
 .talk a { display: inline-flex; align-items: center; gap: 7px; color: var(--leaf); font-weight: 600; text-underline-offset: 4px; }
 .talk-rail { display: flex; flex-direction: column; flex: 0 0 clamp(256px, 21vw, 310px); background: #100a24; color: white; }
-.talk-rail .brand { padding: 20px 22px 18px; }
+.talk-rail .brand { display: grid; grid-template-columns: 33px 1fr; gap: 5px 9px; align-items: center; padding: 14px 18px; }
+.talk-rail .workspace-tagline { grid-column: 1 / -1; font-size: 12px; color: #e6d3ff; padding: 0; border: 0; }
 .talk-nav { overflow: auto; flex: 1; scrollbar-width: thin; padding: 0 13px 10px; }
 .talk-nav section { margin-bottom: clamp(6px, 1.3vh, 18px); }
 .talk-nav button { display: flex; align-items: center; text-align: left; width: 100%; padding: clamp(4px, .67vh, 8px) 10px; border-radius: 6px; line-height: 1.35; }
@@ -273,3 +274,10 @@
 .timing-fraction span:first-child { padding: 0 .6em .25em; border-bottom: 1.5px solid; }
 .timing-fraction span:last-child { padding-top: .25em; }
 .timing-scores { display: flex; justify-content: space-evenly; gap: .6em; flex-wrap: wrap; color: #752e66; font-size: clamp(14px,1.5cqw,22px); }
+
+.fireworks-legend { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: clamp(13px, 1.45cqw, 19px); font-weight: 600; }
+.fireworks-legend span { display: inline-flex; align-items: center; gap: 8px; color: #6730a3; }
+.fireworks-legend span + span { color: #a6400b; }
+.fireworks-legend span::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #8a49d4; }
+.fireworks-legend span + span::before { background: #ff8127; }
+.talk-sheet:has(.fireworks-legend) > .canvas-panel { min-height: 210px; }

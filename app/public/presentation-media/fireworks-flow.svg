@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="566" viewBox="0 0 1320 566" role="img" aria-labelledby="title desc">
+  <title id="title">How As We Speak uses Fireworks</title>
+  <desc id="desc">In development, Codex connects to Fireworks Nexus and Kimi K3.1 Pro. In production the app server calls the Fireworks Inference API gateway on the Ultra-fast tier using either Kimi K3.1 Pro or DeepSeek V4.1 Flash. The server streams validated edits to listeners.</desc>
+  <defs>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif;fill:#211635}
+      .lane {font-size:30px;font-weight:700;letter-spacing:-.7px}
+      .num {font-size:16px;font-weight:700;fill:#fff}
+      .node {font-size:23px;font-weight:700;letter-spacing:-.4px}
+      .sub {font-size:18px;fill:#625773}
+      .caption {font-size:20px;fill:#3d3150}
+      .white {fill:#fff}
+      .wire {fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <marker id="purple" markerWidth="7" markerHeight="7" refX="5.4" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#8a49d4"/></marker>
+    <marker id="orange" markerWidth="7" markerHeight="7" refX="5.4" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#e96e24"/></marker>
+  </defs>
+  <rect width="1320" height="566" fill="#fff"/>
+  <rect x="278" y="9" width="1032" height="259" rx="28" fill="#f4eeff"/>
+  <rect x="278" y="298" width="1032" height="259" rx="28" fill="#fff1e6"/>
+  <path class="wire" d="M186 283H204C254 283 214 140 263 140H320" stroke="#8a49d4" marker-end="url(#purple)"/>
+  <path class="wire" d="M186 283H204C254 283 214 429 263 429H320" stroke="#e96e24" marker-end="url(#orange)"/>
+  <circle cx="204" cy="283" r="7" fill="#fc4ca5" stroke="#fff" stroke-width="3"/>
+  <g transform="translate(42 209) scale(1.46)">
+
+  <path fill="#100A24" d="M50 0C66.6 0 75.1 0 80.2 1.3C89.7 3.7 96.3 10.3 98.7 19.8C100 24.9 100 33.4 100 50S100 75.1 98.7 80.2C96.3 89.7 89.7 96.3 80.2 98.7C75.1 100 66.6 100 50 100S24.9 100 19.8 98.7C10.3 96.3 3.7 89.7 1.3 80.2C0 75.1 0 66.6 0 50S0 24.9 1.3 19.8C3.7 10.3 10.3 3.7 19.8 1.3C24.9 0 33.4 0 50 0Z"/>
+  <g fill="#FFFBF5">
+    <path fill-rule="evenodd" d="M25 27.5a12.2 12.2 0 0 1 12.2 12.2v17a12.2 12.2 0 0 1-24.4 0v-17A12.2 12.2 0 0 1 25 27.5Zm-4.7 11.6a2.1 2.1 0 0 0 0 4.2h9.4a2.1 2.1 0 1 0 0-4.2Zm0 8.7a2.1 2.1 0 0 0 0 4.2h9.4a2.1 2.1 0 1 0 0-4.2Z"/>
+    <path d="M8.1 57.5a16.9 16.9 0 1 0 33.8 0" fill="none" stroke="#FFFBF5" stroke-linecap="round" stroke-width="5.9"/>
+  </g>
+  <g fill="#FF8127">
+    <path d="M31 76.3C58.7 65.4 39.7 22.2 81.8 21.8L81.8 30.1C52.5 29.3 59.5 71.8 31 76.3Z"/>
+    <circle cx="82.4" cy="25.8" r="9.15"/>
+  </g>
+  <g fill="#FC4CA5">
+    <path d="M31 76.3C54.6 67 49.2 44 77.7 44.1L77.7 52.6C56.9 51.8 51.7 72.1 31 76.3Z"/>
+    <rect width="16.9" height="16.9" x="73.95" y="39.9" rx="4.4" transform="rotate(45 82.4 48.35)"/>
+  </g>
+  <g fill="#BB7AFB">
+    <path d="M25 77.35C42.1 77.35 52.5 56.9 77.3 69L76.7 76.4C57.4 66.4 49.9 77.35 25 77.35Z"/>
+    <rect x="73.5" y="64.1" width="17.8" height="17.8" rx="5.6"/>
+  </g>
+  </g>
+  <text x="115" y="394" text-anchor="middle" class="lane">As We Speak</text>
+  <g transform="translate(0 0)">
+    <circle cx="346" cy="55" r="19" fill="#7737bd"/><text x="346" y="61" text-anchor="middle" class="num">01</text>
+    <text x="380" y="65" class="lane">Development</text>
+    <path class="wire" d="M552 140H616" stroke="#8a49d4" marker-end="url(#purple)"/>
+    <path class="wire" d="M920 140H984" stroke="#8a49d4" marker-end="url(#purple)"/>
+    <rect x="328" y="90" width="224" height="100" rx="16" fill="#fff" stroke="#decbfa" stroke-width="2"/>
+    <rect x="625" y="90" width="295" height="100" rx="16" fill="#25143f"/>
+    <rect x="993" y="90" width="277" height="100" rx="16" fill="#fff" stroke="#decbfa" stroke-width="2"/>
+    <g text-anchor="middle">
+      <text x="440" y="134" class="node">Codex</text><text x="440" y="163" class="sub">Coding harness</text>
+      <text x="772" y="134" class="node white">Fireworks Nexus</text><text x="772" y="163" font-size="18" style="fill:#dfc6ff">Ultra-fast mode</text>
+      <text x="1131" y="134" class="node">Kimi K3.1 Pro</text><text x="1131" y="163" class="sub">Coding model</text>
+    </g>
+    <text x="328" y="233" class="caption">I used Kimi to build the interface and run the Speak10 benchmark.</text>
+  </g>
+  <g transform="translate(0 289)">
+    <circle cx="346" cy="55" r="19" fill="#c14c0a"/><text x="346" y="61" text-anchor="middle" class="num">02</text>
+    <text x="380" y="65" class="lane">Live backend</text>
+    <path class="wire" d="M552 140H616" stroke="#e96e24" marker-end="url(#orange)"/>
+    <path class="wire" d="M920 140H984" stroke="#e96e24" marker-end="url(#orange)"/>
+    <rect x="328" y="90" width="224" height="100" rx="16" fill="#fff" stroke="#ffd3b1" stroke-width="2"/>
+    <rect x="625" y="90" width="295" height="100" rx="16" fill="#25143f"/>
+    <rect x="993" y="81" width="277" height="118" rx="16" fill="#fff" stroke="#ffd3b1" stroke-width="2"/>
+    <g text-anchor="middle">
+      <text x="440" y="134" class="node">App server</text><text x="440" y="163" class="sub">Phrase + canvas</text>
+      <text x="772" y="134" class="node white">Fireworks Inference API</text><text x="772" y="163" font-size="18" style="fill:#ffc69c">Gateway · Ultra-fast tier</text>
+      <text x="1131" y="115" class="node">Kimi K3.1 Pro</text>
+      <path d="M1020 140H1105M1157 140H1242" stroke="#f3d3ba" stroke-width="2"/>
+      <text x="1131" y="146" style="font-size:15px;font-weight:bold;fill:#af460b">OR</text>
+      <text x="1131" y="181" class="node">DeepSeek V4.1 Flash</text>
+    </g>
+    <text x="328" y="233" class="caption">The server checks each edit and streams it to the audience.</text>
+  </g>
+</svg>

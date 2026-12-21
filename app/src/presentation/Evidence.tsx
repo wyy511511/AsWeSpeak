@@ -74,8 +74,8 @@ export function Savings({ show }: { show: (src: string) => void }) {
   return <>
     <h1>What did it cost to build?</h1>
     <div className="talk-saving-proof">
-      <div><strong>$42</strong><b>Estimated savings</b>
-        <p>I spent <b>$10</b> on Nexus. The dashboard estimates <b>$52</b> for the same usage on GPT-6 Astra.</p>
+      <div><strong>81%</strong><b>Estimated savings</b><br/>vs. OpenAI GPT-6 Astra
+        <p>I spent <b>$10</b> on Nexus. The dashboard estimates <b>$52</b> for the same usage on Astra.</p>
         <small>97% cache hit rate · Billing period shown</small>
       </div>
       <button className="talk-zoom" onClick={() => show(screenshot)}><img src={screenshot} alt="Fireworks Nexus Savings dashboard showing $42 saved, $10 spent and an estimated $52 on GPT-6 Astra"/></button>
