@@ -29,7 +29,7 @@ const chapters = [
   { title: 'Speed & cost', pages: [
     ['benchmark', 'Benchmark results', 'I replayed timed transcripts and streamed the responses from Fireworks. On DeepSeek V4.1 Flash, Ultra-fast cut median time to first token from 416 milliseconds to 179. Both tiers matched 54 of 73 edits exactly.'],
     ['on-time', 'What counts as on time?', 'Think of a connecting flight. Even if you land at the right airport, you miss the flight if the gate has closed. When I say “follow this arrow,” the right arrow has to be there. Speak10 uses the end of the next phrase as a deadline. Both DeepSeek tiers passed 38 of 61 checks. Kimi Ultra-fast passed 52 of 61.'],
-    ['latency', '188.9 ms & WebRTC', 'WebRTC helps keep browser video calls in sync. Here the diagram has to keep up with my voice. The median full model response took under 189 milliseconds. At 150 words a minute, that’s less than half a word. Speech recognition adds time.'],
+    ['latency', '188.9 ms & WebRTC (Why Ultra-fast Matters)', 'WebRTC helps keep browser video calls in sync. Here the diagram has to keep up with my voice. The median full model response took under 189 milliseconds. At 150 words a minute, that’s less than half a word. Speech recognition adds time.'],
     ['savings', 'Nexus savings', 'Nexus estimates I saved about eighty-one percent on development compared with OpenAI’s GPT-6 Astra. I spent ten dollars instead of an estimated fifty-two. Separately, 146 DeepSeek Ultra-fast requests cost an estimated two cents.'],
   ] },
   { title: 'Closing', pages: [

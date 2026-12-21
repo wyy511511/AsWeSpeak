@@ -21,3 +21,11 @@ scores-*.json
 
 # Local matrix process output (raw results are committed under results/)
 /Speak10/stream-matrix.log
+/Speak10/matrix-logs/
+
+# Local submission drafts and uncropped dashboard screenshots
+/project-context/context_goal.txt
+/project-context/newbenchmarkandsysarch.txt
+/project-context/submission-prep.md
+/project-context/Screenshot*.png
+/presentation/nexus-saving-figure.png

@@ -2,6 +2,8 @@
 
 Speak10 evaluates how a model updates a structured diagram or chart over a sequence of spoken statements. Use [the viewer](Speak10.html) for reference playback and [the answer key](KEY.md) for scripts, sources, and expected states. The [original PDF](Speak10_Answers.pdf) includes Chinese annotations.
 
+[Explore the ten audience questions and recorded results](CASES.md) · [Streaming results](results/2026-12-20-streaming-matrix/README.md) · [Capture a new streaming run](capture/README.md)
+
 ## Offline checks
 
 Run all commands below inside `Speak10/` with Node.js 22 or later. The core runner has no npm dependencies; the browser capture runner uses Playwright and local Chrome.
@@ -31,7 +33,7 @@ To test another Fireworks model, pass `--model` and a file-name `--label`. For e
 node run.mjs --mode=ultra --model=accounts/fireworks/routers/deepseek-v4p1-flash-1214-ultrafast --label=deepseek-1214 --reasoning-effort=none --speed=1 --live
 ```
 
-`--max-tokens` defaults to 512. GLM 5.3 Flash is thinking-only on Fireworks; use `--reasoning-effort=low --max-tokens=2048` rather than disabling reasoning. The [2026-12-20 model matrix](results/2026-12-20-model-matrix/README.md) archives six historical **non-streaming API** runs. For the new six-model **real SSE + browser-frame** matrix (876 requests), open [the streaming replay](results/2026-12-20-streaming-matrix/index.html) and follow [the capture guide](capture/README.md).
+`--max-tokens` defaults to 512. GLM 5.3 Flash is thinking-only on Fireworks; use `--reasoning-effort=low --max-tokens=2048` rather than disabling reasoning. The [2026-12-20 model matrix](results/2026-12-20-model-matrix/README.md) archives six historical **non-streaming API** runs. For the six-configuration **real SSE + browser-frame** matrix (876 requests), open [the streaming replay](results/2026-12-20-streaming-matrix/index.html) and follow [the capture guide](capture/README.md).
 
 The runner prints a scoring command after each live run. Substitute the actual file name. Include the two-digit case ID for a single case, or omit it for a full run.
 

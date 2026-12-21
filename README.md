@@ -1,59 +1,85 @@
 # As We Speak
 
-**Turn a spoken explanation into a diagram/slide that changes as the speaker thinks out loud.**
+**Turn a spoken explanation into a diagram or slide that changes as you think out loud.** When a buyer asks a question you didn’t prepare a slide for, you can draw the answer by talking. Each listener can follow the same live canvas in their own language.
 
-> The live microphone app is now available in [`app/`](app/). Run it with `cd app && npm install && npm run dev`, and see [the app guide](app/README.md) for Fireworks API setup.
+[Watch a recorded run](#replay-a-run-without-an-api-key) · [Explore all ten cases](Speak10/CASES.md) · [Try the live demo](#try-the-live-demo) · [Inspect the measurements](Speak10/results/2026-12-20-streaming-matrix/README.md)
 
-Built for the **Fireworks Ultra Fast Nexus Hackathon**. This repository contains Speak10, a benchmark and an offline viewer for testing whether a model can keep a diagram accurate as an explanation unfolds.
+## We think in branches. We speak in sequences.
 
-[Open the six-model real SSE replay](Speak10/results/2026-12-20-streaming-matrix/index.html) · [Explore the ten scenarios](Speak10/KEY.md) · [Run the benchmark](Speak10/README.md)
+A speaker can explore an alternative, correct a detail and come back to the original plan in three sentences. The audience has to remember which parts still hold. As We Speak keeps that picture on screen and updates it as the explanation unfolds.
 
-## Presentation mode
+| Who is listening? | Where the explanation gets hard | What to watch |
+| --- | --- | --- |
+| A buyer in a technical demo | “You moved reads to the new database. Where do writes go?” | [Stripe migration](Speak10/CASES.md#technical-sales-and-design-reviews) keeps the two paths separate through a question and a reversal. |
+| A student following a science lesson | “If rain soaks into the ground, how does it get back to the river?” | [USGS water cycle](Speak10/CASES.md#education) splits one rainfall into two paths and reconnects them downstream. |
+| An investor listening to a founder | “Both channels improved. How did overall conversion fall?” | [Founder pitch](Speak10/CASES.md#founder-pitches-and-earnings-calls) shows how the share of signups changed. |
+| An analyst on an earnings call | “Should I add Microsoft Cloud to the three segments?” | [Microsoft earnings](Speak10/CASES.md#founder-pitches-and-earnings-calls) keeps overlapping metrics and next-quarter guidance separate from reported revenue. |
 
-Run `cd app && npm install && npm run present`, then open [the interactive presentation](http://127.0.0.1:5180/presentation). This command disables automatic transcript pushes. The live architecture demo and Nexus section share the same canvas. Explore the [speaker guide](app/README.md#presentation-mode), [V2 script](presentation/v2.md) and [opening slide](presentation/v2-opening.pptx).
+For an interview or keynote rehearsal, explain a project once and look at the resulting canvas. Can someone trace the decision you made, the alternative you ruled out and the impact of your work?
 
-## Thinking out loud at work
+### One slide that answers a follow-up question
 
-A speaker can hold several branches of a decision in mind at once. A listener hears one sentence at a time. By the time the speaker has followed a side effect to its conclusion, the listener may have lost track of which assumption led there.
+In our sample founder pitch, self-serve conversion rose from 10% to 15% and sales-led conversion rose from 40% to 50%. Yet overall conversion **fell from 37% to 18.5%**. The lower-converting channel went from 10% to 90% of signups. When the founder asks whether to report a simple average of 32.5%, the recorded edit leaves the underlying counts unchanged.
 
-Imagine a design review. An engineer explains a database migration, wonders aloud whether the old table can go, then changes the write path. A teammate joining halfway through needs to know which table still accepts writes. The difference between a question and a decision matters.
+![Reference slide showing the shift in signup mix and conversion across both quarters](Speak10/visuals/08.svg)
 
-| What the engineer says | What the audience should see |
-| --- | --- |
-| “Move just the reads to Subscriptions.” | Reads move to the new table. Writes still start at Customers and flow to Subscriptions. |
-| “Can we retire Customers already?” | The diagram stays put. The old table still handles writes. |
-| “Now reverse the writes.” | Subscriptions becomes primary. The archive path points back to Customers. |
+*Prepared reference slide for case 08, using synthetic figures. Compare the [recorded DeepSeek table at turn 6](Speak10/results/2026-12-20-streaming-matrix/deepseek-1214-ultra/frames/08-06-final.svg) and [turn-by-turn answer key](Speak10/KEY.md).*
 
-![Migration after the read switch, with Customers still receiving writes and both tables feeding a comparison](Speak10/answers/04-05.svg)
+## Replay a run without an API key
 
-*Reference frame from case 04, just before the question. Step through turns 5–7 in the viewer to see the write path reverse.*
+[Download the interactive replay](https://github.com/wyy511511/AsWeSpeak/raw/refs/heads/main/Speak10/results/2026-12-20-streaming-matrix/index.html) and open the saved HTML file in a browser. After cloning, you can open [the same file](Speak10/results/2026-12-20-streaming-matrix/index.html) directly. GitHub’s file preview only shows the source.
 
-The same idea applies to a personal project update or a one-on-one. A speaker can explore alternatives, trace their consequences, and return to the original decision while the listener keeps a shared picture of what has actually changed.
+1. Choose **DeepSeek V4.1 Flash · Ultra-fast** and **08**, then click **From start**. Watch the table fill in as each phrase arrives.
+2. Switch to **04** and **Kimi K3.1 Pro · Ultra-fast**. Step through turns 4–7. A correct change to the write path can still leave an earlier mistake on screen.
+3. Inspect the request, streamed response, timestamps and rendered frame. [The case guide](Speak10/CASES.md) pairs every recording with its source and expected behavior.
 
-## Try it in a minute
+## What does “fast enough” mean?
 
-Open [Speak10/Speak10.html](Speak10/Speak10.html) locally in a browser. Pick **04 · Stripe**, then use the arrow keys to step through the explanation. Expand the patch and state panel to see the individual edit alongside the full diagram state. The viewer replays prepared reference frames and works offline.
+If a speaker says “move the reads” and then asks “can we retire the old table?”, the audience needs the **correct** diagram before the question. A quick answer with the wrong write path can mislead everyone in the room.
 
-To see how a backlog builds, run this from the repository root with Node.js 22 or later. No packages or API key are needed.
+**Speak10** replays 73 scripted utterances across ten cases. Nine draw on published engineering articles, documentation, educational material, filings and earnings releases. We wrote the scripts and answer keys. Case 08 is an original founder pitch. The input clock simulates speech, releasing a partial transcript at 42% of each utterance and the final text at 100%. Fireworks served real streaming requests, and a browser rendered the responses.
+
+| Model | Tier | First token p50 | Full response p50 | Exact edits | Exact states | On time |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| DeepSeek V4.1 Flash 1214 | Standard | 415.5 ms | 445.5 ms | 54/73 | 45/73 | 38/61 |
+| DeepSeek V4.1 Flash 1214 | Ultra-fast | **178.9 ms** | **188.9 ms** | 54/73 | 44/73 | 38/61 |
+| Kimi K3.1 Pro | Standard | 692.3 ms | 760.6 ms | 65/73 | 61/73 | 48/61 |
+| Kimi K3.1 Pro | Ultra-fast | 375.7 ms | 398.0 ms | **67/73** | **63/73** | **52/61** |
+| GLM 5.3 Flash | Standard | 561.6 ms | 619.7 ms | 65/73 | 59/73 | 49/61 |
+| MiniMax M3.1 Flash | Standard | 411.4 ms | 462.2 ms | 52/73 | 39/73 | 33/61 |
+
+- **Speed.** DeepSeek’s median full response time fell 58% on Ultra-fast. The 188.9 ms measures request start to stream close. Its first content token arrived in 178.9 ms at the median.
+- **Accuracy.** An exact edit matches the expected change. An exact state matches the entire resulting diagram or slide. Earlier errors can persist through later correct edits.
+- **On time.** Both must match and the browser must acknowledge the updated frame before the next scheduled final phrase. This leaves 61 eligible changes after excluding holds and last turns. Kimi Ultra-fast led with 52/61 (85%). Both DeepSeek tiers scored 38/61.
+
+These are single runs per configuration, 146 requests each. The next phrase is a proxy for when the audience needs an update. The benchmark excludes microphone recognition, audience translation and physical display latency. Measuring listener comprehension or sales outcomes would require a user study.
+
+[All 876 requests, errors, tail latency and cost estimates](Speak10/results/2026-12-20-streaming-matrix/README.md) · [How to reproduce the streaming capture](Speak10/capture/README.md) · [Offline reference viewer](Speak10/Speak10.html) · [PDF answer key](Speak10/Speak10_Answers.pdf)
+
+## Try the live demo
+
+From the repo root on macOS or Linux, use Node.js 22 and npm.
 
 ```sh
-cd Speak10
-node test.mjs
-node run.mjs --case=02 --speed=2 --mock-ms=1500
+cd app
+npm ci
+npm run present
 ```
 
-The mock takes 1.5 seconds per request. Watch the arrival and queue times as the next phrase comes in while the previous one is still being processed. The mock returns empty edits and produces no model scores.
+Open [presentation mode](http://127.0.0.1:5180/presentation). The recorded water cycle, earnings call and founder pitch work without a key. **Beautify** shows a prepared illustration. The replay preserves the model’s original frames and scores.
 
-## What Speak10 measures
+For live editing, set `FIREWORKS_API_KEY` in a local `app/.env` using [the example](app/.env.example), then restart the server. Live requests can incur charges. The presentation command disables automatic GitHub publishing. Session history stays on disk.
 
-The ten scenarios cover system design, voice agents, payments, search, teaching, and financial reporting. Each of the **73 utterances** has a tentative transcript, a final transcript, an expected edit, and a reference state.
+1. Open the [workspace](http://127.0.0.1:5180/) in Chrome or Edge. Click **Start speaking** or type each sentence separately.
+2. Say “The client sends requests to the API. The API reads from the database.” Then correct yourself. “Actually, the API reads from the cache.”
+3. Click **Share live** and open the link in a second browser window. Choose a different display language and follow the same correction.
 
-1. A clock releases the tentative text at 42% of the utterance and the final text at its end. The clock keeps running while requests queue.
-2. The model sees the current transcript, the previous final utterance, its own committed state, and a scenario vocabulary. Tentative responses are checked for premature edits. Only valid final edits change the state.
-3. The scorer checks both the edit and the resulting state. A correct update counts as on time only if it finishes before the next final transcript is due.
+[App setup and privacy](app/README.md) · [Live architecture demo script](presentation/fireworks-live-demo.md) · [Practice scripts](app/test-scripts/) · [Roadmap](project-context/futuregoal.md)
 
-For a **Fireworks Standard vs. Ultra-fast** comparison, run both modes on the same script at the same speed. Compare correctness, the share of updates that arrive on time, and the 95th-percentile delay including the queue. [The runner guide](Speak10/README.md) covers API setup, costs, and scoring.
+## How we used Fireworks
 
-### Scope
+**Development.** For the Fireworks Ultra-fast Buildathon, I connected Codex to Fireworks Nexus and used Kimi K3.1 Pro to build the interface, implement the benchmark and inspect replay results.
 
-The core benchmark uses timed text replay and scores structured JSON edits. The capture runner additionally records real Fireworks SSE deltas and renders every predicted state in headless Chrome, saving all 876 response SVGs for the six-model matrix. Microphone capture, speech recognition and physical-display latency remain outside this benchmark.
+**Live inference.** The browser displays interim speech and submits finalized phrases. The server sends the phrase, prior context and current canvas to the Fireworks Inference API gateway on the Ultra-fast tier. Kimi K3.1 Pro or DeepSeek V4.1 Flash proposes a structured edit. The [live server](app/shared/diagram.mjs) requests a complete JSON response, validates the edit and streams committed updates to audience browsers over Server-Sent Events. The [benchmark capture](Speak10/capture/README.md) separately enables token streaming from Fireworks. Listeners can choose from nine display languages.
+
+[Architecture diagram](app/public/presentation-media/fireworks-flow.svg) · [Benchmark runner and scoring](Speak10/README.md) · [Project context](project-context/README.md)
