@@ -110,11 +110,13 @@ For live editing, set `FIREWORKS_API_KEY` in a local `app/.env` using [the examp
 
 ## How we used Fireworks
 
+![Codex uses Fireworks Nexus and Kimi for development. The live backend calls Kimi or DeepSeek through the Fireworks Inference API gateway on the Ultra-fast tier.](app/public/presentation-media/fireworks-flow.svg)
+
 **Development.** For the Fireworks Ultra-fast Buildathon, I connected Codex to Fireworks Nexus and used Kimi K3.1 Pro to build the interface, implement the benchmark and inspect replay results.
 
 **Live inference.** The browser displays interim speech and submits finalized phrases. The server sends the phrase, prior context and current canvas to the Fireworks Inference API gateway on the Ultra-fast tier. Kimi K3.1 Pro or DeepSeek V4.1 Flash proposes a structured edit. The [live server](app/shared/diagram.mjs) requests a complete JSON response, validates the edit and streams committed updates to audience browsers over Server-Sent Events. The [benchmark capture](Speak10/capture/README.md) separately enables token streaming from Fireworks. Listeners can choose from nine display languages.
 
-[Architecture diagram](app/public/presentation-media/fireworks-flow.svg) · [Benchmark runner and scoring](Speak10/README.md) · [Project context](project-context/README.md)
+[Benchmark runner and scoring](Speak10/README.md) · [Project context](project-context/README.md)
 
 ## [Roadmap](project-context/futuregoal.md)
 
