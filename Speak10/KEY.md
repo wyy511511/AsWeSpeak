@@ -1,6 +1,10 @@
-# As We Speak · Answer key for ten scenarios
+# Speak10 · Task definitions and answer keys for ten scenarios
 
-Run the model on inputs.json before consulting this key. The scripts adapt public sources or use original examples. Corrections, hypothetical questions, and tentative transcripts are test fixtures. Alternative layouts can represent the same facts.
+Each task pairs a spoken explanation with a reference visual. Follow the transcript one turn at a time to see what should change, what should stay visible and when a question should leave the visual alone. Nine tasks draw on published sources. The founder pitch in case 08 uses synthetic data.
+
+For an independent evaluation, run the model on [the inputs](inputs.json) before consulting the answers. The diagrams show expected states. Other layouts can represent the same facts.
+
+Next, [compare actual results by case](CASES.md), [inspect all six runs](results/2026-12-20-streaming-matrix/README.md) or [replay the recorded requests and frames](../README.md#replay-a-run-without-an-api-key).
 
 ## 01 Discord · Three readers, how many reads?
 

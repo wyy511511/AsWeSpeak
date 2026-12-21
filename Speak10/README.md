@@ -2,7 +2,7 @@
 
 Speak10 evaluates how a model updates a structured diagram or chart over a sequence of spoken statements. Use [the viewer](Speak10.html) for reference playback and [the answer key](KEY.md) for scripts, sources, and expected states. The [original PDF](Speak10_Answers.pdf) includes Chinese annotations.
 
-[Explore the ten audience questions and recorded results](CASES.md) · [Streaming results](results/2026-12-20-streaming-matrix/README.md) · [Capture a new streaming run](capture/README.md)
+[Explore all ten tasks](KEY.md) · [Compare recorded results by case](CASES.md) · [Streaming results](results/2026-12-20-streaming-matrix/README.md) · [Capture a new streaming run](capture/README.md)
 
 ## Offline checks
 

@@ -2,7 +2,9 @@
 
 **Turn a spoken explanation into a diagram or slide that changes as you think out loud.** When a buyer asks a question you didn’t prepare a slide for, you can draw the answer by talking. Each listener can follow the same live canvas in their own language.
 
-[Watch a recorded run](#replay-a-run-without-an-api-key) · [Explore all ten cases](Speak10/CASES.md) · [Try the live demo](#try-the-live-demo) · [Inspect the measurements](Speak10/results/2026-12-20-streaming-matrix/README.md)
+**[Try the live demo](https://as-we-speak.pages.dev/)** · [Explore all ten cases](Speak10/KEY.md) · [Compare actual results](Speak10/CASES.md) · [Replay a run](#replay-a-run-without-an-api-key)
+
+The hosted demo has limited Fireworks API credit. You can speak or type to edit a real diagram or slide without your own key while credits last. Uptime and credit availability aren’t guaranteed. If the demo is offline or out of credit, [bring your own key](#bring-your-own-key) or [watch a recorded run](#replay-a-run-without-an-api-key).
 
 ## We think in branches. We speak in sequences.
 
@@ -10,10 +12,10 @@ A speaker can explore an alternative, correct a detail and come back to the orig
 
 | Who is listening? | Where the explanation gets hard | What to watch |
 | --- | --- | --- |
-| A buyer in a technical demo | “You moved reads to the new database. Where do writes go?” | [Stripe migration](Speak10/CASES.md#technical-sales-and-design-reviews) keeps the two paths separate through a question and a reversal. |
-| A student following a science lesson | “If rain soaks into the ground, how does it get back to the river?” | [USGS water cycle](Speak10/CASES.md#education) splits one rainfall into two paths and reconnects them downstream. |
-| An investor listening to a founder | “Both channels improved. How did overall conversion fall?” | [Founder pitch](Speak10/CASES.md#founder-pitches-and-earnings-calls) shows how the share of signups changed. |
-| An analyst on an earnings call | “Should I add Microsoft Cloud to the three segments?” | [Microsoft earnings](Speak10/CASES.md#founder-pitches-and-earnings-calls) keeps overlapping metrics and next-quarter guidance separate from reported revenue. |
+| A buyer in a technical demo | “You moved reads to the new database. Where do writes go?” | [Stripe migration](Speak10/KEY.md#04-stripe--move-a-live-database) keeps the two paths separate through a question and a reversal. |
+| A student following a science lesson | “If rain soaks into the ground, how does it get back to the river?” | [USGS water cycle](Speak10/KEY.md#06-usgs--one-storm-three-return-paths) splits one rainfall into two paths and reconnects them downstream. |
+| An investor listening to a founder | “Both channels improved. How did overall conversion fall?” | [Founder pitch](Speak10/KEY.md#08-cohort-lab--every-channel-improved-did-we) shows how the share of signups changed. |
+| An analyst on an earnings call | “Should I add Microsoft Cloud to the three segments?” | [Microsoft earnings](Speak10/KEY.md#10-microsoft--one-quarter-two-cloud-numbers) keeps overlapping metrics and next-quarter guidance separate from reported revenue. |
 
 For an interview or keynote rehearsal, explain a project once and look at the resulting canvas. Can someone trace the decision you made, the alternative you ruled out and the impact of your work?
 
@@ -23,15 +25,13 @@ In our sample founder pitch, self-serve conversion rose from 10% to 15% and sale
 
 ![Reference slide showing the shift in signup mix and conversion across both quarters](Speak10/visuals/08.svg)
 
-*Prepared reference slide for case 08, using synthetic figures. Compare the [recorded DeepSeek table at turn 6](Speak10/results/2026-12-20-streaming-matrix/deepseek-1214-ultra/frames/08-06-final.svg) and [turn-by-turn answer key](Speak10/KEY.md).*
+*Prepared reference slide for case 08, using synthetic figures. Compare the [turn-by-turn answer key](Speak10/KEY.md#08-cohort-lab--every-channel-improved-did-we) with the [recorded DeepSeek table at turn 6](Speak10/results/2026-12-20-streaming-matrix/deepseek-1214-ultra/frames/08-06-final.svg).*
 
-## Replay a run without an API key
+## Explore the ten benchmark tasks
 
-[Download the interactive replay](https://github.com/wyy511511/AsWeSpeak/raw/refs/heads/main/Speak10/results/2026-12-20-streaming-matrix/index.html) and open the saved HTML file in a browser. After cloning, you can open [the same file](Speak10/results/2026-12-20-streaming-matrix/index.html) directly. GitHub’s file preview only shows the source.
-
-1. Choose **DeepSeek V4.1 Flash · Ultra-fast** and **08**, then click **From start**. Watch the table fill in as each phrase arrives.
-2. Switch to **04** and **Kimi K3.1 Pro · Ultra-fast**. Step through turns 4–7. A correct change to the write path can still leave an earlier mistake on screen.
-3. Inspect the request, streamed response, timestamps and rendered frame. [The case guide](Speak10/CASES.md) pairs every recording with its source and expected behavior.
+1. **[Read the task definitions](Speak10/KEY.md).** See each source, the speaker’s words, the expected change at every turn and the reference visual.
+2. **[Compare the recorded results](Speak10/CASES.md).** Check how often DeepSeek and Kimi reproduced the full visual state in each case.
+3. **[Replay the model responses](#replay-a-run-without-an-api-key).** Follow each request from the first token to the rendered frame.
 
 ## What does “fast enough” mean?
 
@@ -56,7 +56,23 @@ These are single runs per configuration, 146 requests each. The next phrase is a
 
 [All 876 requests, errors, tail latency and cost estimates](Speak10/results/2026-12-20-streaming-matrix/README.md) · [How to reproduce the streaming capture](Speak10/capture/README.md) · [Offline reference viewer](Speak10/Speak10.html) · [PDF answer key](Speak10/Speak10_Answers.pdf)
 
-## Try the live demo
+## Replay a run without an API key
+
+[Download the interactive replay](https://github.com/wyy511511/AsWeSpeak/raw/refs/heads/main/Speak10/results/2026-12-20-streaming-matrix/index.html) and open the saved HTML file in a browser. After cloning, you can open [the same file](Speak10/results/2026-12-20-streaming-matrix/index.html) directly. GitHub’s file preview only shows the source.
+
+1. Choose **DeepSeek V4.1 Flash · Ultra-fast** and **08**, then click **From start**. Watch the table fill in as each phrase arrives.
+2. Switch to **04** and **Kimi K3.1 Pro · Ultra-fast**. Step through turns 4–7. A correct change to the write path can still leave an earlier mistake on screen.
+3. Inspect the request, streamed response, timestamps and rendered frame. [The case guide](Speak10/CASES.md) pairs every recording with its source and expected behavior.
+
+## Bring your own key
+
+If the [hosted demo](https://as-we-speak.pages.dev/) is unavailable, run the app locally or [deploy it to your own Cloudflare account](app/README.md#deploy-to-your-cloudflare-account). Keep your Fireworks API key on your own server.
+
+**Inference cost.** A full ten-task Speak10 run with one model made 146 requests. Estimated inference cost was **under $0.10 for five of the six configurations** we measured. DeepSeek V4.1 Flash Ultra-fast cost about **$0.018** for all ten tasks. Kimi K3.1 Pro cost about $0.094 on Standard and $0.471 on Ultra-fast. [See the recorded usage and estimates](Speak10/results/2026-12-20-streaming-matrix/README.md). Live costs vary with the model, session length and translation requests.
+
+**Setup costs.** The inference estimates exclude hosting and coding-agent tokens. You can deploy the existing code without a coding agent. If you use one for setup, **$10** is a suggested starting budget. Actual usage may vary.
+
+### Run locally
 
 From the repo root on macOS or Linux, use Node.js 22 and npm.
 
